@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lumen Residences, Miami</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/1-hero.webp">
+<style>
+:root{--bg:#ffffff;--ink:#101820;--muted:#5b6672;--line:rgba(16,24,32,.12);--accent:#1f4d68;--onaccent:#fff;--dark:#0e1820;--field:#f3f5f7;--rad:6px;--disp:'Instrument Serif',Georgia,serif;--sans:'Inter',system-ui,sans-serif;--wordtrack:.32em;--h1track:-.01em}
+
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:auto}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* loader */
+#ld{position:fixed;inset:0;z-index:100;background:var(--dark);color:#fff;display:grid;place-items:center;transition:opacity .9s ease,visibility .9s}
+#ld.out{opacity:0;visibility:hidden}
+#ld .w{font:400 clamp(28px,5vw,44px)/1 var(--disp);letter-spacing:var(--wordtrack)}
+#ld .bar{width:min(260px,60vw);height:1px;background:rgba(255,255,255,.18);margin:26px auto 12px;position:relative;overflow:hidden}
+#ld .bar i{position:absolute;inset:0;background:#fff;transform-origin:left;transform:scaleX(0);transition:transform .3s}
+#ld .pc{font-size:12px;opacity:.6;text-align:center;font-variant-numeric:tabular-nums}
+/* nav */
+nav.top{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px max(4vw,16px);color:#fff;transition:background .4s,color .4s,padding .4s}
+nav.top.solid{background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--ink);padding-block:12px;border-bottom:1px solid var(--line)}
+nav.top .brand{font:400 22px/1 var(--disp);letter-spacing:var(--wordtrack);text-decoration:none;white-space:nowrap}
+nav.top .links{display:flex;gap:26px;font-size:14px}
+nav.top .links a{text-decoration:none;opacity:.85}
+nav.top .links a:hover{opacity:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 22px;border-radius:999px;border:1px solid currentColor;text-decoration:none;font-size:14px;font-weight:500;cursor:pointer;background:transparent;transition:background .3s,color .3s,transform .3s}
+.btn.fill{background:var(--accent);border-color:var(--accent);color:var(--onaccent)}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(max-width:820px){nav.top .links{display:none}}
+/* hero */
+.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;color:#fff;background:var(--dark)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08);animation:kb 14s ease-out forwards}
+@keyframes kb{to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 45%,rgba(0,0,0,.62) 100%)}
+.hero .in{position:absolute;left:max(4vw,16px);right:max(4vw,16px);bottom:clamp(40px,9vh,96px);z-index:2;display:flex;align-items:flex-end;justify-content:space-between;gap:32px;flex-wrap:wrap}
+.hero h1{font:400 clamp(46px,8vw,118px)/.95 var(--disp);margin:0;letter-spacing:var(--h1track);max-width:11ch;text-wrap:balance}
+.hero p{max-width:40ch;margin:18px 0 0;font-size:17px;opacity:.9}
+.hero .meta{display:grid;grid-template-columns:repeat(2,auto);gap:14px 36px;font-size:13px}
+.hero .meta b{display:block;font:400 26px/1.1 var(--disp);letter-spacing:0}
+.hero .meta span{opacity:.75}
+.hero .ctas{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
+.hero .btn{color:#fff}
+.hero .btn.fill{color:var(--onaccent)}
+/* video */
+.vid{position:relative;height:100svh;min-height:520px;overflow:hidden;background:var(--dark)}
+.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vid .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.5),rgba(0,0,0,0) 55%);pointer-events:none}
+.vid .cap{position:absolute;left:max(4vw,16px);bottom:clamp(48px,12vh,120px);max-width:min(460px,86vw);color:#fff;opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease;pointer-events:none}
+.vid .cap.on{opacity:1;transform:none}
+.vid .cap small{display:block;font-size:13px;opacity:.75;margin-bottom:10px}
+.vid .cap h2{font:400 clamp(34px,4.6vw,64px)/1 var(--disp);margin:0 0 14px;letter-spacing:var(--h1track);text-wrap:balance}
+.vid .cap p{margin:0;font-size:17px;opacity:.9}
+.vid .ctl{position:absolute;right:max(4vw,16px);bottom:clamp(48px,12vh,120px);display:flex;align-items:center;gap:14px;color:#fff;font-size:12px}
+.vid .ctl i{display:block;width:120px;height:1px;background:rgba(255,255,255,.25);position:relative}
+.vid .ctl i b{position:absolute;inset:0;background:#fff;transform-origin:left;transform:scaleX(0)}
+.vid .ctl button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.6);background:rgba(0,0,0,.15);color:#fff;cursor:pointer;font-size:14px;backdrop-filter:blur(6px)}
+@media(max-width:700px){.vid .ctl i{display:none}.vid .shade{background:linear-gradient(0deg,rgba(0,0,0,.6),rgba(0,0,0,0) 60%)}.vid .ctl{bottom:auto;top:84px}}
+/* still sequence */
+.seq{position:relative;height:360vh;background:var(--dark)}
+.seq .stick{position:sticky;top:0;height:100svh;overflow:hidden}
+.seq .ly{position:absolute;inset:0;opacity:0;will-change:opacity,transform}
+.seq .ly img{width:100%;height:100%;object-fit:cover;will-change:transform}
+.seq .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.5),rgba(0,0,0,0) 55%);pointer-events:none}
+.seq .cap{position:absolute;left:max(4vw,16px);bottom:clamp(48px,12vh,120px);max-width:min(460px,86vw);color:#fff;opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease;pointer-events:none}
+.seq .cap.on{opacity:1;transform:none}
+.seq .cap small{display:block;font-size:13px;opacity:.75;margin-bottom:10px}
+.seq .cap h2{font:400 clamp(34px,4.6vw,64px)/1 var(--disp);margin:0 0 14px;letter-spacing:var(--h1track);text-wrap:balance}
+.seq .cap p{margin:0;font-size:17px;opacity:.9}
+.seq .dots{position:absolute;right:max(4vw,16px);bottom:clamp(48px,12vh,120px);display:flex;gap:8px}
+.seq .dots i{width:28px;height:2px;background:rgba(255,255,255,.3);position:relative;overflow:hidden}
+.seq .dots i b{position:absolute;inset:0;background:#fff;transform-origin:left;transform:scaleX(0)}
+@media(max-width:700px){.seq .shade{background:linear-gradient(0deg,rgba(0,0,0,.6),rgba(0,0,0,0) 60%)}}
+/* sections */
+.band{padding:clamp(72px,11vw,150px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.kick{font-size:13px;color:var(--muted);margin:0 0 16px}
+h2.t{font:400 clamp(36px,4.8vw,64px)/1.02 var(--disp);margin:0 0 22px;letter-spacing:var(--h1track);text-wrap:balance;max-width:16ch}
+.lead{font-size:18px;color:var(--muted);max-width:56ch;margin:0}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s ease}
+.rv.in{opacity:1;transform:none}
+.dark{background:var(--dark);color:#fff}
+.dark .kick,.dark .lead{color:rgba(255,255,255,.7)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(32px,6vw,96px);align-items:center}
+@media(max-width:900px){.split{grid-template-columns:minmax(0,1fr)}}
+.ph{border-radius:var(--rad);overflow:hidden;position:relative}
+.ph img{width:100%;height:100%;object-fit:cover}
+/* gallery */
+.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(5vw,16px) 8px;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.gal figure{flex:0 0 min(78vw,820px);margin:0;scroll-snap-align:center;border-radius:var(--rad);overflow:hidden;aspect-ratio:16/10;position:relative}
+.gal figure img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s ease}
+.gal figure:hover img{transform:scale(1.04)}
+.gal figcaption{position:absolute;left:18px;bottom:16px;color:#fff;font-size:14px;text-shadow:0 1px 12px rgba(0,0,0,.5)}
+.galnav{display:flex;gap:10px;justify-content:flex-end;max-width:1240px;margin:0 auto 22px;padding:0 max(5vw,16px)}
+.galnav button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:18px}
+/* form */
+.form{display:grid;gap:14px;max-width:560px}
+.form .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:600px){.form .row{grid-template-columns:1fr}}
+.form label{display:grid;gap:6px;font-size:13px;color:var(--muted)}
+.form input,.form select,.form textarea{min-height:50px;padding:12px 16px;border-radius:12px;border:1px solid var(--line);background:var(--field);font-size:16px}
+.form textarea{min-height:110px;resize:vertical}
+.note{font-size:14px;padding:14px 16px;border-radius:12px;background:var(--field);border:1px solid var(--line);display:none}
+.note.on{display:block}
+footer{padding:56px max(5vw,16px) 40px;background:var(--dark);color:rgba(255,255,255,.75);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-end}
+footer .brand{font:400 28px/1 var(--disp);letter-spacing:var(--wordtrack);color:#fff}
+footer .by{margin-top:28px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12);font-size:13px;color:rgba(255,255,255,.55)}
+footer .by a{color:#fff}
+
+
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0 28px}
+.tabs button{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:14px}
+.tabs button[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.res{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.res .ph{aspect-ratio:4/3}
+.res .ph img{transition:opacity .5s}
+.rinfo h3{font:400 clamp(30px,3.4vw,44px)/1.05 var(--disp);margin:0 0 14px}
+.rinfo dl{display:grid;grid-template-columns:1fr 1fr;gap:18px 24px;margin:28px 0 32px;padding:24px 0;border-block:1px solid var(--line)}
+.rinfo dt{font-size:13px;color:var(--muted)}.rinfo dd{margin:2px 0 0;font:400 24px/1.2 var(--disp);white-space:nowrap}
+@media(max-width:900px){.res{grid-template-columns:minmax(0,1fr)}}
+.cmp{position:relative;margin-top:40px;aspect-ratio:16/9;border-radius:var(--rad);overflow:hidden;--x:50%;touch-action:pan-y}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmp .night{position:absolute;inset:0;clip-path:inset(0 0 0 var(--x))}
+.cmp .handle{position:absolute;top:0;bottom:0;left:var(--x);width:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.cmp .handle i{position:absolute;top:0;bottom:0;width:1px;background:#fff}
+.cmp .handle span{position:absolute;bottom:18px;font-size:13px;color:#fff;white-space:nowrap;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.cmp .handle span:first-child{right:16px}.cmp .handle span:last-child{left:16px}
+.cmp .handle::after{content:"";position:absolute;width:46px;height:46px;border-radius:50%;border:1px solid #fff;background:rgba(255,255,255,.15);backdrop-filter:blur(6px)}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.times{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.times li{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:22px 0;border-bottom:1px solid var(--line)}
+.times b{font:400 clamp(30px,3.6vw,46px)/1 var(--disp);white-space:nowrap}
+.times span{color:var(--muted);text-align:right}
+
+</style></head><body>
+<div id="ld"><div><div class="w">LUMEN</div><div class="bar"><i></i></div><div class="pc">0%</div></div></div>
+
+<nav class="top"><a class="brand" href="#top">LUMEN</a>
+<div class="links"><a href="#arrival">The tower</a><a href="#residences">Residences</a><a href="#penthouse">Penthouse</a><a href="#location">Location</a></div>
+<a class="btn" href="#register">Register interest</a></nav>
+
+<header class="hero" id="top"><img src="img/1-hero.webp" alt="Lumen Residences tower on its peninsula in Biscayne Bay">
+<div class="in"><div><h1>A quieter way to live on the bay.</h1><p>Thirty-two floors of residences on a private Edgewater peninsula, with every home facing Biscayne Bay.</p>
+<div class="ctas"><a class="btn fill" href="#register">Register interest</a><a class="btn" href="#arrival">Watch the arrival</a></div></div>
+<div class="meta"><div><b>96</b><span>Residences</span></div><div><b>$1.9M</b><span>Starting price</span></div><div><b>32</b><span>Floors</span></div><div><b>2029</b><span>Completion</span></div></div></div></header>
+
+<section class="seq" id="arrival"><div class="stick"><div class="ly"><img src="img/2-approach.webp" alt="" decoding="async"></div><div class="ly"><img src="img/1-hero.webp" alt="" decoding="async"></div><div class="ly"><img src="img/5-night.webp" alt="" decoding="async"></div><div class="shade"></div>
+
+<div class="cap" data-at="0-0.3"><small>The arrival</small><h2>Arrive by water.</h2><p>Lumen sits on its own peninsula in Edgewater, minutes from the Design District and Brickell.</p></div>
+<div class="cap" data-at="0.36-0.64"><small>The tower</small><h2>Thirty-two floors. Ninety-six homes.</h2><p>No more than three residences per floor, each wrapped in its own terrace.</p></div>
+<div class="cap" data-at="0.7-1"><small>The design</small><h2>Built to disappear into the light.</h2><p>Pale stone, curved glass and slim balconies keep the view clean from every room.</p></div>
+<div class="dots"><i><b></b></i><i><b></b></i><i><b></b></i></div></div></section>
+
+<section class="band" id="residences"><div class="wrap">
+<p class="kick rv">Residences</p><h2 class="t rv">Three collections, one view.</h2>
+<div class="tabs rv" role="tablist"></div>
+<div class="res rv"><div class="ph"><img id="r-img" src="img/3-penthouse.webp" alt=""></div>
+<div class="rinfo"><h3 id="r-name"></h3><p id="r-desc" class="lead"></p><dl id="r-specs"></dl><a class="btn fill" href="#register">Request floor plans</a></div></div>
+</div></section>
+
+<section class="seq" id="penthouse"><div class="stick"><div class="ly"><img src="img/3-penthouse.webp" alt="" decoding="async"></div><div class="ly"><img src="img/4-terrace.webp" alt="" decoding="async"></div><div class="shade"></div>
+
+<div class="cap" data-at="0-0.3"><small>The penthouse</small><h2>Step inside.</h2><p>Ceilings over eleven feet, white oak floors and glass from wall to wall.</p></div>
+<div class="cap" data-at="0.36-0.64"><small>Living</small><h2>Open the whole room to the bay.</h2><p>Pocketing glass doors turn the living room and terrace into one space.</p></div>
+<div class="cap" data-at="0.7-1"><small>The terrace</small><h2>Your own pool above the water.</h2><p>Every penthouse has a private plunge pool on its terrace.</p></div>
+<div class="dots"><i><b></b></i><i><b></b></i></div></div></section>
+
+<section class="band dark"><div class="wrap">
+<p class="kick rv">Day and night</p><h2 class="t rv">See it at every hour.</h2><p class="lead rv">Drag across the tower to watch the sun go down over Lumen.</p>
+<div class="cmp rv" id="cmp"><img src="img/1-hero.webp" alt="Lumen by day"><div class="night"><img src="img/5-night.webp" alt="Lumen at night"></div>
+<div class="handle"><span>Day</span><i></i><span>Night</span></div>
+<input type="range" min="0" max="100" value="50" aria-label="Day to night"></div>
+</div></section>
+
+<section class="band" style="padding-inline:0"><div class="wrap" style="padding:0 max(5vw,16px)"><p class="kick rv">Gallery</p><h2 class="t rv">A closer look.</h2></div>
+<div class="galnav"><button data-gal="g1" data-dir="-1" aria-label="Previous">&larr;</button><button data-gal="g1" data-dir="1" aria-label="Next">&rarr;</button></div>
+<div class="gal" id="g1">
+<figure><img loading="lazy" src="img/1-hero.webp" alt=""><figcaption>The tower from the bay</figcaption></figure>
+<figure><img loading="lazy" src="img/3-penthouse.webp" alt=""><figcaption>Penthouse living room</figcaption></figure>
+<figure><img loading="lazy" src="img/4-terrace.webp" alt=""><figcaption>Penthouse terrace and plunge pool</figcaption></figure>
+<figure><img loading="lazy" src="img/5-night.webp" alt=""><figcaption>Lumen at blue hour</figcaption></figure>
+<figure><img loading="lazy" src="img/2-approach.webp" alt=""><figcaption>Arriving from Biscayne Bay</figcaption></figure>
+</div></section>
+
+<section class="band" id="location" style="background:var(--field)"><div class="wrap split">
+<div><p class="kick rv">Location</p><h2 class="t rv">Close to everything. Above all of it.</h2><p class="lead rv">Edgewater puts the Design District, Brickell and Miami Beach a short drive away, with the bay at your door.</p></div>
+<ul class="times rv"><li><b>6 min</b><span>Design District</span></li><li><b>10 min</b><span>Miami Beach</span></li><li><b>12 min</b><span>Brickell</span></li><li><b>15 min</b><span>Miami International Airport</span></li></ul>
+</div></section>
+
+<section class="band" id="register"><div class="wrap split">
+<div><p class="kick rv">Private previews</p><h2 class="t rv">Be first to choose your floor.</h2><p class="lead rv">Private previews of the sales gallery begin in spring 2027. Register and a sales advisor will reach out with floor plans and pricing.</p></div>
+<form class="form rv" data-preview="the sales team" novalidate>
+<div class="row"><label>Full name<input name="name" autocomplete="name" required></label><label>Email<input name="email" type="email" autocomplete="email" required></label></div>
+<div class="row"><label>Phone<input name="phone" type="tel" autocomplete="tel"></label><label>Collection<select name="col"><option>Bay Residences</option><option>Sky Residences</option><option>Penthouses</option><option>Not sure yet</option></select></label></div>
+<label>Anything we should know?<textarea name="msg"></textarea></label>
+<button class="btn fill" type="submit">Request a private preview</button><div class="note" role="status"></div></form>
+</div></section>
+
+<footer><div class="wrap"><div><div class="brand">LUMEN</div><p style="margin:12px 0 0">Residences on Biscayne Bay &middot; Sales gallery by appointment</p></div><a class="btn" style="color:#fff" href="#register">Register interest</a></div>
+<div class="wrap by">A concept website by <a href="/">Siteline</a>. Lumen Residences is a fictional development, and all prices and details are for demonstration.</div></footer>
+
+<script>
+{
+const ld=document.getElementById('ld'),ldb=ld.querySelector('.bar i'),ldp=ld.querySelector('.pc');
+let shown=false;function reveal(){if(shown)return;shown=true;ldb.style.transform='scaleX(1)';ldp.textContent='100%';setTimeout(()=>ld.classList.add('out'),250)}
+const heroImg=document.querySelector('.hero img');let pr=0;const pt=setInterval(()=>{pr=Math.min(.9,pr+.07);ldb.style.transform='scaleX('+pr+')';ldp.textContent=Math.round(pr*100)+'%'},120);
+function done(){clearInterval(pt);reveal()}
+if(heroImg.complete)done();else{heroImg.addEventListener('load',done);heroImg.addEventListener('error',done)}setTimeout(done,4000);
+const V=[...document.querySelectorAll('.vid')].map(sec=>{const v=sec.querySelector('video');const o={sec,v,caps:[...sec.querySelectorAll('[data-at]')],bar:sec.querySelector('.ctl b'),btn:sec.querySelector('.ctl button'),vis:false};
+ o.btn.addEventListener('click',()=>{if(v.ended){v.currentTime=0;v.play().catch(()=>{})}else if(v.paused)v.play().catch(()=>{});else v.pause()});
+ v.addEventListener('play',()=>{o.btn.textContent='\u275A\u275A';o.btn.setAttribute('aria-label','Pause')});
+ v.addEventListener('pause',()=>{o.btn.textContent=v.ended?'\u21BB':'\u25B6';o.btn.setAttribute('aria-label',v.ended?'Replay':'Play')});
+ v.addEventListener('ended',()=>{o.btn.textContent='\u21BB';o.btn.setAttribute('aria-label','Replay')});
+ return o});
+const vio=new IntersectionObserver(es=>es.forEach(e=>{const o=V.find(x=>x.sec===e.target);o.vis=e.intersectionRatio>.55;
+ if(o.vis){if(o.v.ended)o.v.currentTime=0;o.v.play().catch(()=>{})}else if(!o.v.paused)o.v.pause()}),{threshold:[0,.55,1]});
+V.forEach(o=>vio.observe(o.sec));
+function tick(){for(const o of V){const d=o.v.duration||8;const q=Math.min(1,o.v.currentTime/d);
+  for(const c of o.caps){const [a,b]=c.dataset.at.split('-').map(Number);c.classList.toggle('on',q>=a&&(q<b||(b===1&&q>=a)))}
+  if(o.bar)o.bar.style.transform='scaleX('+q+')';}
+ requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+const S=[...document.querySelectorAll('.seq')].map(sec=>({sec,ly:[...sec.querySelectorAll('.ly')],caps:[...sec.querySelectorAll('[data-at]')],dots:[...sec.querySelectorAll('.dots b')]}));
+const sm=t=>t*t*(3-2*t);
+function seqTick(){for(const o of S){const r=o.sec.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)continue;const q=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));const n=o.ly.length,x=q*n;
+ o.ly.forEach((l,i)=>{const local=x-i;const p=i===0?1:sm(Math.min(1,Math.max(0,(local+.22)/.3)));
+  l.style.opacity=p>0?1:0;l.style.clipPath='inset('+((1-p)*100).toFixed(2)+'% 0 0 0)';const k=Math.min(1,Math.max(0,(local+.25)/1.3));l.firstElementChild.style.transform='scale('+(1.12-.12*k)+')';});
+ o.caps.forEach(c=>{const [a,b]=c.dataset.at.split('-').map(Number);c.classList.toggle('on',q>=a&&(q<b||b===1))});
+ o.dots.forEach((d,i)=>{d.style.transform='scaleX('+Math.min(1,Math.max(0,x-i))+')'})}
+ requestAnimationFrame(seqTick)}
+requestAnimationFrame(seqTick);
+const nav=document.querySelector('nav.top');
+function overVid(){return [...V,...S].some(o=>{const r=o.sec.getBoundingClientRect();return r.top<=90&&r.bottom>=90})}
+function navc(){nav.classList.toggle('solid',scrollY>innerHeight*.85&&!overVid())}
+addEventListener('scroll',navc,{passive:true});navc();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)});
+document.querySelectorAll('[data-gal]').forEach(b=>b.addEventListener('click',()=>{const g=document.getElementById(b.dataset.gal);g.scrollBy({left:(b.dataset.dir==='1'?1:-1)*g.clientWidth*.7,behavior:'smooth'})}));
+document.querySelectorAll('form[data-preview]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const n=f.querySelector('[name=name]');const note=f.querySelector('.note');const who=(n&&n.value.trim())||'there';note.textContent='Thank you, '+who+'. This is a concept site by Siteline, so nothing was sent. On a live site this request would go straight to '+(f.dataset.preview||'the team')+'.';note.classList.add('on');}));
+}
+</script>
+<script>{
+const R=[
+ {n:'Bay Residences',d:'Two and three bedroom homes on the lower floors, close enough to the water to hear it.',img:'img/3-penthouse.webp',s:[['Floors','4 to 19'],['Bedrooms','2 to 3'],['Interiors','1,450 to 2,300 sq ft'],['Starting at','$1.9M']]},
+ {n:'Sky Residences',d:'Full-floor-width homes with corner living rooms and views to the Atlantic.',img:'img/4-terrace.webp',s:[['Floors','20 to 29'],['Bedrooms','3 to 4'],['Interiors','2,600 to 3,900 sq ft'],['Starting at','$3.6M']]},
+ {n:'Penthouses',d:'Three penthouses crowning the tower, each with a private plunge pool and double-height living room.',img:'img/5-night.webp',s:[['Floors','30 to 32'],['Bedrooms','5'],['Interiors','6,200 sq ft and up'],['Starting at','$9.5M']]}];
+const tabs=document.querySelector('.tabs');tabs.innerHTML=R.map((r,i)=>'<button role="tab" aria-selected="'+(i===0)+'" data-i="'+i+'">'+r.n+'</button>').join('');
+const img=document.getElementById('r-img');
+function show(i){const r=R[i];document.getElementById('r-name').textContent=r.n;document.getElementById('r-desc').textContent=r.d;
+ document.getElementById('r-specs').innerHTML=r.s.map(x=>'<div><dt>'+x[0]+'</dt><dd>'+x[1]+'</dd></div>').join('');
+ img.style.opacity=0;setTimeout(()=>{img.src=r.img;img.style.opacity=1},250);
+ tabs.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-selected',j===i));}
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});show(0);
+const cmp=document.getElementById('cmp'),rg=cmp.querySelector('input');
+rg.addEventListener('input',()=>cmp.style.setProperty('--x',rg.value+'%'));
+}</script>
+</body></html>

@@ -418,7 +418,7 @@ header.solid{background:rgba(217,226,234,.72);backdrop-filter:blur(14px);-webkit
 .proj:hover .mock.photo>img{transform:scale(1.05)}
 .dscr .mock.photo h4{font-size:8cqi;max-width:70%}
 .phone .dscr .mock.photo h4{font-size:12cqi;max-width:100%}
-@media (max-width:900px){.proj{width:84vw}.wtabs{flex-wrap:nowrap;width:100%;justify-content:space-between;gap:6px}.wtabs button{flex:1;padding:12px 6px;font-size:13px;white-space:nowrap}.warr{display:none}.proj-meta{flex-direction:column;align-items:flex-start;gap:10px}.proj-meta .tag{font-size:11px;white-space:normal}}
+@media (max-width:900px){.proj{width:84vw}.wtabs{flex-wrap:nowrap;width:100%;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px;width:calc(100% + 40px)}.wtabs::-webkit-scrollbar{display:none}.wtabs button{flex:none;padding:12px 14px;font-size:13px;white-space:nowrap}.warr{display:none}.proj-meta{flex-direction:column;align-items:flex-start;gap:10px}.proj-meta .tag{font-size:11px;white-space:normal}}
 </style>
 <section class="work" id="work">
   <div class="wrap work-head">
@@ -444,8 +444,14 @@ header.solid{background:rgba(217,226,234,.72);backdrop-filter:blur(14px);-webkit
         <h4>Skin, done quietly.</h4><span class="mbtn">Book a visit</span></div></div>
       <div class="proj-meta"><h3>Med spa</h3><span class="tag">Concept · Design District &middot; View live&nbsp;&#8599;&#xFE0E;</span></div>
     </a>
+    <a href="/counter/" class="proj hov tilt">
+      <div class="screen"><div class="glare"></div><div class="mock photo"><img src="work/counter.webp" alt="Counter boxing club concept website" loading="lazy">
+        <div class="mnav"><span>Counter</span><span>Programs · Schedule</span></div>
+        <h4 style="font-weight:800;text-transform:uppercase;letter-spacing:-.03em;line-height:.86">Hit hard.<br>Stay humble.</h4><span class="mbtn">Claim your free round</span></div></div>
+      <div class="proj-meta"><h3>Boxing club</h3><span class="tag">Concept · Wynwood &middot; View live&nbsp;&#8599;&#xFE0E;</span></div>
+    </a>
   </div>
-  <div class="wrap wnav"><div class="wtabs" id="wtabs"><button class="on">Yacht charter</button><button>Real estate</button><button>Med spa</button></div>
+  <div class="wrap wnav"><div class="wtabs" id="wtabs"><button class="on">Yacht charter</button><button>Real estate</button><button>Med spa</button><button>Boxing club</button></div>
     <div class="warr"><span class="ct" id="wct">01 / 03</span><button id="wprev" aria-label="Previous concept"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 5l-7 7 7 7"/></svg></button><button id="wnext" aria-label="Next concept"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
   </div>
 </section>

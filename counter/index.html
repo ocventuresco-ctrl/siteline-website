@@ -550,19 +550,11 @@ function intro() {
 }
 
 if (hasG && !RM) {
-  /* marquee driven by scroll velocity */
+  /* marquee: steady speed */
   const lines = [...document.querySelectorAll('.mq .ln')];
-  const pos = lines.map(() => 0); let vel = 0;
-  ScrollTrigger.create({trigger: '.mq', start: 'top bottom', end: 'bottom top', onUpdate: s => { vel = s.getVelocity(); }});
-  gsap.ticker.add(() => {
-    const boost = Math.min(Math.abs(vel) / 120, 18);
-    lines.forEach((l, i) => {
-      const d = +l.dataset.d, half = l.scrollWidth / 2;
-      pos[i] = (pos[i] + d * (1.1 + boost)) % half; if (pos[i] > 0) pos[i] -= half;
-      l.style.transform = `translate3d(${pos[i]}px,0,0) skewX(${gsap.utils.clamp(-14, 14, -vel / 260) * d}deg)`;
-    });
-    vel *= .92;
-  });
+  const pos = lines.map(() => 0);
+  gsap.ticker.add((t, dt) => { lines.forEach((l, i) => { const d = +l.dataset.d, half = l.scrollWidth / 2;
+    pos[i] = (pos[i] + d * dt * .11) % half; if (pos[i] > 0) pos[i] -= half; l.style.transform = `translate3d(${pos[i]}px,0,0)`; }); });
 
   /* manifesto punches */
   gsap.utils.toArray('#manh .l span').forEach((s, i) => gsap.from(s, {yPercent: 110, scale: 1.12, rotate: 2, duration: 1, ease: 'expo.out', scrollTrigger: {trigger: s, start: 'top 88%'}}));
@@ -604,14 +596,9 @@ heads.forEach(h => { h.querySelectorAll('.rv').forEach(x => x.classList.remove('
 if (hasG && !RM) {
   heads.forEach(h => {
     const ch = splitChars(h), sec = h.closest('section') || h;
-    gsap.from(ch, {yPercent: 90, opacity: 0, rotate: () => gsap.utils.random(-12, 12), fontVariationSettings: "'wdth' 125", stagger: .028, duration: 1, ease: 'expo.out',
-      scrollTrigger: {trigger: h, start: 'top 86%', onEnter: () => setTimeout(() => { sec.classList.remove('slam'); void sec.offsetWidth; sec.classList.add('slam'); }, 260)}});
+    gsap.from(ch, {yPercent: 90, opacity: 0, fontVariationSettings: "'wdth' 125", stagger: .028, duration: 1, ease: 'expo.out',
+      scrollTrigger: {trigger: h, start: 'top 86%'}});
   });
-  /* skew with scroll speed */
-  const sk = gsap.utils.toArray('.cc, .tier, .pr .im img, .round .clk');
-  const setters = sk.map(el => gsap.quickTo(el, 'skewY', {duration: .5, ease: 'power3'}));
-  let skv = 0; ScrollTrigger.create({onUpdate: st => { skv = gsap.utils.clamp(-5, 5, st.getVelocity() / -400); }});
-  gsap.ticker.add(() => { skv *= .88; if (Math.abs(skv) < .01) skv = 0; setters.forEach(f => f(skv)); });
   /* hero breathes after the intro */
   gsap.to('.hero .ph img', {scale: 1.05, duration: 9, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 4});
 }

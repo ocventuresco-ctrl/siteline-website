@@ -103,8 +103,12 @@ body::after{content:'';position:fixed;inset:-50%;z-index:90;pointer-events:none;
 .man .stats div span{font-variation-settings:'wdth' 125;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
 
 /* ---------- the round ---------- */
-.round{position:relative;height:400vh;background:var(--ink)}
-.round .st{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.round{position:relative;background:var(--ink)}
+.round .st{position:relative;height:100vh;height:100svh;min-height:640px;overflow:hidden}
+.rtabs{display:flex;gap:6px;margin-top:22px;flex-wrap:wrap}
+.rtabs button{font-variation-settings:'wdth' 125;font-weight:600;font-size:11px;letter-spacing:.18em;text-transform:uppercase;padding:12px 16px;border:1px solid var(--line);color:var(--mute);transition:all .3s}
+.rtabs button.on{border-color:var(--red);color:var(--bone)}
+.rtabs button:hover{color:var(--bone)}
 .round .bg{position:absolute;inset:0}
 .round .bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity .8s,transform 1.6s cubic-bezier(.2,.8,.2,1)}
 .round .bg img.on{opacity:.55;transform:scale(1)}
@@ -279,8 +283,8 @@ footer .by a{text-decoration:underline}
  .nav .bk{display:none}
  .hero .meta .eyebrow:last-child{display:none}
  .man .sub{grid-template-columns:1fr}
- .round{height:360vh}
- .round .in{grid-template-columns:1fr;align-content:center;gap:28px;padding-top:70px}
+ .round .st{height:auto;min-height:100svh}
+ .round .in{grid-template-columns:1fr;align-content:center;gap:28px;padding-top:110px;padding-bottom:70px;height:auto;min-height:100svh}
  .round .phs{min-height:290px}
  .pr .hd{grid-template-columns:34px 1fr auto}
  .pr .tg{display:none}
@@ -359,6 +363,7 @@ footer .by a{text-decoration:underline}
         <p class="eyebrow lbl"><i></i>Inside one round</p>
         <div class="clk cond" id="clk">3:00</div>
         <div class="prog"><i id="rp"></i><b style="left:33.33%"></b><b style="left:66.66%"></b></div>
+        <div class="rtabs"><button class="on">Warm up</button><button>Pads</button><button>Bags</button></div>
       </div>
       <div class="phs">
         <div class="phase on"><p class="eyebrow">0:00 to 1:00</p><h3 class="cond">Wrap up.<br>Warm up.</h3><p>Rope, shadow work and footwork drills. Your coach watches your stance before you throw a single punch.</p><div class="combo"><span>Rope</span><span>Shadow</span><span>Footwork</span></div></div>
@@ -509,24 +514,21 @@ addEventListener('resize', () => { layoutMask(); });
 })();
 
 function intro() {
-  if (!hasG || RM) { document.getElementById('hcopy').style.opacity = 1; return; }
-  gsap.from(mg, {scale: 1.15, svgOrigin: `${innerWidth / 2} ${mk.clientHeight / 2}`, duration: 1.4, ease: 'expo.out'});
-  gsap.from('#meta > *', {y: 20, opacity: 0, stagger: .08, duration: .9, delay: .2, ease: 'power3.out'});
+  const hc = document.getElementById('hcopy');
+  if (!hasG || RM) { hc.style.opacity = 1; hc.style.pointerEvents = 'auto'; mk.style.display = 'none'; document.getElementById('shade').style.opacity = 1; return; }
+  gsap.timeline()
+    .from(mg, {scale: 1.15, svgOrigin: `${innerWidth / 2} ${mk.clientHeight / 2}`, duration: 1.1, ease: 'expo.out'})
+    .from('#meta > *', {y: 20, opacity: 0, stagger: .08, duration: .7, ease: 'power3.out'}, 0)
+    .to('#meta', {opacity: 0, duration: .3}, 1.2)
+    .to(mg, {scale: MOB ? 60 : 44, svgOrigin: () => origin.join(' '), duration: 1.5, ease: 'expo.in'}, 1.2)
+    .to('.hero .ph img', {scale: 1, duration: 2.4, ease: 'power3.out'}, 1.2)
+    .set(mk, {opacity: 0}, 2.7)
+    .to('#shade', {opacity: 1, duration: .6}, 2.5)
+    .fromTo(hc, {opacity: 0, y: 30}, {opacity: 1, y: 0, duration: .8, ease: 'power3.out', onStart: () => hc.style.pointerEvents = 'auto'}, 2.6)
+    .fromTo('#hcopy h1 span', {yPercent: 60, opacity: 0}, {yPercent: 0, opacity: 1, stagger: .1, duration: .9, ease: 'expo.out'}, 2.6);
 }
 
 if (hasG && !RM) {
-  /* hero zoom through the O */
-  const tl = gsap.timeline({scrollTrigger: {trigger: '#hero', start: 'top top', end: () => '+=' + innerHeight * 1.6, pin: true, scrub: .6, invalidateOnRefresh: true}});
-  tl.to(mg, {scale: MOB ? 60 : 44, svgOrigin: () => origin.join(' '), ease: 'power2.in', duration: 1}, 0)
-    .to('#meta', {opacity: 0, duration: .2}, 0)
-    .to('.hero .ph img', {scale: 1, ease: 'none', duration: 1.1}, 0)
-    .set(mk, {opacity: 0}, .98)
-    .to('#shade', {opacity: 1, duration: .3}, .85)
-    .fromTo('#hcopy', {opacity: 0, y: 40}, {opacity: 1, y: 0, duration: .35}, .95)
-    .fromTo('#hcopy h1 span', {yPercent: 40, opacity: 0}, {yPercent: 0, opacity: 1, stagger: .08, duration: .3}, .95)
-    .to({}, {duration: .35});
-  tl.eventCallback('onUpdate', () => { document.getElementById('hcopy').style.pointerEvents = tl.progress() > .9 ? 'auto' : 'none'; });
-
   /* marquee driven by scroll velocity */
   const lines = [...document.querySelectorAll('.mq .ln')];
   const pos = lines.map(() => 0); let vel = 0;
@@ -544,27 +546,29 @@ if (hasG && !RM) {
   /* manifesto punches */
   gsap.utils.toArray('#manh .l span').forEach((s, i) => gsap.from(s, {yPercent: 110, scale: 1.12, rotate: 2, duration: 1, ease: 'expo.out', scrollTrigger: {trigger: s, start: 'top 88%'}}));
 
-  /* the round */
-  const clk = document.getElementById('clk'), rp = document.getElementById('rp'), phases = [...document.querySelectorAll('.round .phase')], bgs = [...document.querySelectorAll('.round .bg img')], flash = document.getElementById('flash');
-  let curP = 0, rung = false;
-  ScrollTrigger.create({trigger: '#round', start: 'top top', end: 'bottom bottom', onUpdate: s => {
-    const p = s.progress, left = Math.max(0, 180 - Math.round(p * 180));
-    clk.textContent = Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0');
-    rp.style.transform = `scaleX(${p})`;
-    const ph = Math.min(2, Math.floor(p * 3));
-    if (ph !== curP) { phases[curP].classList.remove('on'); bgs[curP].classList.remove('on'); phases[ph].classList.add('on'); bgs[ph].classList.add('on'); curP = ph; flash.animate([{opacity: .7}, {opacity: 0}], {duration: 500}); }
-    const combo = phases[ph].querySelectorAll('.combo span'), local = p * 3 - ph;
-    combo.forEach((c, i) => c.classList.toggle('hit', local > (i + .5) / (combo.length + 1)));
-    if (p > .995 && !rung) { rung = true; clk.classList.remove('ding'); void clk.offsetWidth; clk.classList.add('ding'); flash.animate([{opacity: .9}, {opacity: 0}], {duration: 700}); }
-    if (p < .98) rung = false;
-  }});
-
   /* parallax */
   gsap.utils.toArray('.cc img').forEach(i => gsap.fromTo(i, {yPercent: -6}, {yPercent: 6, ease: 'none', scrollTrigger: {trigger: i.parentElement, scrub: true}}));
   gsap.fromTo('#fbi', {yPercent: -8, scale: 1.1}, {yPercent: 8, scale: 1, ease: 'none', scrollTrigger: {trigger: '.fb', scrub: true}});
-} else {
-  document.getElementById('hcopy').style.opacity = 1; document.getElementById('hcopy').style.pointerEvents = 'auto'; mk.style.display = 'none'; document.getElementById('shade').style.opacity = 1;
 }
+
+/* the round: plays on its own when it comes into view */
+(() => {
+  const clk = document.getElementById('clk'), rp = document.getElementById('rp'), phases = [...document.querySelectorAll('.round .phase')], bgs = [...document.querySelectorAll('.round .bg img')], flash = document.getElementById('flash'), tabs = [...document.querySelectorAll('.rtabs button')];
+  const PH = 6000, TOTAL = PH * 3; let t = 0, last = 0, running = false, cur = 0, rest = 0;
+  const setPhase = ph => { if (ph === cur) return; phases[cur].classList.remove('on'); bgs[cur].classList.remove('on'); phases[ph].classList.add('on'); bgs[ph].classList.add('on'); tabs.forEach((b, i) => b.classList.toggle('on', i === ph)); cur = ph; if (!RM) flash.animate([{opacity: .45}, {opacity: 0}], {duration: 500}); };
+  const draw = () => { const p = Math.min(1, t / TOTAL), left = 180 - Math.round(p * 180);
+    clk.textContent = Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0'); rp.style.transform = `scaleX(${p})`;
+    const ph = Math.min(2, Math.floor(t / PH)); setPhase(ph);
+    const combo = phases[ph].querySelectorAll('.combo span'), local = (t - ph * PH) / PH;
+    combo.forEach((c, i) => c.classList.toggle('hit', local > (i + .5) / (combo.length + 1))); };
+  const loop = now => { const dt = Math.min(64, now - last); last = now;
+    if (running) { if (rest > 0) { rest -= dt; if (rest <= 0) t = 0; } else { t += dt; if (t >= TOTAL) { t = TOTAL; rest = 2600; clk.classList.remove('ding'); void clk.offsetWidth; clk.classList.add('ding'); if (!RM) flash.animate([{opacity: .7}, {opacity: 0}], {duration: 700}); } } draw(); }
+    requestAnimationFrame(loop); };
+  tabs.forEach((b, i) => b.addEventListener('click', () => { t = i * PH + 1; rest = 0; draw(); }));
+  new IntersectionObserver(es => es.forEach(e => { running = e.isIntersecting; }), {threshold: .35}).observe(document.getElementById('round'));
+  if (RM) { draw(); return; }
+  requestAnimationFrame(n => { last = n; loop(n); });
+})();
 
 /* reveals + counters */
 const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; e.target.classList.add('in'); io.unobserve(e.target);

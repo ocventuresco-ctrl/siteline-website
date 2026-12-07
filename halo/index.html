@@ -51,7 +51,7 @@ nav .btn{height:42px;padding:0 18px;font-size:14px}
 /* hero */
 .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,64px);padding:clamp(28px,5vw,64px) var(--pad) clamp(40px,6vw,90px);align-items:end;min-height:calc(100svh - 120px)}
 .hero h1{font-size:clamp(54px,8.6vw,138px);line-height:.92;margin:22px 0 28px}
-.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .ln{display:block;overflow:hidden;padding:.12em .08em .26em 0;margin:-.12em -.08em -.2em 0}
 .hero h1 .ln span{display:inline-block}
 .hero p.lede{max-width:440px;font-size:18px;color:var(--mute)}
 .hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
@@ -275,6 +275,11 @@ footer{padding:clamp(60px,8vw,110px) var(--pad) 30px;background:var(--ink);color
   .visit{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+/* fine film grain over video, reads as cinematic and hides compression softness */
+.vgrain{position:absolute;inset:-50%;pointer-events:none;z-index:1;opacity:.13;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:vgr 1s steps(4) infinite}
+@keyframes vgr{25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-2%)}}
+@media (prefers-reduced-motion:reduce){.vgrain{animation:none}}
 </style>
 </head>
 <body class="no-js">
@@ -298,7 +303,7 @@ footer{padding:clamp(60px,8vw,110px) var(--pad) 30px;background:var(--ink);color
     <div class="meta"><div><b>Free</b>First consult</div><div><b>4</b>Private suites</div><div><b>Mon–Sat</b>9am to 7pm</div></div>
   </div>
   <div class="arch rv">
-    <video src="v/a.mp4" poster="v/a.jpg" autoplay muted loop playsinline preload="metadata"></video>
+    <video src="v/a.mp4" poster="v/a.jpg" autoplay muted loop playsinline preload="metadata"></video><span class="vgrain" aria-hidden="true"></span>
     <div class="tag"><span class="dot"></span><span id="nextSlot">Next opening today, 4:30pm</span></div>
   </div>
 </header>

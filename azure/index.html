@@ -48,7 +48,7 @@ nav .btn{height:42px;padding:0 18px;font-size:14px}
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,24,43,.55) 0%,rgba(6,24,43,0) 28%,rgba(6,24,43,0) 52%,rgba(6,24,43,.85) 100%)}
 .hcopy{position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:150px;display:flex;justify-content:space-between;align-items:end;gap:30px}
 .hero h1{font-size:clamp(64px,10.5vw,176px);line-height:.86;letter-spacing:-.02em}
-.hero h1 .w{display:inline-block;overflow:hidden;vertical-align:bottom}
+.hero h1 .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding:.12em .06em .24em;margin:-.12em -.06em -.24em}
 .hero h1 .w>span{display:inline-block}
 .hcopy p{max-width:340px;color:rgba(243,235,221,.85);font-size:17px}
 .bar{position:absolute;z-index:3;left:var(--pad);right:var(--pad);bottom:34px;display:grid;grid-template-columns:repeat(4,1fr) auto;background:rgba(243,235,221,.12);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);border:1px solid rgba(243,235,221,.22);border-radius:6px;overflow:hidden}
@@ -214,6 +214,7 @@ footer{padding:clamp(60px,8vw,110px) var(--pad) 28px;border-top:1px solid var(--
   body{font-size:15px}
   .logo b{font-size:26px}.logo span{display:none}
   .hero{min-height:700px}
+  .hero:after{background:linear-gradient(180deg,rgba(6,24,43,.55) 0%,rgba(6,24,43,.12) 20%,rgba(6,24,43,.5) 40%,rgba(6,24,43,.88) 75%,rgba(6,24,43,.95) 100%)}
   .hero h1{font-size:clamp(58px,17vw,84px)}
   .hcopy{bottom:270px}
   .hcopy p{font-size:15px}
@@ -235,6 +236,11 @@ footer{padding:clamp(60px,8vw,110px) var(--pad) 28px;border-top:1px solid var(--
   .spec div:nth-child(odd){margin-right:0}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+/* fine film grain over video, reads as cinematic and hides compression softness */
+.vgrain{position:absolute;inset:-50%;pointer-events:none;z-index:1;opacity:.13;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:vgr 1s steps(4) infinite}
+@keyframes vgr{25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-2%)}}
+@media (prefers-reduced-motion:reduce){.vgrain{animation:none}}
 </style>
 </head>
 <body class="no-js">
@@ -245,7 +251,7 @@ footer{padding:clamp(60px,8vw,110px) var(--pad) 28px;border-top:1px solid var(--
 </nav>
 
 <header class="hero" id="top">
-  <video src="v/a.mp4" poster="v/a.jpg" autoplay muted loop playsinline preload="metadata"></video>
+  <video poster="v/a.jpg" autoplay muted loop playsinline preload="metadata"><source src="v/a-m.mp4" media="(max-aspect-ratio: 1/1)" type="video/mp4"><source src="v/a.mp4" type="video/mp4"></video><span class="vgrain" aria-hidden="true"></span>
   <div class="hcopy">
     <h1 class="serif"><span class="w"><span>Miami,</span></span><br><span class="w"><span class="it">from the</span></span> <span class="w"><span>water.</span></span></h1>
     <p>One 120-foot yacht, five crew and a day planned around you. Build your route below and see the price as you go.</p>
@@ -372,7 +378,7 @@ footer{padding:clamp(60px,8vw,110px) var(--pad) 28px;border-top:1px solid var(--
 </section>
 
 <section class="quote">
-  <video src="v/b.mp4" poster="v/b.jpg" autoplay muted loop playsinline preload="none"></video>
+  <video poster="v/b.jpg" autoplay muted loop playsinline preload="none"><source src="v/b-m.mp4" media="(max-aspect-ratio: 1/1)" type="video/mp4"><source src="v/b.mp4" type="video/mp4"></video><span class="vgrain" aria-hidden="true"></span>
   <blockquote class="rv">The skyline looks better <span class="it">from out here</span>.<cite>Sunset departures daily at 5pm</cite></blockquote>
 </section>
 

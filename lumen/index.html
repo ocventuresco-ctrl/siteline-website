@@ -1,266 +1,424 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lumen Residences, Miami</title>
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/1-hero.webp">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumen · Residences on Biscayne Bay</title>
+<meta name="description" content="Lumen is 96 residences on a private Edgewater peninsula. Explore every floor, plan and view, and register your interest.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/bodoni-moda@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/bodoni-moda@5/wght-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/manrope@5/index.css">
 <style>
-:root{--bg:#ffffff;--ink:#101820;--muted:#5b6672;--line:rgba(16,24,32,.12);--accent:#1f4d68;--onaccent:#fff;--dark:#0e1820;--field:#f3f5f7;--rad:6px;--disp:'Instrument Serif',Georgia,serif;--sans:'Inter',system-ui,sans-serif;--wordtrack:.32em;--h1track:-.01em}
-
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:auto}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
-img{display:block;max-width:100%}
-a{color:inherit}
-button,input,select,textarea{font:inherit;color:inherit}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-/* loader */
-#ld{position:fixed;inset:0;z-index:100;background:var(--dark);color:#fff;display:grid;place-items:center;transition:opacity .9s ease,visibility .9s}
-#ld.out{opacity:0;visibility:hidden}
-#ld .w{font:400 clamp(28px,5vw,44px)/1 var(--disp);letter-spacing:var(--wordtrack)}
-#ld .bar{width:min(260px,60vw);height:1px;background:rgba(255,255,255,.18);margin:26px auto 12px;position:relative;overflow:hidden}
-#ld .bar i{position:absolute;inset:0;background:#fff;transform-origin:left;transform:scaleX(0);transition:transform .3s}
-#ld .pc{font-size:12px;opacity:.6;text-align:center;font-variant-numeric:tabular-nums}
-/* nav */
-nav.top{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px max(4vw,16px);color:#fff;transition:background .4s,color .4s,padding .4s}
-nav.top.solid{background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--ink);padding-block:12px;border-bottom:1px solid var(--line)}
-nav.top .brand{font:400 22px/1 var(--disp);letter-spacing:var(--wordtrack);text-decoration:none;white-space:nowrap}
-nav.top .links{display:flex;gap:26px;font-size:14px}
-nav.top .links a{text-decoration:none;opacity:.85}
-nav.top .links a:hover{opacity:1}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 22px;border-radius:999px;border:1px solid currentColor;text-decoration:none;font-size:14px;font-weight:500;cursor:pointer;background:transparent;transition:background .3s,color .3s,transform .3s}
-.btn.fill{background:var(--accent);border-color:var(--accent);color:var(--onaccent)}
-.btn:hover{transform:translateY(-1px)}
-.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-@media(max-width:820px){nav.top .links{display:none}}
-/* hero */
-.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;color:#fff;background:var(--dark)}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08);animation:kb 14s ease-out forwards}
-@keyframes kb{to{transform:scale(1)}}
-.hero::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 45%,rgba(0,0,0,.62) 100%)}
-.hero .in{position:absolute;left:max(4vw,16px);right:max(4vw,16px);bottom:clamp(40px,9vh,96px);z-index:2;display:flex;align-items:flex-end;justify-content:space-between;gap:32px;flex-wrap:wrap}
-.hero h1{font:400 clamp(46px,8vw,118px)/.95 var(--disp);margin:0;letter-spacing:var(--h1track);max-width:11ch;text-wrap:balance}
-.hero p{max-width:40ch;margin:18px 0 0;font-size:17px;opacity:.9}
-.hero .meta{display:grid;grid-template-columns:repeat(2,auto);gap:14px 36px;font-size:13px}
-.hero .meta b{display:block;font:400 26px/1.1 var(--disp);letter-spacing:0}
-.hero .meta span{opacity:.75}
-.hero .ctas{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
-.hero .btn{color:#fff}
-.hero .btn.fill{color:var(--onaccent)}
-/* video */
-.vid{position:relative;height:100svh;min-height:520px;overflow:hidden;background:var(--dark)}
-.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.vid .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.5),rgba(0,0,0,0) 55%);pointer-events:none}
-.vid .cap{position:absolute;left:max(4vw,16px);bottom:clamp(48px,12vh,120px);max-width:min(460px,86vw);color:#fff;opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease;pointer-events:none}
-.vid .cap.on{opacity:1;transform:none}
-.vid .cap small{display:block;font-size:13px;opacity:.75;margin-bottom:10px}
-.vid .cap h2{font:400 clamp(34px,4.6vw,64px)/1 var(--disp);margin:0 0 14px;letter-spacing:var(--h1track);text-wrap:balance}
-.vid .cap p{margin:0;font-size:17px;opacity:.9}
-.vid .ctl{position:absolute;right:max(4vw,16px);bottom:clamp(48px,12vh,120px);display:flex;align-items:center;gap:14px;color:#fff;font-size:12px}
-.vid .ctl i{display:block;width:120px;height:1px;background:rgba(255,255,255,.25);position:relative}
-.vid .ctl i b{position:absolute;inset:0;background:#fff;transform-origin:left;transform:scaleX(0)}
-.vid .ctl button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.6);background:rgba(0,0,0,.15);color:#fff;cursor:pointer;font-size:14px;backdrop-filter:blur(6px)}
-@media(max-width:700px){.vid .ctl i{display:none}.vid .shade{background:linear-gradient(0deg,rgba(0,0,0,.6),rgba(0,0,0,0) 60%)}.vid .ctl{bottom:auto;top:84px}}
-/* still sequence */
-.seq{position:relative;height:360vh;background:var(--dark)}
-.seq .stick{position:sticky;top:0;height:100svh;overflow:hidden}
-.seq .ly{position:absolute;inset:0;opacity:0;will-change:opacity,transform}
-.seq .ly img{width:100%;height:100%;object-fit:cover;will-change:transform}
-.seq .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.5),rgba(0,0,0,0) 55%);pointer-events:none}
-.seq .cap{position:absolute;left:max(4vw,16px);bottom:clamp(48px,12vh,120px);max-width:min(460px,86vw);color:#fff;opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease;pointer-events:none}
-.seq .cap.on{opacity:1;transform:none}
-.seq .cap small{display:block;font-size:13px;opacity:.75;margin-bottom:10px}
-.seq .cap h2{font:400 clamp(34px,4.6vw,64px)/1 var(--disp);margin:0 0 14px;letter-spacing:var(--h1track);text-wrap:balance}
-.seq .cap p{margin:0;font-size:17px;opacity:.9}
-.seq .dots{position:absolute;right:max(4vw,16px);bottom:clamp(48px,12vh,120px);display:flex;gap:8px}
-.seq .dots i{width:28px;height:2px;background:rgba(255,255,255,.3);position:relative;overflow:hidden}
-.seq .dots i b{position:absolute;inset:0;background:#fff;transform-origin:left;transform:scaleX(0)}
-@media(max-width:700px){.seq .shade{background:linear-gradient(0deg,rgba(0,0,0,.6),rgba(0,0,0,0) 60%)}}
-/* sections */
-.band{padding:clamp(72px,11vw,150px) max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-.kick{font-size:13px;color:var(--muted);margin:0 0 16px}
-h2.t{font:400 clamp(36px,4.8vw,64px)/1.02 var(--disp);margin:0 0 22px;letter-spacing:var(--h1track);text-wrap:balance;max-width:16ch}
-.lead{font-size:18px;color:var(--muted);max-width:56ch;margin:0}
-.rv{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s ease}
-.rv.in{opacity:1;transform:none}
-.dark{background:var(--dark);color:#fff}
-.dark .kick,.dark .lead{color:rgba(255,255,255,.7)}
-.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(32px,6vw,96px);align-items:center}
-@media(max-width:900px){.split{grid-template-columns:minmax(0,1fr)}}
-.ph{border-radius:var(--rad);overflow:hidden;position:relative}
-.ph img{width:100%;height:100%;object-fit:cover}
-/* gallery */
-.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(5vw,16px) 8px;scrollbar-width:none}
-.gal::-webkit-scrollbar{display:none}
-.gal figure{flex:0 0 min(78vw,820px);margin:0;scroll-snap-align:center;border-radius:var(--rad);overflow:hidden;aspect-ratio:16/10;position:relative}
-.gal figure img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s ease}
-.gal figure:hover img{transform:scale(1.04)}
-.gal figcaption{position:absolute;left:18px;bottom:16px;color:#fff;font-size:14px;text-shadow:0 1px 12px rgba(0,0,0,.5)}
-.galnav{display:flex;gap:10px;justify-content:flex-end;max-width:1240px;margin:0 auto 22px;padding:0 max(5vw,16px)}
-.galnav button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:18px}
-/* form */
-.form{display:grid;gap:14px;max-width:560px}
-.form .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media(max-width:600px){.form .row{grid-template-columns:1fr}}
-.form label{display:grid;gap:6px;font-size:13px;color:var(--muted)}
-.form input,.form select,.form textarea{min-height:50px;padding:12px 16px;border-radius:12px;border:1px solid var(--line);background:var(--field);font-size:16px}
-.form textarea{min-height:110px;resize:vertical}
-.note{font-size:14px;padding:14px 16px;border-radius:12px;background:var(--field);border:1px solid var(--line);display:none}
-.note.on{display:block}
-footer{padding:56px max(5vw,16px) 40px;background:var(--dark);color:rgba(255,255,255,.75);font-size:14px}
-footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-end}
-footer .brand{font:400 28px/1 var(--disp);letter-spacing:var(--wordtrack);color:#fff}
-footer .by{margin-top:28px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12);font-size:13px;color:rgba(255,255,255,.55)}
-footer .by a{color:#fff}
-
-
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0 28px}
-.tabs button{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:14px}
-.tabs button[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
-.res{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
-.res .ph{aspect-ratio:4/3}
-.res .ph img{transition:opacity .5s}
-.rinfo h3{font:400 clamp(30px,3.4vw,44px)/1.05 var(--disp);margin:0 0 14px}
-.rinfo dl{display:grid;grid-template-columns:1fr 1fr;gap:18px 24px;margin:28px 0 32px;padding:24px 0;border-block:1px solid var(--line)}
-.rinfo dt{font-size:13px;color:var(--muted)}.rinfo dd{margin:2px 0 0;font:400 24px/1.2 var(--disp);white-space:nowrap}
-@media(max-width:900px){.res{grid-template-columns:minmax(0,1fr)}}
-.cmp{position:relative;margin-top:40px;aspect-ratio:16/9;border-radius:var(--rad);overflow:hidden;--x:50%;touch-action:pan-y}
-.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.cmp .night{position:absolute;inset:0;clip-path:inset(0 0 0 var(--x))}
-.cmp .handle{position:absolute;top:0;bottom:0;left:var(--x);width:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
-.cmp .handle i{position:absolute;top:0;bottom:0;width:1px;background:#fff}
-.cmp .handle span{position:absolute;bottom:18px;font-size:13px;color:#fff;white-space:nowrap;text-shadow:0 1px 10px rgba(0,0,0,.6)}
-.cmp .handle span:first-child{right:16px}.cmp .handle span:last-child{left:16px}
-.cmp .handle::after{content:"";position:absolute;width:46px;height:46px;border-radius:50%;border:1px solid #fff;background:rgba(255,255,255,.15);backdrop-filter:blur(6px)}
-.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
-.times{list-style:none;margin:0;padding:0;display:grid;gap:0}
-.times li{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:22px 0;border-bottom:1px solid var(--line)}
-.times b{font:400 clamp(30px,3.6vw,46px)/1 var(--disp);white-space:nowrap}
-.times span{color:var(--muted);text-align:right}
-
-</style></head><body>
-<div id="ld"><div><div class="w">LUMEN</div><div class="bar"><i></i></div><div class="pc">0%</div></div></div>
-
-<nav class="top"><a class="brand" href="#top">LUMEN</a>
-<div class="links"><a href="#arrival">The tower</a><a href="#residences">Residences</a><a href="#penthouse">Penthouse</a><a href="#location">Location</a></div>
-<a class="btn" href="#register">Register interest</a></nav>
-
-<header class="hero" id="top"><img src="img/1-hero.webp" alt="Lumen Residences tower on its peninsula in Biscayne Bay">
-<div class="in"><div><h1>A quieter way to live on the bay.</h1><p>Thirty-two floors of residences on a private Edgewater peninsula, with every home facing Biscayne Bay.</p>
-<div class="ctas"><a class="btn fill" href="#register">Register interest</a><a class="btn" href="#arrival">Watch the arrival</a></div></div>
-<div class="meta"><div><b>96</b><span>Residences</span></div><div><b>$1.9M</b><span>Starting price</span></div><div><b>32</b><span>Floors</span></div><div><b>2029</b><span>Completion</span></div></div></div></header>
-
-<section class="seq" id="arrival"><div class="stick"><div class="ly"><img src="img/2-approach.webp" alt="" decoding="async"></div><div class="ly"><img src="img/1-hero.webp" alt="" decoding="async"></div><div class="ly"><img src="img/5-night.webp" alt="" decoding="async"></div><div class="shade"></div>
-
-<div class="cap" data-at="0-0.3"><small>The arrival</small><h2>Arrive by water.</h2><p>Lumen sits on its own peninsula in Edgewater, minutes from the Design District and Brickell.</p></div>
-<div class="cap" data-at="0.36-0.64"><small>The tower</small><h2>Thirty-two floors. Ninety-six homes.</h2><p>No more than three residences per floor, each wrapped in its own terrace.</p></div>
-<div class="cap" data-at="0.7-1"><small>The design</small><h2>Built to disappear into the light.</h2><p>Pale stone, curved glass and slim balconies keep the view clean from every room.</p></div>
-<div class="dots"><i><b></b></i><i><b></b></i><i><b></b></i></div></div></section>
-
-<section class="band" id="residences"><div class="wrap">
-<p class="kick rv">Residences</p><h2 class="t rv">Three collections, one view.</h2>
-<div class="tabs rv" role="tablist"></div>
-<div class="res rv"><div class="ph"><img id="r-img" src="img/3-penthouse.webp" alt=""></div>
-<div class="rinfo"><h3 id="r-name"></h3><p id="r-desc" class="lead"></p><dl id="r-specs"></dl><a class="btn fill" href="#register">Request floor plans</a></div></div>
-</div></section>
-
-<section class="seq" id="penthouse"><div class="stick"><div class="ly"><img src="img/3-penthouse.webp" alt="" decoding="async"></div><div class="ly"><img src="img/4-terrace.webp" alt="" decoding="async"></div><div class="shade"></div>
-
-<div class="cap" data-at="0-0.3"><small>The penthouse</small><h2>Step inside.</h2><p>Ceilings over eleven feet, white oak floors and glass from wall to wall.</p></div>
-<div class="cap" data-at="0.36-0.64"><small>Living</small><h2>Open the whole room to the bay.</h2><p>Pocketing glass doors turn the living room and terrace into one space.</p></div>
-<div class="cap" data-at="0.7-1"><small>The terrace</small><h2>Your own pool above the water.</h2><p>Every penthouse has a private plunge pool on its terrace.</p></div>
-<div class="dots"><i><b></b></i><i><b></b></i></div></div></section>
-
-<section class="band dark"><div class="wrap">
-<p class="kick rv">Day and night</p><h2 class="t rv">See it at every hour.</h2><p class="lead rv">Drag across the tower to watch the sun go down over Lumen.</p>
-<div class="cmp rv" id="cmp"><img src="img/1-hero.webp" alt="Lumen by day"><div class="night"><img src="img/5-night.webp" alt="Lumen at night"></div>
-<div class="handle"><span>Day</span><i></i><span>Night</span></div>
-<input type="range" min="0" max="100" value="50" aria-label="Day to night"></div>
-</div></section>
-
-<section class="band" style="padding-inline:0"><div class="wrap" style="padding:0 max(5vw,16px)"><p class="kick rv">Gallery</p><h2 class="t rv">A closer look.</h2></div>
-<div class="galnav"><button data-gal="g1" data-dir="-1" aria-label="Previous">&larr;</button><button data-gal="g1" data-dir="1" aria-label="Next">&rarr;</button></div>
-<div class="gal" id="g1">
-<figure><img loading="lazy" src="img/1-hero.webp" alt=""><figcaption>The tower from the bay</figcaption></figure>
-<figure><img loading="lazy" src="img/3-penthouse.webp" alt=""><figcaption>Penthouse living room</figcaption></figure>
-<figure><img loading="lazy" src="img/4-terrace.webp" alt=""><figcaption>Penthouse terrace and plunge pool</figcaption></figure>
-<figure><img loading="lazy" src="img/5-night.webp" alt=""><figcaption>Lumen at blue hour</figcaption></figure>
-<figure><img loading="lazy" src="img/2-approach.webp" alt=""><figcaption>Arriving from Biscayne Bay</figcaption></figure>
-</div></section>
-
-<section class="band" id="location" style="background:var(--field)"><div class="wrap split">
-<div><p class="kick rv">Location</p><h2 class="t rv">Close to everything. Above all of it.</h2><p class="lead rv">Edgewater puts the Design District, Brickell and Miami Beach a short drive away, with the bay at your door.</p></div>
-<ul class="times rv"><li><b>6 min</b><span>Design District</span></li><li><b>10 min</b><span>Miami Beach</span></li><li><b>12 min</b><span>Brickell</span></li><li><b>15 min</b><span>Miami International Airport</span></li></ul>
-</div></section>
-
-<section class="band" id="register"><div class="wrap split">
-<div><p class="kick rv">Private previews</p><h2 class="t rv">Be first to choose your floor.</h2><p class="lead rv">Private previews of the sales gallery begin in spring 2027. Register and a sales advisor will reach out with floor plans and pricing.</p></div>
-<form class="form rv" data-preview="the sales team" novalidate>
-<div class="row"><label>Full name<input name="name" autocomplete="name" required></label><label>Email<input name="email" type="email" autocomplete="email" required></label></div>
-<div class="row"><label>Phone<input name="phone" type="tel" autocomplete="tel"></label><label>Collection<select name="col"><option>Bay Residences</option><option>Sky Residences</option><option>Penthouses</option><option>Not sure yet</option></select></label></div>
-<label>Anything we should know?<textarea name="msg"></textarea></label>
-<button class="btn fill" type="submit">Request a private preview</button><div class="note" role="status"></div></form>
-</div></section>
-
-<footer><div class="wrap"><div><div class="brand">LUMEN</div><p style="margin:12px 0 0">Residences on Biscayne Bay &middot; Sales gallery by appointment</p></div><a class="btn" style="color:#fff" href="#register">Register interest</a></div>
-<div class="wrap by">A concept website by <a href="/">Siteline</a>. Lumen Residences is a fictional development, and all prices and details are for demonstration.</div></footer>
-
-<script>
-{
-const ld=document.getElementById('ld'),ldb=ld.querySelector('.bar i'),ldp=ld.querySelector('.pc');
-let shown=false;function reveal(){if(shown)return;shown=true;ldb.style.transform='scaleX(1)';ldp.textContent='100%';setTimeout(()=>ld.classList.add('out'),250)}
-const heroImg=document.querySelector('.hero img');let pr=0;const pt=setInterval(()=>{pr=Math.min(.9,pr+.07);ldb.style.transform='scaleX('+pr+')';ldp.textContent=Math.round(pr*100)+'%'},120);
-function done(){clearInterval(pt);reveal()}
-if(heroImg.complete)done();else{heroImg.addEventListener('load',done);heroImg.addEventListener('error',done)}setTimeout(done,4000);
-const V=[...document.querySelectorAll('.vid')].map(sec=>{const v=sec.querySelector('video');const o={sec,v,caps:[...sec.querySelectorAll('[data-at]')],bar:sec.querySelector('.ctl b'),btn:sec.querySelector('.ctl button'),vis:false};
- o.btn.addEventListener('click',()=>{if(v.ended){v.currentTime=0;v.play().catch(()=>{})}else if(v.paused)v.play().catch(()=>{});else v.pause()});
- v.addEventListener('play',()=>{o.btn.textContent='\u275A\u275A';o.btn.setAttribute('aria-label','Pause')});
- v.addEventListener('pause',()=>{o.btn.textContent=v.ended?'\u21BB':'\u25B6';o.btn.setAttribute('aria-label',v.ended?'Replay':'Play')});
- v.addEventListener('ended',()=>{o.btn.textContent='\u21BB';o.btn.setAttribute('aria-label','Replay')});
- return o});
-const vio=new IntersectionObserver(es=>es.forEach(e=>{const o=V.find(x=>x.sec===e.target);o.vis=e.intersectionRatio>.55;
- if(o.vis){if(o.v.ended)o.v.currentTime=0;o.v.play().catch(()=>{})}else if(!o.v.paused)o.v.pause()}),{threshold:[0,.55,1]});
-V.forEach(o=>vio.observe(o.sec));
-function tick(){for(const o of V){const d=o.v.duration||8;const q=Math.min(1,o.v.currentTime/d);
-  for(const c of o.caps){const [a,b]=c.dataset.at.split('-').map(Number);c.classList.toggle('on',q>=a&&(q<b||(b===1&&q>=a)))}
-  if(o.bar)o.bar.style.transform='scaleX('+q+')';}
- requestAnimationFrame(tick)}
-requestAnimationFrame(tick);
-const S=[...document.querySelectorAll('.seq')].map(sec=>({sec,ly:[...sec.querySelectorAll('.ly')],caps:[...sec.querySelectorAll('[data-at]')],dots:[...sec.querySelectorAll('.dots b')]}));
-const sm=t=>t*t*(3-2*t);
-function seqTick(){for(const o of S){const r=o.sec.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)continue;const q=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));const n=o.ly.length,x=q*n;
- o.ly.forEach((l,i)=>{const local=x-i;const p=i===0?1:sm(Math.min(1,Math.max(0,(local+.22)/.3)));
-  l.style.opacity=p>0?1:0;l.style.clipPath='inset('+((1-p)*100).toFixed(2)+'% 0 0 0)';const k=Math.min(1,Math.max(0,(local+.25)/1.3));l.firstElementChild.style.transform='scale('+(1.12-.12*k)+')';});
- o.caps.forEach(c=>{const [a,b]=c.dataset.at.split('-').map(Number);c.classList.toggle('on',q>=a&&(q<b||b===1))});
- o.dots.forEach((d,i)=>{d.style.transform='scaleX('+Math.min(1,Math.max(0,x-i))+')'})}
- requestAnimationFrame(seqTick)}
-requestAnimationFrame(seqTick);
-const nav=document.querySelector('nav.top');
-function overVid(){return [...V,...S].some(o=>{const r=o.sec.getBoundingClientRect();return r.top<=90&&r.bottom>=90})}
-function navc(){nav.classList.toggle('solid',scrollY>innerHeight*.85&&!overVid())}
-addEventListener('scroll',navc,{passive:true});navc();
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'});
-document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)});
-document.querySelectorAll('[data-gal]').forEach(b=>b.addEventListener('click',()=>{const g=document.getElementById(b.dataset.gal);g.scrollBy({left:(b.dataset.dir==='1'?1:-1)*g.clientWidth*.7,behavior:'smooth'})}));
-document.querySelectorAll('form[data-preview]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const n=f.querySelector('[name=name]');const note=f.querySelector('.note');const who=(n&&n.value.trim())||'there';note.textContent='Thank you, '+who+'. This is a concept site by Siteline, so nothing was sent. On a live site this request would go straight to '+(f.dataset.preview||'the team')+'.';note.classList.add('on');}));
+:root{
+  --bg:#F3F1EC;--bg2:#E9E5DD;--ink:#141412;--mute:#6B675F;--line:rgba(20,20,18,.14);--bronze:#8A6A45;--bronze2:#B8956A;--dark:#161512;
+  --serif:'Bodoni Moda Variable','Bodoni Moda',ui-serif,serif;--sans:'Manrope Variable',Manrope,system-ui,sans-serif;
+  --pad:clamp(20px,4.5vw,72px)
 }
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:15.5px/1.6 var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.serif{font-family:var(--serif);font-weight:400;font-optical-sizing:auto}
+.it{font-style:italic}
+.lb{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);font-weight:600}
+.btn{display:inline-flex;align-items:center;gap:12px;height:50px;padding:0 24px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;transition:background .3s,color .3s}
+.btn-ink{background:var(--ink);color:var(--bg)}
+.btn-ink:hover{background:var(--bronze)}
+.btn-line{border:1px solid var(--ink)}
+.btn-line:hover{background:var(--ink);color:var(--bg)}
+
+/* header */
+header.top{position:fixed;inset:0 0 auto;z-index:50;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:18px var(--pad);transition:background .4s,box-shadow .4s}
+header.top.sc{background:rgba(243,241,236,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
+header.top .l{display:flex;gap:28px;font-size:13px;font-weight:500}
+header.top .l a{opacity:.7}header.top .l a:hover{opacity:1}
+header.top .mk{font-family:var(--serif);font-size:20px;letter-spacing:.34em;padding-left:.34em;opacity:0;transition:opacity .4s}
+header.top.sc .mk{opacity:1}
+header.top .r{display:flex;justify-content:flex-end}
+header.top .btn{height:42px;padding:0 18px;font-size:12px}
+
+/* masthead hero */
+.mast{padding:94px var(--pad) 0}
+.mast h1{font-size:clamp(90px,24.5vw,420px);line-height:.78;letter-spacing:-.035em;text-align:center;font-weight:400;white-space:nowrap}
+.mast h1 span{display:inline-block}
+.mrow{display:grid;grid-template-columns:1fr 2fr 1fr;gap:24px;align-items:end;margin:26px 0 22px;font-size:14px}
+.mrow p{max-width:300px}
+.mrow .c{text-align:center;font-family:var(--serif);font-style:italic;font-size:clamp(20px,1.8vw,26px)}
+.mrow .r{text-align:right;justify-self:end}
+.band{position:relative;height:min(78svh,820px);overflow:hidden;margin:0 calc(var(--pad)*-1)}
+.band img{width:100%;height:120%;object-fit:cover;object-position:50% 40%}
+.band .lines{position:absolute;inset:0;display:grid;grid-template-columns:repeat(6,1fr);pointer-events:none}
+.band .lines i{border-right:1px solid rgba(255,255,255,.18)}
+.band .chip{position:absolute;left:var(--pad);bottom:28px;background:var(--bg);padding:16px 20px;display:flex;gap:28px;font-size:13px}
+.band .chip b{display:block;font-family:var(--serif);font-weight:400;font-size:28px;line-height:1.1}
+
+/* statement */
+.stmt{padding:clamp(90px,12vw,180px) var(--pad);display:grid;grid-template-columns:1fr 3fr;gap:30px}
+.stmt h2{font-size:clamp(34px,4.4vw,72px);line-height:1.08;letter-spacing:-.01em;font-weight:400}
+.stmt h2 em{color:var(--bronze)}
+.stats{grid-column:2;display:grid;grid-template-columns:repeat(4,1fr);margin-top:60px;border-top:1px solid var(--ink)}
+.stats div{padding:18px 0 0}
+.stats b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(38px,4vw,62px);line-height:1}
+.stats span{font-size:13px;color:var(--mute)}
+
+/* water video */
+.water{position:relative;height:100svh;min-height:600px;overflow:hidden;color:#fff}
+.water video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.water:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.55),rgba(0,0,0,0) 55%)}
+.water .cap{position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:clamp(30px,5vw,60px);display:flex;justify-content:space-between;align-items:end;gap:30px}
+.water h2{font-size:clamp(48px,7vw,118px);line-height:.95;font-weight:400}
+.water p{max-width:340px;opacity:.88}
+
+/* explorer */
+#explore{padding:clamp(80px,10vw,150px) var(--pad);background:var(--bg)}
+.ehead{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:end;margin-bottom:40px}
+.ehead h2{font-size:clamp(44px,6vw,100px);line-height:.95;font-weight:400}
+.ehead p{color:var(--mute);max-width:420px;justify-self:end}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:26px}
+.filters button{height:40px;padding:0 16px;border:1px solid var(--line);font-size:13px;font-weight:500;transition:.25s}
+.filters button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filters .sp{flex:1}
+.legend{display:flex;gap:16px;font-size:12.5px;color:var(--mute)}
+.legend i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px}
+.egrid{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr) minmax(0,1.05fr);gap:clamp(14px,2vw,30px);align-items:start}
+.towerbox{position:sticky;top:84px;background:var(--dark);color:var(--bg);padding:22px 18px 18px;display:flex;flex-direction:column}
+.towerbox .lb{color:rgba(243,241,236,.55)}
+.tower{width:100%;height:auto;max-height:calc(100svh - 190px);margin:10px auto 0;display:block;touch-action:none}
+.fl{cursor:pointer}
+.fl rect.b{fill:rgba(243,241,236,.06);stroke:rgba(243,241,236,.2);stroke-width:.6;transition:fill .2s}
+.fl.av rect.b{fill:rgba(184,149,106,.22)}
+.fl.dim rect.b{fill:rgba(243,241,236,.03);stroke:rgba(243,241,236,.08)}
+.fl:hover rect.b{fill:rgba(243,241,236,.35)}
+.fl.on rect.b{fill:var(--bronze2);stroke:var(--bronze2)}
+.fl text{fill:rgba(243,241,236,.5);font:600 7px var(--sans);letter-spacing:.06em}
+.fl.on text{fill:var(--bg)}
+.tfoot{display:flex;justify-content:space-between;font-size:12px;color:rgba(243,241,236,.55);margin-top:10px}
+.units{border-top:1px solid var(--ink)}
+.fhead{display:flex;justify-content:space-between;align-items:baseline;padding:16px 0}
+.fhead b{font-family:var(--serif);font-weight:400;font-size:clamp(54px,6vw,90px);line-height:.9}
+.fhead span{text-align:right;font-size:13px;color:var(--mute)}
+.unit{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;width:100%;text-align:left;padding:16px 0;border-top:1px solid var(--line);transition:padding .3s,background .3s}
+.unit .id{font-family:var(--serif);font-size:22px;width:56px}
+.unit .d{font-size:14px}
+.unit .d small{display:block;color:var(--mute);font-size:12.5px}
+.unit .p{text-align:right;font-size:14px;font-weight:600}
+.unit .p small{display:block;font-weight:500;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.st-av{color:#3F7A4F}.st-rs{color:var(--bronze)}.st-sd{color:var(--mute)}
+.unit.sold{opacity:.5}
+.unit:hover:not(.sold){padding-left:10px}
+.unit.on{background:var(--bg2);padding-left:12px}
+.empty{padding:22px 0;color:var(--mute);border-top:1px solid var(--line)}
+.detail{background:#fff;padding:clamp(18px,2vw,28px)}
+.dtop{display:flex;justify-content:space-between;gap:16px;align-items:start}
+.dtop h3{font-family:var(--serif);font-weight:400;font-size:clamp(28px,2.6vw,40px);line-height:1}
+.dtop .pr{text-align:right;font-family:var(--serif);font-size:clamp(22px,2vw,30px)}
+.dtop .pr small{display:block;font:500 12px var(--sans);color:var(--mute)}
+.plan{margin:18px 0;background:var(--bg);aspect-ratio:4/3}
+.plan svg{width:100%;height:100%}
+.plan .rm{fill:#fff;stroke:var(--ink);stroke-width:1.4}
+.plan .tr{fill:#EDE6DA;stroke:var(--ink);stroke-width:1;stroke-dasharray:3 3}
+.plan text{font:600 8.5px var(--sans);letter-spacing:.08em;fill:var(--ink);text-transform:uppercase}
+.plan text.s{font-weight:500;fill:var(--mute);letter-spacing:0;text-transform:none;font-size:8px}
+.plan .win{stroke:var(--bronze2);stroke-width:3}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.facts div{padding:12px 0;font-size:12.5px;color:var(--mute)}
+.facts b{display:block;color:var(--ink);font-size:16px;font-weight:600}
+.view{position:relative;margin-top:16px;aspect-ratio:16/8;overflow:hidden}
+.view img{position:absolute;left:0;width:100%;height:190%;object-fit:cover;transition:top 1s cubic-bezier(.2,.8,.2,1),filter 1s}
+.view .vt{position:absolute;left:12px;bottom:12px;background:rgba(20,20,18,.7);color:#fff;font-size:12px;padding:6px 10px;letter-spacing:.04em}
+.dacts{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.dacts .btn{flex:1;justify-content:center;min-width:180px}
+.okmsg{display:none;margin-top:12px;font-size:14px;color:#3F7A4F}
+.okmsg.on{display:block}
+
+/* amenities */
+.amen{padding:clamp(80px,10vw,150px) var(--pad);background:var(--dark);color:var(--bg)}
+.amen .lb{color:rgba(243,241,236,.55)}
+.agrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,60px);margin-top:30px}
+.agrid h2{font-size:clamp(40px,5vw,84px);line-height:1;font-weight:400;position:sticky;top:110px}
+.alist{border-top:1px solid rgba(243,241,236,.2)}
+.ai{display:grid;grid-template-columns:50px 1fr;gap:14px;padding:22px 0;border-bottom:1px solid rgba(243,241,236,.2)}
+.ai b{font-family:var(--serif);font-weight:400;color:var(--bronze2);font-size:18px}
+.ai h4{font-family:var(--serif);font-weight:400;font-size:clamp(22px,2vw,30px)}
+.ai p{color:rgba(243,241,236,.65);font-size:14.5px;margin-top:4px}
+.apics{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(10px,1.4vw,20px);margin-top:clamp(40px,6vw,80px)}
+.apics figure{overflow:hidden}
+.apics figure:first-child{aspect-ratio:16/11}
+.apics figure:last-child{aspect-ratio:4/5;margin-top:18%}
+.apics img{width:100%;height:115%;object-fit:cover}
+.apics figcaption{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:rgba(243,241,236,.55);margin-top:10px}
+
+/* location */
+.loc{padding:clamp(80px,10vw,150px) var(--pad);display:grid;grid-template-columns:1fr 1.4fr;gap:clamp(20px,5vw,80px)}
+.loc h2{font-size:clamp(40px,5vw,80px);line-height:1;font-weight:400}
+.ltable div{display:grid;grid-template-columns:1fr auto;padding:18px 0;border-bottom:1px solid var(--line);font-size:16px}
+.ltable div:first-child{border-top:1px solid var(--ink)}
+.ltable b{font-family:var(--serif);font-weight:400;font-size:24px}
+
+/* register */
+.reg{background:var(--bg2);padding:clamp(80px,10vw,140px) var(--pad);text-align:center}
+.reg h2{font-size:clamp(48px,7vw,120px);line-height:.95;font-weight:400}
+.reg p{color:var(--mute);max-width:440px;margin:22px auto 32px}
+
+footer{background:var(--dark);color:rgba(243,241,236,.75);padding:50px var(--pad) 28px;font-size:13.5px}
+.fg{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:24px}
+.fg .mkf{font-family:var(--serif);font-size:34px;letter-spacing:.3em;color:var(--bg)}
+.fg h6{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(243,241,236,.45);margin-bottom:10px;font-weight:600}
+.fg a,.fg p{display:block;line-height:1.9}
+.legal{margin-top:40px;padding-top:18px;border-top:1px solid rgba(243,241,236,.15);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:rgba(243,241,236,.45);font-size:12px}
+
+.rv{opacity:0;transform:translateY(30px);transition:opacity 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.no-js .rv{opacity:1;transform:none}
+
+@media (max-width:1100px){
+  .egrid{grid-template-columns:minmax(0,.7fr) minmax(0,1fr)}
+  .detail{grid-column:1/-1}
+}
+@media (max-width:860px){
+  header.top{grid-template-columns:1fr auto}
+  header.top .l{display:none}
+  header.top .mk{justify-self:start;padding-left:0}
+  .mast{padding-top:84px}
+  .mrow{grid-template-columns:1fr;text-align:left;gap:12px}
+  .mrow .c{text-align:left}.mrow .r{text-align:left;justify-self:start}
+  .band{height:62svh}
+  .band .lines{grid-template-columns:repeat(3,1fr)}
+  .band .chip{right:var(--pad);gap:16px;justify-content:space-between}
+  .stmt{grid-template-columns:1fr}
+  .stats{grid-column:1;grid-template-columns:1fr 1fr;row-gap:20px}
+  .water .cap{flex-direction:column;align-items:start}
+  .ehead{grid-template-columns:1fr}.ehead p{justify-self:start}
+  .egrid{grid-template-columns:1fr}
+  .towerbox{position:relative;top:0;flex-direction:row;gap:14px;align-items:stretch;padding:14px}
+  .towerbox .tw{flex:1}
+  .tower{max-height:58svh;width:auto;max-width:100%}
+  .agrid,.loc{grid-template-columns:1fr}
+  .agrid h2{position:static}
+  .fg{grid-template-columns:1fr 1fr}
+  .fg>div:first-child{grid-column:1/-1}
+  .legend{width:100%}
+  .filters .sp{display:none}
+}
+@media (max-width:560px){
+  .mast h1{font-size:25.5vw}
+  .band .chip{padding:12px 14px;font-size:12px}
+  .band .chip b{font-size:22px}
+  .facts{grid-template-columns:1fr 1fr}
+  .apics{grid-template-columns:1fr}
+  .apics figure:last-child{margin-top:0;aspect-ratio:4/3}
+  .dtop{flex-direction:column}
+  .dtop .pr{text-align:left}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body class="no-js">
+<header class="top" id="hdr">
+  <div class="l"><a href="#explore">Residences</a><a href="#amen">Amenities</a><a href="#loc">Location</a></div>
+  <a class="mk" href="#top">LUMEN</a>
+  <div class="r"><a class="btn btn-ink" href="#explore">Find your home</a></div>
+</header>
+
+<section class="mast" id="top">
+  <h1 class="serif" id="mh" aria-label="Lumen"><span>L</span><span>u</span><span>m</span><span>e</span><span>n</span></h1>
+  <div class="mrow">
+    <p>Ninety-six residences on a private peninsula in Edgewater, every one facing Biscayne Bay.</p>
+    <div class="c">A quieter way to live on the bay.</div>
+    <div class="r lb">Edgewater · Miami · 2029</div>
+  </div>
+  <div class="band"><img src="img/1-hero.webp" alt="Lumen tower on the Edgewater waterfront" id="bandImg"><div class="lines"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="chip"><div><b>From $1.9M</b>Two to four bedrooms</div><div><b>32</b>Floors</div><div><b>3</b>Homes per floor</div></div>
+  </div>
+</section>
+
+<section class="stmt">
+  <div class="lb rv">The building</div>
+  <div>
+    <h2 class="rv">No more than three homes on a floor, each wrapped in its own terrace, so every room sees the water. <em class="it serif">Nothing faces a neighbor.</em></h2>
+    <div class="stats rv"><div><b>96</b><span>Residences</span></div><div><b>11 ft</b><span>Ceilings</span></div><div><b>1,450</b><span>Sq ft and up</span></div><div><b>2029</b><span>Completion</span></div></div>
+  </div>
+</section>
+
+<section class="water">
+  <video src="v/a.mp4" poster="v/a.jpg" autoplay muted loop playsinline preload="none"></video>
+  <div class="cap"><h2 class="serif">Arrive<br><span class="it">by water.</span></h2><p>Lumen sits on its own peninsula with a private dock, minutes by boat from Brickell and the Design District.</p></div>
+</section>
+
+<section id="explore">
+  <div class="ehead">
+    <h2 class="serif rv">Choose your <span class="it">floor</span>.</h2>
+    <p class="rv">Tap any floor of the tower to see what's available, the floor plan, the price and the actual view from that height.</p>
+  </div>
+  <div class="filters" id="filters">
+    <button class="on" data-f="all">All homes</button><button data-f="2">2 bed</button><button data-f="3">3 bed</button><button data-f="4">4 bed</button><button data-f="ph">Penthouse</button><button data-f="av">Available only</button>
+    <span class="sp"></span>
+    <div class="legend"><span><i style="background:#B8956A;opacity:.5"></i>Has availability</span><span><i style="background:rgba(20,20,18,.15)"></i>Sold out</span></div>
+  </div>
+  <div class="egrid">
+    <div class="towerbox">
+      <div class="tw"><div class="lb">Lumen tower</div>
+      <svg class="tower" id="tower" viewBox="0 0 160 560" aria-label="Tower floors, tap to select"></svg>
+      <div class="tfoot"><span>Bay side ↑</span><span id="tfoot">Floor 18</span></div></div>
+    </div>
+    <div>
+      <div class="units" id="units"></div>
+    </div>
+    <div class="detail rv" id="detail">
+      <div class="dtop"><div><div class="lb" id="dLbl">Residence 18B</div><h3 class="serif" id="dName">Three bedroom</h3></div><div class="pr" id="dPrice">$2,840,000<small>Available</small></div></div>
+      <div class="plan" id="plan"></div>
+      <div class="facts" id="facts"></div>
+      <div class="view"><img src="img/4-terrace.webp" alt="View from the selected floor" id="vImg"><span class="vt" id="vTxt">View at 214 ft, facing east</span></div>
+      <div class="dacts"><button class="btn btn-ink" id="dReq">Request this residence</button><button class="btn btn-line" id="dPdf">Download plan</button></div>
+      <div class="okmsg" id="ok">Thanks. A sales advisor will send the full plan set and pricing within one business day. (Demo)</div>
+    </div>
+  </div>
+</section>
+
+<section class="amen" id="amen">
+  <div class="lb">Amenities</div>
+  <div class="agrid">
+    <h2 class="serif rv">Two floors of <span class="it">amenities</span>, none of them crowded.</h2>
+    <div class="alist">
+      <div class="ai rv"><b>01</b><div><h4>Sky terrace and pool</h4><p>A 75-foot glass-edged pool on level 30, reserved for residents only.</p></div></div>
+      <div class="ai rv"><b>02</b><div><h4>Private marina</h4><p>Twelve deep-water slips and a dockmaster for residents' boats.</p></div></div>
+      <div class="ai rv"><b>03</b><div><h4>Wellness floor</h4><p>Gym, cold plunge, sauna and two treatment rooms.</p></div></div>
+      <div class="ai rv"><b>04</b><div><h4>Owners' lounge</h4><p>A library bar, private dining room and a chef's kitchen for events.</p></div></div>
+      <div class="ai rv"><b>05</b><div><h4>Concierge</h4><p>Around the clock, plus valet and in-residence housekeeping.</p></div></div>
+    </div>
+  </div>
+  <div class="apics">
+    <figure class="rv"><img src="img/4-terrace.webp" alt="Sky terrace with glass-edged pool" data-par="10" loading="lazy"><figcaption>Sky terrace, level 30</figcaption></figure>
+    <figure class="rv"><img src="img/3-penthouse.webp" alt="Penthouse living room" data-par="14" loading="lazy"><figcaption>Penthouse living room</figcaption></figure>
+  </div>
+</section>
+
+<section class="loc" id="loc">
+  <div><div class="lb">Location</div><h2 class="serif rv" style="margin-top:14px">Close to <span class="it">everything</span>. On the water.</h2></div>
+  <div class="ltable rv">
+    <div><span>Design District</span><b>6 min</b></div>
+    <div><span>Brickell</span><b>12 min</b></div>
+    <div><span>South Beach, by boat</span><b>15 min</b></div>
+    <div><span>Miami International Airport</span><b>18 min</b></div>
+    <div><span>Wynwood</span><b>8 min</b></div>
+  </div>
+</section>
+
+<section class="reg">
+  <div class="lb">Sales gallery now open</div>
+  <h2 class="serif rv" style="margin-top:16px">Come see <span class="it">the view</span>.</h2>
+  <p>Private appointments at the sales gallery on NE 27th Street, Monday to Saturday.</p>
+  <a class="btn btn-ink" href="#explore">Find your home</a>
+</section>
+
+<footer>
+  <div class="fg">
+    <div><div class="mkf">LUMEN</div><p style="margin-top:10px;max-width:300px">Residences on Biscayne Bay, Edgewater, Miami.</p></div>
+    <div><h6>Sales gallery</h6><p>500 NE 27th St<br>Miami, FL</p></div>
+    <div><h6>Contact</h6><a href="#top">(305) 555-0172</a><a href="#top">Register interest</a></div>
+    <div><h6>Follow</h6><a href="#top">Instagram</a></div>
+  </div>
+  <div class="legal"><span>© 2026 Lumen Residences. A concept site by Siteline.</span><span>Prices, plans and availability are a demo.</span></div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+document.body.classList.remove('no-js');
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let lenis=null;
+if(window.Lenis&&!reduce){lenis=new Lenis({lerp:.09});const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf)}
+$$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const h=a.getAttribute('href');if(h.length<2)return;const el=$(h);if(!el)return;e.preventDefault();lenis?lenis.scrollTo(el,{offset:-60}):el.scrollIntoView({behavior:'smooth'})}));
+
+/* intro */
+if(!reduce){$$('#mh span').forEach((s,i)=>s.animate([{transform:'translateY(40%)',opacity:0,letterSpacing:'.1em'},{transform:'none',opacity:1,letterSpacing:'0'}],{duration:1400,delay:i*90,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}));
+  $('.band').animate([{clipPath:'inset(18% 8% 0 8%)'},{clipPath:'inset(0 0 0 0)'}],{duration:1600,delay:300,easing:'cubic-bezier(.6,0,.2,1)',fill:'backwards'})}
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+$$('.rv').forEach(el=>io.observe(el));
+
+const hdr=$('#hdr'),band=$('#bandImg'),par=$$('[data-par]');
+function onScroll(){hdr.classList.toggle('sc',scrollY>innerHeight*.35);
+  if(!reduce){band.style.transform='translateY('+(-scrollY*.08)+'px) scale('+(1+scrollY*.00012)+')';
+    par.forEach(im=>{const r=im.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const k=(r.top+r.height/2-innerHeight/2)/innerHeight;im.style.transform='translateY('+(-7-k*(+im.dataset.par))+'%)'})}}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* inventory */
+const FLOORS=32,LOW=4;
+const rnd=(a,b)=>{let x=Math.sin(a*91.7+b*13.3)*10000;return x-Math.floor(x)};
+const TYPES={A:{bed:2,bath:2.5,sq:1450,ter:420,face:'southeast'},B:{bed:3,bath:3.5,sq:2180,ter:610,face:'east'},C:{bed:4,bath:4.5,sq:2960,ter:840,face:'northeast'},PH:{bed:4,bath:5.5,sq:5200,ter:1900,face:'east, north and south'}};
+const homes=[];
+for(let f=LOW;f<=FLOORS;f++){
+  const ph=f>=30;
+  (ph?['PH']:['A','B','C']).forEach((t,i)=>{
+    const ty=TYPES[t],base={A:1900000,B:2700000,C:3650000,PH:8900000}[t];
+    const price=Math.round((base*(1+(f-LOW)*.012)+(ph?(f-30)*900000:0))/10000)*10000;
+    const r=rnd(f,i),st=r<.38?'sold':r<.5?'reserved':'available';
+    homes.push({f,u:ph?'PH'+(f-29):f+t,t,ph,...ty,price,st});
+  });
+}
+let filt='all',floor=18,sel=null;
+const match=h=>filt==='all'||(filt==='av'?h.st==='available':filt==='ph'?h.ph:(!h.ph&&String(h.bed)===filt));
+const svg=$('#tower');
+function drawTower(){
+  const top=24,bot=546,h=(bot-top)/(FLOORS-LOW+1);let g='';
+  g+=`<rect x="26" y="${bot}" width="128" height="10" fill="rgba(243,241,236,.15)"/>`;
+  for(let f=FLOORS;f>=LOW;f--){
+    const y=top+(FLOORS-f)*h,curve=Math.sin((f-LOW)/(FLOORS-LOW)*Math.PI)*8,ph=f>=30;
+    const any=homes.filter(x=>x.f===f&&match(x)),av=any.some(x=>x.st!=='sold');
+    g+=`<g class="fl${f===floor?' on':''}${av?' av':''}${any.length?'':' dim'}" data-f="${f}"><rect class="b" x="${40-curve+(ph?6:0)}" y="${y+.6}" width="${100+curve*2-(ph?12:0)}" height="${h-1.6}" rx="${ph?2:5}"/><text x="4" y="${y+h/2+2.5}">${f}</text></g>`;
+  }
+  for(let f=1;f<LOW;f++){const y=top+(FLOORS-LOW+1)*h-(f)*0;}
+  svg.innerHTML=g;
+  $$('.fl',svg).forEach(n=>n.onclick=()=>{floor=+n.dataset.f;sel=null;update()});
+}
+let dragging=false;
+svg.addEventListener('pointerdown',e=>{dragging=true;pick(e)});addEventListener('pointerup',()=>dragging=false);
+svg.addEventListener('pointermove',e=>{if(dragging)pick(e)});
+function pick(e){const n=document.elementFromPoint(e.clientX,e.clientY)?.closest('.fl');if(n&&+n.dataset.f!==floor){floor=+n.dataset.f;sel=null;update()}}
+const fmt=n=>'$'+n.toLocaleString();
+function update(){
+  drawTower();
+  const list=homes.filter(h=>h.f===floor);
+  const vis=list.filter(match);
+  $('#tfoot').textContent='Floor '+floor;
+  let html=`<div class="fhead"><b class="serif">${floor>=30?'PH'+(floor-29):floor}</b><span>${floor>=30?'Floor '+floor+' · ':''}${Math.round(floor*12.5+14)} ft above the bay<br>${list.filter(h=>h.st==='available').length} of ${list.length} available</span></div>`;
+  html+=vis.length?vis.map(h=>`<button class="unit ${h.st==='sold'?'sold':''} ${sel===h.u?'on':''}" data-u="${h.u}" ${h.st==='sold'?'':''}><span class="id">${h.u}</span><span class="d">${h.ph?'Penthouse':h.bed+' bedroom'}, ${h.bath} bath<small>${h.sq.toLocaleString()} sq ft · ${h.ter} sq ft terrace</small></span><span class="p ${h.st==='available'?'st-av':h.st==='reserved'?'st-rs':'st-sd'}">${h.st==='sold'?'Sold':fmt(h.price)}<small>${h.st}</small></span></button>`).join(''):`<div class="empty">No homes on this floor match your filter. Try another floor.</div>`;
+  $('#units').innerHTML=html;
+  $$('.unit').forEach(b=>b.onclick=()=>{sel=b.dataset.u;update()});
+  const cur=list.find(h=>h.u===sel)||vis.find(h=>h.st!=='sold')||vis[0]||list[0];
+  if(!sel&&cur){sel=cur.u;$$('.unit').forEach(b=>b.classList.toggle('on',b.dataset.u===sel))}
+  showDetail(cur);
+}
+function showDetail(h){
+  $('#ok').classList.remove('on');
+  $('#dLbl').textContent='Residence '+h.u;
+  $('#dName').textContent=h.ph?'Full-floor penthouse':h.bed+' bedroom residence';
+  $('#dPrice').innerHTML=(h.st==='sold'?'Sold':fmt(h.price))+`<small>${h.st==='available'?'Available now':h.st==='reserved'?'Reserved, waitlist open':'Sold'}</small>`;
+  $('#facts').innerHTML=`<div><b>${h.bed}</b>Bedrooms</div><div><b>${h.bath}</b>Baths</div><div><b>${h.sq.toLocaleString()}</b>Sq ft</div><div><b>${h.ter.toLocaleString()}</b>Terrace</div>`;
+  $('#plan').innerHTML=planSVG(h);
+  const k=(h.f-LOW)/(FLOORS-LOW);
+  $('#vImg').style.top=(-k*45)+'%';
+  $('#vImg').style.filter=`saturate(${.9+k*.3}) brightness(${.95+k*.08})`;
+  $('#vTxt').textContent=`View at ${Math.round(h.f*12.5+14)} ft, facing ${h.face}`;
+  $('#dReq').disabled=h.st==='sold';$('#dReq').textContent=h.st==='sold'?'Sold out':h.st==='reserved'?'Join the waitlist':'Request this residence';
+}
+function planSVG(h){
+  const R=(x,y,w,hh,l,s,c)=>`<rect class="${c||'rm'}" x="${x}" y="${y}" width="${w}" height="${hh}"/><text x="${x+8}" y="${y+16}">${l}</text>${s?`<text class="s" x="${x+8}" y="${y+28}">${s}</text>`:''}`;
+  let r='';
+  if(h.t==='A'){r=R(20,20,180,130,'Living','24 × 18')+R(200,20,100,130,'Kitchen')+R(20,150,130,110,'Bedroom 1','16 × 14')+R(150,150,110,110,'Bedroom 2','13 × 12')+R(260,150,40,110,'Bath')+R(300,20,80,240,'Terrace','',  'tr')}
+  else if(h.t==='B'){r=R(20,20,200,120,'Living','28 × 18')+R(220,20,90,120,'Kitchen')+R(20,140,120,120,'Primary','18 × 15')+R(140,140,90,120,'Bedroom 2')+R(230,140,80,120,'Bedroom 3')+R(310,20,70,240,'Terrace','','tr')}
+  else if(h.t==='C'){r=R(20,20,170,110,'Living','30 × 20')+R(190,20,80,110,'Kitchen')+R(270,20,60,110,'Dining')+R(20,130,110,130,'Primary','20 × 16')+R(130,130,70,130,'Bed 2')+R(200,130,65,130,'Bed 3')+R(265,130,65,130,'Bed 4')+R(330,20,50,240,'Terrace','','tr')}
+  else{r=R(60,60,140,90,'Great room','40 × 26')+R(200,60,90,90,'Kitchen')+R(60,150,80,90,'Primary')+R(140,150,60,90,'Bed 2')+R(200,150,45,90,'Bed 3')+R(245,150,45,90,'Bed 4')+`<rect class="tr" x="20" y="20" width="310" height="40"/><rect class="tr" x="290" y="60" width="40" height="220"/><rect class="tr" x="20" y="240" width="270" height="40"/><text x="28" y="44">Wraparound terrace</text><rect class="tr" x="330" y="20" width="50" height="260"/><text x="336" y="44">Pool</text>`}
+  return `<svg viewBox="0 0 400 300"><line class="win" x1="380" y1="20" x2="380" y2="260"/>${r}<text class="s" x="20" y="290">Bay views →  Illustrative plan, not to scale</text></svg>`;
+}
+$$('#filters button').forEach(b=>b.onclick=()=>{filt=b.dataset.f;$$('#filters button').forEach(x=>x.classList.toggle('on',x===b));
+  const ok=homes.filter(h=>h.f===floor&&match(h));if(!ok.length){const n=homes.find(h=>match(h)&&h.st!=='sold')||homes.find(match);if(n)floor=n.f}sel=null;update()});
+$('#dReq').onclick=()=>$('#ok').classList.add('on');
+$('#dPdf').onclick=()=>$('#ok').classList.add('on');
+update();
 </script>
-<script>{
-const R=[
- {n:'Bay Residences',d:'Two and three bedroom homes on the lower floors, close enough to the water to hear it.',img:'img/3-penthouse.webp',s:[['Floors','4 to 19'],['Bedrooms','2 to 3'],['Interiors','1,450 to 2,300 sq ft'],['Starting at','$1.9M']]},
- {n:'Sky Residences',d:'Full-floor-width homes with corner living rooms and views to the Atlantic.',img:'img/4-terrace.webp',s:[['Floors','20 to 29'],['Bedrooms','3 to 4'],['Interiors','2,600 to 3,900 sq ft'],['Starting at','$3.6M']]},
- {n:'Penthouses',d:'Three penthouses crowning the tower, each with a private plunge pool and double-height living room.',img:'img/5-night.webp',s:[['Floors','30 to 32'],['Bedrooms','5'],['Interiors','6,200 sq ft and up'],['Starting at','$9.5M']]}];
-const tabs=document.querySelector('.tabs');tabs.innerHTML=R.map((r,i)=>'<button role="tab" aria-selected="'+(i===0)+'" data-i="'+i+'">'+r.n+'</button>').join('');
-const img=document.getElementById('r-img');
-function show(i){const r=R[i];document.getElementById('r-name').textContent=r.n;document.getElementById('r-desc').textContent=r.d;
- document.getElementById('r-specs').innerHTML=r.s.map(x=>'<div><dt>'+x[0]+'</dt><dd>'+x[1]+'</dd></div>').join('');
- img.style.opacity=0;setTimeout(()=>{img.src=r.img;img.style.opacity=1},250);
- tabs.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-selected',j===i));}
-tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});show(0);
-const cmp=document.getElementById('cmp'),rg=cmp.querySelector('input');
-rg.addEventListener('input',()=>cmp.style.setProperty('--x',rg.value+'%'));
-}</script>
-</body></html>
+</body>
+</html>

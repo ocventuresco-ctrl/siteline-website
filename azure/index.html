@@ -1,269 +1,503 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Azure Charters, Miami</title>
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/1-aerial.webp">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Azure One · Private yacht charters, Miami</title>
+<meta name="description" content="Charter Azure One, a 120-foot motor yacht with five crew. Build your day on the bay, see the price live, and request your date.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-serif@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-serif@5/400-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/inter-tight@5/index.css">
 <style>
-:root{--bg:#ffffff;--ink:#0b2133;--muted:#56687a;--line:rgba(11,33,51,.13);--accent:#0e8c9c;--onaccent:#fff;--dark:#0b2133;--field:#f1f6f8;--rad:14px;--disp:'Archivo',system-ui,sans-serif;--sans:'Inter',system-ui,sans-serif;--wordtrack:.24em;--h1track:-.02em}
-
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:auto}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
-img{display:block;max-width:100%}
-a{color:inherit}
-button,input,select,textarea{font:inherit;color:inherit}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-/* loader */
-#ld{position:fixed;inset:0;z-index:100;background:var(--dark);color:#fff;display:grid;place-items:center;transition:opacity .9s ease,visibility .9s}
-#ld.out{opacity:0;visibility:hidden}
-#ld .w{font:400 clamp(28px,5vw,44px)/1 var(--disp);letter-spacing:var(--wordtrack)}
-#ld .bar{width:min(260px,60vw);height:1px;background:rgba(255,255,255,.18);margin:26px auto 12px;position:relative;overflow:hidden}
-#ld .bar i{position:absolute;inset:0;background:#fff;transform-origin:left;transform:scaleX(0);transition:transform .3s}
-#ld .pc{font-size:12px;opacity:.6;text-align:center;font-variant-numeric:tabular-nums}
-/* nav */
-nav.top{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px max(4vw,16px);color:#fff;transition:background .4s,color .4s,padding .4s}
-nav.top.solid{background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--ink);padding-block:12px;border-bottom:1px solid var(--line)}
-nav.top .brand{font:400 22px/1 var(--disp);letter-spacing:var(--wordtrack);text-decoration:none;white-space:nowrap}
-nav.top .links{display:flex;gap:26px;font-size:14px}
-nav.top .links a{text-decoration:none;opacity:.85}
-nav.top .links a:hover{opacity:1}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 22px;border-radius:999px;border:1px solid currentColor;text-decoration:none;font-size:14px;font-weight:500;cursor:pointer;background:transparent;transition:background .3s,color .3s,transform .3s}
-.btn.fill{background:var(--accent);border-color:var(--accent);color:var(--onaccent)}
-.btn:hover{transform:translateY(-1px)}
-.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-@media(max-width:820px){nav.top .links{display:none}}
-/* hero */
-.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;color:#fff;background:var(--dark)}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08);animation:kb 14s ease-out forwards}
-@keyframes kb{to{transform:scale(1)}}
-.hero::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 45%,rgba(0,0,0,.62) 100%)}
-.hero .in{position:absolute;left:max(4vw,16px);right:max(4vw,16px);bottom:clamp(40px,9vh,96px);z-index:2;display:flex;align-items:flex-end;justify-content:space-between;gap:32px;flex-wrap:wrap}
-.hero h1{font:400 clamp(46px,8vw,118px)/.95 var(--disp);margin:0;letter-spacing:var(--h1track);max-width:11ch;text-wrap:balance}
-.hero p{max-width:40ch;margin:18px 0 0;font-size:17px;opacity:.9}
-.hero .meta{display:grid;grid-template-columns:repeat(2,auto);gap:14px 36px;font-size:13px}
-.hero .meta b{display:block;font:400 26px/1.1 var(--disp);letter-spacing:0}
-.hero .meta span{opacity:.75}
-.hero .ctas{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
-.hero .btn{color:#fff}
-.hero .btn.fill{color:var(--onaccent)}
-/* video */
-.vid{position:relative;height:100svh;min-height:520px;overflow:hidden;background:var(--dark)}
-.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.vid .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.5),rgba(0,0,0,0) 55%);pointer-events:none}
-.vid .cap{position:absolute;left:max(4vw,16px);bottom:clamp(48px,12vh,120px);max-width:min(460px,86vw);color:#fff;opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease;pointer-events:none}
-.vid .cap.on{opacity:1;transform:none}
-.vid .cap small{display:block;font-size:13px;opacity:.75;margin-bottom:10px}
-.vid .cap h2{font:400 clamp(34px,4.6vw,64px)/1 var(--disp);margin:0 0 14px;letter-spacing:var(--h1track);text-wrap:balance}
-.vid .cap p{margin:0;font-size:17px;opacity:.9}
-.vid .ctl{position:absolute;right:max(4vw,16px);bottom:clamp(48px,12vh,120px);display:flex;align-items:center;gap:14px;color:#fff;font-size:12px}
-.vid .ctl i{display:block;width:120px;height:1px;background:rgba(255,255,255,.25);position:relative}
-.vid .ctl i b{position:absolute;inset:0;background:#fff;transform-origin:left;transform:scaleX(0)}
-.vid .ctl button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.6);background:rgba(0,0,0,.15);color:#fff;cursor:pointer;font-size:14px;backdrop-filter:blur(6px)}
-@media(max-width:700px){.vid .ctl i{display:none}.vid .shade{background:linear-gradient(0deg,rgba(0,0,0,.6),rgba(0,0,0,0) 60%)}.vid .ctl{bottom:auto;top:84px}}
-/* still sequence */
-.seq{position:relative;height:360vh;background:var(--dark)}
-.seq .stick{position:sticky;top:0;height:100svh;overflow:hidden}
-.seq .ly{position:absolute;inset:0;opacity:0;will-change:opacity,transform}
-.seq .ly img{width:100%;height:100%;object-fit:cover;will-change:transform}
-.seq .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.5),rgba(0,0,0,0) 55%);pointer-events:none}
-.seq .cap{position:absolute;left:max(4vw,16px);bottom:clamp(48px,12vh,120px);max-width:min(460px,86vw);color:#fff;opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease;pointer-events:none}
-.seq .cap.on{opacity:1;transform:none}
-.seq .cap small{display:block;font-size:13px;opacity:.75;margin-bottom:10px}
-.seq .cap h2{font:400 clamp(34px,4.6vw,64px)/1 var(--disp);margin:0 0 14px;letter-spacing:var(--h1track);text-wrap:balance}
-.seq .cap p{margin:0;font-size:17px;opacity:.9}
-.seq .dots{position:absolute;right:max(4vw,16px);bottom:clamp(48px,12vh,120px);display:flex;gap:8px}
-.seq .dots i{width:28px;height:2px;background:rgba(255,255,255,.3);position:relative;overflow:hidden}
-.seq .dots i b{position:absolute;inset:0;background:#fff;transform-origin:left;transform:scaleX(0)}
-@media(max-width:700px){.seq .shade{background:linear-gradient(0deg,rgba(0,0,0,.6),rgba(0,0,0,0) 60%)}}
-/* sections */
-.band{padding:clamp(72px,11vw,150px) max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-.kick{font-size:13px;color:var(--muted);margin:0 0 16px}
-h2.t{font:400 clamp(36px,4.8vw,64px)/1.02 var(--disp);margin:0 0 22px;letter-spacing:var(--h1track);text-wrap:balance;max-width:16ch}
-.lead{font-size:18px;color:var(--muted);max-width:56ch;margin:0}
-.rv{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s ease}
-.rv.in{opacity:1;transform:none}
-.dark{background:var(--dark);color:#fff}
-.dark .kick,.dark .lead{color:rgba(255,255,255,.7)}
-.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(32px,6vw,96px);align-items:center}
-@media(max-width:900px){.split{grid-template-columns:minmax(0,1fr)}}
-.ph{border-radius:var(--rad);overflow:hidden;position:relative}
-.ph img{width:100%;height:100%;object-fit:cover}
-/* gallery */
-.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(5vw,16px) 8px;scrollbar-width:none}
-.gal::-webkit-scrollbar{display:none}
-.gal figure{flex:0 0 min(78vw,820px);margin:0;scroll-snap-align:center;border-radius:var(--rad);overflow:hidden;aspect-ratio:16/10;position:relative}
-.gal figure img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s ease}
-.gal figure:hover img{transform:scale(1.04)}
-.gal figcaption{position:absolute;left:18px;bottom:16px;color:#fff;font-size:14px;text-shadow:0 1px 12px rgba(0,0,0,.5)}
-.galnav{display:flex;gap:10px;justify-content:flex-end;max-width:1240px;margin:0 auto 22px;padding:0 max(5vw,16px)}
-.galnav button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:18px}
-/* form */
-.form{display:grid;gap:14px;max-width:560px}
-.form .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media(max-width:600px){.form .row{grid-template-columns:1fr}}
-.form label{display:grid;gap:6px;font-size:13px;color:var(--muted)}
-.form input,.form select,.form textarea{min-height:50px;padding:12px 16px;border-radius:12px;border:1px solid var(--line);background:var(--field);font-size:16px}
-.form textarea{min-height:110px;resize:vertical}
-.note{font-size:14px;padding:14px 16px;border-radius:12px;background:var(--field);border:1px solid var(--line);display:none}
-.note.on{display:block}
-footer{padding:56px max(5vw,16px) 40px;background:var(--dark);color:rgba(255,255,255,.75);font-size:14px}
-footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-end}
-footer .brand{font:400 28px/1 var(--disp);letter-spacing:var(--wordtrack);color:#fff}
-footer .by{margin-top:28px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12);font-size:13px;color:rgba(255,255,255,.55)}
-footer .by a{color:#fff}
-
-
-.hero h1,h2.t,.film .cap h2,nav.top .brand,footer .brand,#ld .w,.hero .meta b{font-stretch:125%;font-weight:500}
-.hero h1{font-size:clamp(42px,7vw,104px);max-width:12ch}
-.dark .form input,.dark .form select,.dark .form textarea{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.2);color:#fff}
-.dark .form label{color:rgba(255,255,255,.7)}
-.dark .form select option{color:#000}
-.cb{background:#fff;border:1px solid var(--line);border-radius:var(--rad);padding:clamp(22px,3vw,36px);display:grid;gap:26px}
-.lbl{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:10px}
-.lbl b{color:var(--ink);font-size:15px}
-.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.seg button{min-height:64px;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:15px;line-height:1.25;color:var(--ink)}
-.seg button small{display:block;font-size:12px;color:var(--muted)}
-.seg button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
-.seg button[aria-pressed=true] small{color:rgba(255,255,255,.75)}
-input[type=range]{width:100%;accent-color:var(--accent);height:30px}
-#adds label{display:flex;align-items:center;gap:12px;min-height:48px;border-bottom:1px solid var(--line);cursor:pointer;font-size:15px}
-#adds label:last-child{border-bottom:0}
-#adds input{width:20px;height:20px;accent-color:var(--accent);flex:none}
-#adds span{flex:1}#adds em{font-style:normal;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
-.tot{background:var(--field);border-radius:12px;padding:18px 20px;display:grid;gap:8px;font-size:14px;font-variant-numeric:tabular-nums}
-.tot div{display:flex;justify-content:space-between;gap:12px}
-.tot .big{font-size:15px;padding-top:12px;margin-top:4px;border-top:1px solid var(--line)}
-.tot .big b{font:500 30px/1 var(--disp);font-stretch:125%}
-.routes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:36px}
-.rt{border:1px solid var(--line);border-radius:var(--rad);padding:26px;display:grid;gap:10px}
-.rt h3{font:500 22px/1.15 var(--disp);font-stretch:125%;margin:0}
-.rt p{margin:0;color:var(--muted)}
-.rt .hrs{font-size:13px;color:var(--accent);font-weight:500}
-
-</style></head><body>
-<div id="ld"><div><div class="w">AZURE</div><div class="bar"><i></i></div><div class="pc">0%</div></div></div>
-
-<nav class="top"><a class="brand" href="#top">AZURE</a>
-<div class="links"><a href="#board">On board</a><a href="#build">Build a charter</a><a href="#routes">Routes</a><a href="#request">Request</a></div>
-<a class="btn" href="#build">Check pricing</a></nav>
-
-<header class="hero" id="top"><img src="img/1-aerial.webp" alt="Azure One at anchor near a Miami sandbar">
-<div class="in"><div><h1>Miami, from the water.</h1><p>Private day charters aboard Azure One, a 120-foot motor yacht with crew, chef and water toys.</p>
-<div class="ctas"><a class="btn fill" href="#build">Build your charter</a><a class="btn" href="#board">Step aboard</a></div></div>
-<div class="meta"><div><b>120 ft</b><span>Azure One</span></div><div><b>12</b><span>Guests</span></div><div><b>5</b><span>Crew on board</span></div><div><b>$5,500</b><span>From, 4 hours</span></div></div></div></header>
-
-<section class="seq" id="board"><div class="stick"><div class="ly"><img src="img/2-dock.webp" alt="" decoding="async"></div><div class="ly"><img src="img/3-aft.webp" alt="" decoding="async"></div><div class="shade"></div>
-
-<div class="cap" data-at="0-0.3"><small>Boarding</small><h2>Walk straight on board.</h2><p>We depart from a private slip in Miami Beach Marina. Parking is handled.</p></div>
-<div class="cap" data-at="0.36-0.64"><small>The crew</small><h2>Five crew. Zero logistics.</h2><p>Captain, stewards and a chef take care of everything from the dock to the sandbar.</p></div>
-<div class="cap" data-at="0.7-1"><small>The aft deck</small><h2>Settle in.</h2><p>Shade, cold drinks and the skyline across the water before you leave the marina.</p></div>
-<div class="dots"><i><b></b></i><i><b></b></i></div></div></section>
-
-<section class="band" id="build" style="background:var(--field)"><div class="wrap split" style="align-items:start">
-<div><p class="kick rv">Build a charter</p><h2 class="t rv">See your price before you ask.</h2><p class="lead rv">Pick a length, your guest count and extras. Captain, crew, fuel for the standard routes, towels, soft drinks and water are always included.</p>
-<div class="ph rv" style="aspect-ratio:4/3;margin-top:36px"><img src="img/3-aft.webp" alt="The aft deck lounge"></div></div>
-<div class="cb rv">
-<div class="grp"><span class="lbl">Charter length</span><div class="seg" id="len"></div></div>
-<div class="grp"><span class="lbl">Guests <b id="gv">8</b></span><input type="range" id="gs" min="2" max="12" value="8" aria-label="Number of guests"></div>
-<div class="grp"><span class="lbl">Extras</span><div id="adds"></div></div>
-<div class="tot" id="tot"></div>
-<a class="btn fill" href="#request" style="width:100%">Request this charter</a>
-</div></div></section>
-
-<section class="seq" id="sundeck"><div class="stick"><div class="ly"><img src="img/4-sundeck.webp" alt="" decoding="async"></div><div class="ly"><img src="img/5-salon.webp" alt="" decoding="async"></div><div class="ly"><img src="img/1-aerial.webp" alt="" decoding="async"></div><div class="shade"></div>
-
-<div class="cap" data-at="0-0.3"><small>Up top</small><h2>Take the stairs up.</h2><p>Three decks of outdoor space, with shade or sun wherever you want it.</p></div>
-<div class="cap" data-at="0.36-0.64"><small>The sundeck</small><h2>Jacuzzi with a view.</h2><p>A heated jacuzzi and sunpads on the top deck, with nothing but ocean around you.</p></div>
-<div class="cap" data-at="0.7-1"><small>At sea</small><h2>Your day, your route.</h2><p>Stop at the sandbar, cruise past Star Island or head out to Stiltsville.</p></div>
-<div class="dots"><i><b></b></i><i><b></b></i><i><b></b></i></div></div></section>
-
-<section class="band" id="routes"><div class="wrap">
-<p class="kick rv">Routes</p><h2 class="t rv">Three days we run every week.</h2>
-<div class="routes"></div></div></section>
-
-<section class="band" style="padding-inline:0;padding-top:0"><div class="galnav"><button data-gal="g1" data-dir="-1" aria-label="Previous">&larr;</button><button data-gal="g1" data-dir="1" aria-label="Next">&rarr;</button></div>
-<div class="gal" id="g1">
-<figure><img loading="lazy" src="img/1-aerial.webp" alt=""><figcaption>At anchor off the sandbar</figcaption></figure>
-<figure><img loading="lazy" src="img/3-aft.webp" alt=""><figcaption>The aft deck</figcaption></figure>
-<figure><img loading="lazy" src="img/4-sundeck.webp" alt=""><figcaption>Sundeck and jacuzzi</figcaption></figure>
-<figure><img loading="lazy" src="img/5-salon.webp" alt=""><figcaption>The main salon</figcaption></figure>
-<figure><img loading="lazy" src="img/2-dock.webp" alt=""><figcaption>Boarding at the marina</figcaption></figure>
-</div></section>
-
-<section class="band dark" id="request"><div class="wrap split">
-<div><p class="kick rv">Request</p><h2 class="t rv">Tell us your date.</h2><p class="lead rv">We'll confirm availability and your final price within the hour, then send a link to pay and lock in the day.</p></div>
-<form class="form rv" data-preview="the charter desk" novalidate>
-<div class="row"><label>Full name<input name="name" autocomplete="name"></label><label>Email<input name="email" type="email" autocomplete="email"></label></div>
-<div class="row"><label>Date<input name="date" type="date"></label><label>Guests<select name="g"><option>2 to 4</option><option>5 to 8</option><option>9 to 12</option></select></label></div>
-<label>Occasion or requests<textarea name="msg"></textarea></label>
-<button class="btn fill" type="submit">Check availability</button><div class="note" role="status" style="color:var(--ink)"></div></form>
-</div></section>
-
-<footer><div class="wrap"><div><div class="brand">AZURE</div><p style="margin:12px 0 0">Private yacht charters &middot; Miami Beach Marina</p></div><a class="btn" style="color:#fff" href="#build">Check pricing</a></div>
-<div class="wrap by">A concept website by <a href="/">Siteline</a>. Azure Charters is a fictional business, and all prices and details are for demonstration.</div></footer>
-
-<script>
-{
-const ld=document.getElementById('ld'),ldb=ld.querySelector('.bar i'),ldp=ld.querySelector('.pc');
-let shown=false;function reveal(){if(shown)return;shown=true;ldb.style.transform='scaleX(1)';ldp.textContent='100%';setTimeout(()=>ld.classList.add('out'),250)}
-const heroImg=document.querySelector('.hero img');let pr=0;const pt=setInterval(()=>{pr=Math.min(.9,pr+.07);ldb.style.transform='scaleX('+pr+')';ldp.textContent=Math.round(pr*100)+'%'},120);
-function done(){clearInterval(pt);reveal()}
-if(heroImg.complete)done();else{heroImg.addEventListener('load',done);heroImg.addEventListener('error',done)}setTimeout(done,4000);
-const V=[...document.querySelectorAll('.vid')].map(sec=>{const v=sec.querySelector('video');const o={sec,v,caps:[...sec.querySelectorAll('[data-at]')],bar:sec.querySelector('.ctl b'),btn:sec.querySelector('.ctl button'),vis:false};
- o.btn.addEventListener('click',()=>{if(v.ended){v.currentTime=0;v.play().catch(()=>{})}else if(v.paused)v.play().catch(()=>{});else v.pause()});
- v.addEventListener('play',()=>{o.btn.textContent='\u275A\u275A';o.btn.setAttribute('aria-label','Pause')});
- v.addEventListener('pause',()=>{o.btn.textContent=v.ended?'\u21BB':'\u25B6';o.btn.setAttribute('aria-label',v.ended?'Replay':'Play')});
- v.addEventListener('ended',()=>{o.btn.textContent='\u21BB';o.btn.setAttribute('aria-label','Replay')});
- return o});
-const vio=new IntersectionObserver(es=>es.forEach(e=>{const o=V.find(x=>x.sec===e.target);o.vis=e.intersectionRatio>.55;
- if(o.vis){if(o.v.ended)o.v.currentTime=0;o.v.play().catch(()=>{})}else if(!o.v.paused)o.v.pause()}),{threshold:[0,.55,1]});
-V.forEach(o=>vio.observe(o.sec));
-function tick(){for(const o of V){const d=o.v.duration||8;const q=Math.min(1,o.v.currentTime/d);
-  for(const c of o.caps){const [a,b]=c.dataset.at.split('-').map(Number);c.classList.toggle('on',q>=a&&(q<b||(b===1&&q>=a)))}
-  if(o.bar)o.bar.style.transform='scaleX('+q+')';}
- requestAnimationFrame(tick)}
-requestAnimationFrame(tick);
-const S=[...document.querySelectorAll('.seq')].map(sec=>({sec,ly:[...sec.querySelectorAll('.ly')],caps:[...sec.querySelectorAll('[data-at]')],dots:[...sec.querySelectorAll('.dots b')]}));
-const sm=t=>t*t*(3-2*t);
-function seqTick(){for(const o of S){const r=o.sec.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)continue;const q=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));const n=o.ly.length,x=q*n;
- o.ly.forEach((l,i)=>{const local=x-i;const p=i===0?1:sm(Math.min(1,Math.max(0,(local+.22)/.3)));
-  l.style.opacity=p>0?1:0;l.style.clipPath='inset('+((1-p)*100).toFixed(2)+'% 0 0 0)';const k=Math.min(1,Math.max(0,(local+.25)/1.3));l.firstElementChild.style.transform='scale('+(1.12-.12*k)+')';});
- o.caps.forEach(c=>{const [a,b]=c.dataset.at.split('-').map(Number);c.classList.toggle('on',q>=a&&(q<b||b===1))});
- o.dots.forEach((d,i)=>{d.style.transform='scaleX('+Math.min(1,Math.max(0,x-i))+')'})}
- requestAnimationFrame(seqTick)}
-requestAnimationFrame(seqTick);
-const nav=document.querySelector('nav.top');
-function overVid(){return [...V,...S].some(o=>{const r=o.sec.getBoundingClientRect();return r.top<=90&&r.bottom>=90})}
-function navc(){nav.classList.toggle('solid',scrollY>innerHeight*.85&&!overVid())}
-addEventListener('scroll',navc,{passive:true});navc();
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'});
-document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)});
-document.querySelectorAll('[data-gal]').forEach(b=>b.addEventListener('click',()=>{const g=document.getElementById(b.dataset.gal);g.scrollBy({left:(b.dataset.dir==='1'?1:-1)*g.clientWidth*.7,behavior:'smooth'})}));
-document.querySelectorAll('form[data-preview]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const n=f.querySelector('[name=name]');const note=f.querySelector('.note');const who=(n&&n.value.trim())||'there';note.textContent='Thank you, '+who+'. This is a concept site by Siteline, so nothing was sent. On a live site this request would go straight to '+(f.dataset.preview||'the team')+'.';note.classList.add('on');}));
+:root{
+  --navy:#06182B;--navy2:#0B2540;--deep:#0E3150;--sea:#1E8FA5;--aqua:#7FD3D8;--sand:#F3EBDD;--sand2:#E7DCC8;--ink:#08192B;--white:#fff;
+  --mute:rgba(243,235,221,.62);--line:rgba(243,235,221,.14);
+  --serif:'Instrument Serif',ui-serif,serif;--sans:'Inter Tight Variable','Inter Tight',system-ui,sans-serif;
+  --pad:clamp(20px,4.5vw,72px)
 }
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--navy);color:var(--sand);font:16px/1.55 var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit;background:none;border:0}
+button{cursor:pointer}
+.serif{font-family:var(--serif);font-weight:400;letter-spacing:-.01em}
+.it{font-style:italic}
+.ey{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 26px;border-radius:4px;font-weight:500;font-size:15px;letter-spacing:.01em;transition:background .3s,color .3s,transform .3s}
+.btn-sand{background:var(--sand);color:var(--ink)}
+.btn-sand:hover{background:var(--aqua)}
+.btn-ghost{border:1px solid rgba(243,235,221,.35)}
+.btn-ghost:hover{background:rgba(243,235,221,.1)}
+.btn:active{transform:scale(.97)}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:20px var(--pad);transition:background .4s,padding .4s}
+nav.sc{background:rgba(6,24,43,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding-top:14px;padding-bottom:14px}
+.logo{display:flex;align-items:baseline;gap:10px}
+.logo b{font-family:var(--serif);font-weight:400;font-size:30px;letter-spacing:.02em}
+.logo span{font-size:11px;letter-spacing:.24em;text-transform:uppercase;opacity:.7}
+nav .links{display:flex;gap:30px;font-size:14px}
+nav .links a{opacity:.8;transition:opacity .2s}nav .links a:hover{opacity:1}
+nav .btn{height:42px;padding:0 18px;font-size:14px}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:640px;overflow:hidden}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08)}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,24,43,.55) 0%,rgba(6,24,43,0) 28%,rgba(6,24,43,0) 52%,rgba(6,24,43,.85) 100%)}
+.hcopy{position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:150px;display:flex;justify-content:space-between;align-items:end;gap:30px}
+.hero h1{font-size:clamp(64px,10.5vw,176px);line-height:.86;letter-spacing:-.02em}
+.hero h1 .w{display:inline-block;overflow:hidden;vertical-align:bottom}
+.hero h1 .w>span{display:inline-block}
+.hcopy p{max-width:340px;color:rgba(243,235,221,.85);font-size:17px}
+.bar{position:absolute;z-index:3;left:var(--pad);right:var(--pad);bottom:34px;display:grid;grid-template-columns:repeat(4,1fr) auto;background:rgba(243,235,221,.12);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);border:1px solid rgba(243,235,221,.22);border-radius:6px;overflow:hidden}
+.bar>div{padding:14px 20px;border-right:1px solid rgba(243,235,221,.16)}
+.bar label{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:2px}
+.bar select,.bar input{width:100%;font-size:16px;outline:0;color-scheme:dark;appearance:none;-webkit-appearance:none}
+.bar select option{color:#000}
+.bar .btn{height:auto;border-radius:0;padding:0 30px}
+
+/* intro numbers */
+.intro{padding:clamp(80px,11vw,160px) var(--pad);display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(30px,6vw,100px);align-items:end}
+.intro h2{font-size:clamp(40px,5.4vw,86px);line-height:1}
+.nums{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.nums div{padding:22px 0;border-bottom:1px solid var(--line)}
+.nums div:nth-child(odd){border-right:1px solid var(--line);padding-right:20px}
+.nums div:nth-child(even){padding-left:20px}
+.nums b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(40px,4vw,60px);line-height:1}
+.nums span{font-size:14px;color:var(--mute)}
+
+/* horizontal decks */
+.decks{position:relative;height:340vh}
+.decks .stick{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.dtrack{display:flex;gap:clamp(14px,2vw,28px);padding:0 var(--pad);will-change:transform}
+.deck{flex:0 0 clamp(300px,58vw,900px);position:relative}
+.deck figure{aspect-ratio:16/10;overflow:hidden;border-radius:6px}
+.deck img{width:100%;height:100%;object-fit:cover;transform:scale(1.12)}
+.deck .cap{display:flex;gap:18px;align-items:baseline;margin-top:16px}
+.deck .cap b{font-family:var(--serif);font-weight:400;font-size:44px;line-height:1;color:var(--aqua)}
+.deck .cap h3{font-family:var(--serif);font-weight:400;font-size:clamp(24px,2.4vw,34px)}
+.deck .cap p{color:var(--mute);font-size:15px;max-width:420px}
+.dhead{padding:0 var(--pad) 28px;display:flex;justify-content:space-between;align-items:end}
+.dhead h2{font-size:clamp(34px,4vw,60px);line-height:1}
+.dbar{width:180px;height:2px;background:var(--line);position:relative;overflow:hidden}
+.dbar i{position:absolute;inset:0;background:var(--aqua);transform-origin:left;transform:scaleX(0)}
+
+/* builder */
+#build{background:var(--sand);color:var(--ink);padding:clamp(70px,9vw,130px) var(--pad)}
+#build .ey{color:rgba(8,25,43,.55)}
+.bhead{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:clamp(30px,4vw,56px)}
+.bhead h2{font-size:clamp(44px,6vw,100px);line-height:.95}
+.bhead p{max-width:360px;color:rgba(8,25,43,.65)}
+.bgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(18px,2.4vw,36px);align-items:start}
+.map{position:sticky;top:90px;background:var(--navy);border-radius:8px;overflow:hidden;aspect-ratio:600/700}
+.map svg{width:100%;height:100%;display:block}
+.land{fill:#123A58}
+.land2{fill:#164466}
+.contour{fill:none;stroke:rgba(127,211,216,.12);stroke-width:1;stroke-dasharray:2 5}
+.grid line{stroke:rgba(243,235,221,.05)}
+.lbl{fill:rgba(243,235,221,.55);font:500 10px var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.lbl.b{fill:var(--sand);font-size:11px}
+.route{fill:none;stroke:rgba(127,211,216,.22);stroke-width:2;stroke-dasharray:4 6;transition:stroke .4s}
+.route.on{stroke:var(--aqua);stroke-dasharray:none;stroke-width:2.6}
+.poi circle{fill:var(--navy);stroke:var(--aqua);stroke-width:1.6}
+.poi.dim circle{stroke:rgba(127,211,216,.35)}
+.boat{transition:opacity .3s}
+.mapcard{position:absolute;left:16px;bottom:16px;right:16px;background:rgba(6,24,43,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:6px;padding:14px 16px;color:var(--sand);display:flex;justify-content:space-between;gap:12px;font-size:14px}
+.mapcard b{font-family:var(--serif);font-weight:400;font-size:22px;display:block;line-height:1.1}
+.mapcard span{color:var(--mute)}
+.compass{position:absolute;right:18px;top:18px;width:46px;height:46px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;color:var(--mute);font-size:11px}
+
+.ctrl{display:flex;flex-direction:column;gap:26px}
+.grp>.gl{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:rgba(8,25,43,.55);margin-bottom:10px}
+.routes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rt{text-align:left;border:1px solid rgba(8,25,43,.16);border-radius:6px;padding:14px 16px;transition:.25s;position:relative}
+.rt b{display:block;font-family:var(--serif);font-weight:400;font-size:22px;line-height:1.1}
+.rt span{font-size:13px;color:rgba(8,25,43,.6)}
+.rt:hover{border-color:rgba(8,25,43,.45)}
+.rt.on{background:var(--navy);color:var(--sand);border-color:var(--navy)}
+.rt.on span{color:var(--mute)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid rgba(8,25,43,.16);border-radius:6px;padding:4px;position:relative}
+.seg button{height:44px;border-radius:4px;position:relative;z-index:1;transition:color .3s;font-size:15px}
+.seg button small{font-size:12px;opacity:.6;margin-left:4px}
+.seg button.on{color:var(--sand)}
+.seg button:disabled{opacity:.3;cursor:not-allowed}
+.seg .pill{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3);background:var(--navy);border-radius:4px;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.step{display:flex;align-items:center;justify-content:space-between;border:1px solid rgba(8,25,43,.16);border-radius:6px;height:56px;padding:0 6px}
+.step button{width:44px;height:44px;border-radius:4px;font-size:22px;line-height:1}
+.step button:hover{background:var(--sand2)}
+.step output{font-family:var(--serif);font-size:26px}
+.date{border:1px solid rgba(8,25,43,.16);border-radius:6px;height:56px;padding:0 16px;width:100%;color-scheme:light;outline:0}
+.xs{display:grid;gap:6px}
+.x{display:flex;align-items:center;gap:14px;padding:12px 14px;border:1px solid rgba(8,25,43,.12);border-radius:6px;cursor:pointer;transition:.2s;user-select:none}
+.x:hover{border-color:rgba(8,25,43,.35)}
+.x input{position:absolute;opacity:0;pointer-events:none}
+.x .tg{width:38px;height:22px;flex:none;border-radius:22px;background:rgba(8,25,43,.15);position:relative;transition:background .3s}
+.x .tg:after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.x input:checked+.tg{background:var(--sea)}
+.x input:checked+.tg:after{transform:translateX(16px)}
+.x .n{flex:1;font-size:15px}
+.x .n small{display:block;color:rgba(8,25,43,.55);font-size:13px}
+.x .p{font-size:14px;color:rgba(8,25,43,.7)}
+.total{background:var(--navy);color:var(--sand);border-radius:8px;padding:22px 24px}
+.total .lines{display:grid;gap:6px;font-size:14px;color:var(--mute);padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.total .lines div{display:flex;justify-content:space-between}
+.total .big{display:flex;justify-content:space-between;align-items:end;gap:16px}
+.total .big b{font-family:var(--serif);font-weight:400;font-size:clamp(46px,4.6vw,64px);line-height:.9}
+.total .big small{display:block;font-size:13px;color:var(--mute);margin-top:6px}
+.total .btn{margin-top:18px;width:100%}
+.plan{border-top:1px solid rgba(8,25,43,.16);padding-top:18px}
+.plan ol{list-style:none;display:grid;gap:0}
+.plan li{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:9px 0;border-bottom:1px dashed rgba(8,25,43,.14);font-size:15px}
+.plan li time{font-variant-numeric:tabular-nums;color:rgba(8,25,43,.55)}
+.sent{display:none;text-align:center;padding:18px 0 6px}
+.total.ok .sent{display:block}.total.ok .pre{display:none}
+.sent h4{font-family:var(--serif);font-weight:400;font-size:34px}
+.sent p{color:var(--mute);margin:6px 0 14px;font-size:15px}
+
+/* aboard */
+.aboard{padding:clamp(80px,11vw,160px) var(--pad)}
+.ab{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,70px);align-items:center;margin-bottom:clamp(60px,8vw,120px)}
+.ab:nth-child(even) figure{order:2}
+.ab figure{aspect-ratio:4/3.2;overflow:hidden;border-radius:6px}
+.ab img{width:100%;height:118%;object-fit:cover}
+.ab h3{font-size:clamp(36px,4.2vw,64px);line-height:1;margin:14px 0 18px}
+.ab p{color:var(--mute);max-width:440px}
+.spec{margin-top:26px;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);max-width:460px}
+.spec div{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+.spec div:nth-child(odd){margin-right:16px}
+.spec span{color:var(--mute)}
+
+/* quote */
+.quote{position:relative;height:90svh;min-height:520px;overflow:hidden;display:grid;place-items:center;text-align:center}
+.quote video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.quote:after{content:"";position:absolute;inset:0;background:rgba(6,24,43,.45)}
+.quote blockquote{position:relative;z-index:2;font-family:var(--serif);font-size:clamp(34px,5vw,80px);line-height:1.05;max-width:16ch;padding:0 var(--pad)}
+.quote cite{display:block;font:500 13px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:rgba(243,235,221,.8);margin-top:24px}
+
+footer{padding:clamp(60px,8vw,110px) var(--pad) 28px;border-top:1px solid var(--line)}
+.fbig{font-family:var(--serif);font-size:clamp(60px,12vw,200px);line-height:.85;letter-spacing:-.02em}
+.fbig i{color:var(--aqua)}
+.fcols{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:50px;font-size:15px}
+.fcols h6{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);font-weight:500;margin-bottom:12px}
+.fcols p,.fcols a{display:block;line-height:1.9;color:rgba(243,235,221,.85)}
+.legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:50px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+
+.rv{opacity:0;transform:translateY(34px);transition:opacity 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.no-js .rv{opacity:1;transform:none}
+
+@media (max-width:980px){
+  nav .links{display:none}
+  .hcopy{flex-direction:column;align-items:start;bottom:300px}
+  .bar{grid-template-columns:1fr 1fr;bottom:20px}
+  .bar>div:nth-child(2){border-right:0}
+  .bar>div:nth-child(-n+2){border-bottom:1px solid rgba(243,235,221,.16)}
+  .bar .btn{grid-column:1/-1;height:52px}
+  .intro{grid-template-columns:1fr}
+  .decks{height:auto}
+  .decks .stick{position:relative;height:auto;padding:70px 0}
+  .dtrack{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;transform:none!important}
+  .dtrack::-webkit-scrollbar{display:none}
+  .deck{flex-basis:82vw;scroll-snap-align:center}
+  .dbar{display:none}
+  .bhead{flex-direction:column;align-items:start}
+  .bgrid{grid-template-columns:1fr}
+  .map{position:relative;top:0;aspect-ratio:600/620}
+  .ab{grid-template-columns:1fr}
+  .ab:nth-child(even) figure{order:0}
+  .fcols{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  body{font-size:15px}
+  .logo b{font-size:26px}.logo span{display:none}
+  .hero{min-height:700px}
+  .hero h1{font-size:clamp(58px,17vw,84px)}
+  .hcopy{bottom:270px}
+  .hcopy p{font-size:15px}
+  .bar>div{padding:11px 14px}
+  .routes{grid-template-columns:1fr 1fr}
+  .rt{padding:12px}
+  .rt b{font-size:19px}
+  .rt span{display:none}
+  .row2{grid-template-columns:1fr}
+  .map{aspect-ratio:600/700}
+  .mapcard{left:10px;right:10px;bottom:10px;padding:10px 12px;align-items:center}
+  .mapcard b{font-size:19px}
+  .mapcard #mcDesc{display:none}
+  .map{overflow:visible;aspect-ratio:auto}
+  .map svg{aspect-ratio:600/700;height:auto}
+  .mapcard{position:static;margin:0;border-radius:0 0 8px 8px;border:0;border-top:1px solid var(--line)}
+  .compass{display:none}
+  .spec{grid-template-columns:1fr}
+  .spec div:nth-child(odd){margin-right:0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body class="no-js">
+<nav id="nav">
+  <a class="logo" href="#top"><b>Azure</b><span>Private charters · Miami</span></a>
+  <div class="links"><a href="#decks">The yacht</a><a href="#build">Build a charter</a><a href="#aboard">On board</a></div>
+  <a class="btn btn-sand" href="#build">Check your date</a>
+</nav>
+
+<header class="hero" id="top">
+  <video src="v/a.mp4" poster="v/a.jpg" autoplay muted loop playsinline preload="metadata"></video>
+  <div class="hcopy">
+    <h1 class="serif"><span class="w"><span>Miami,</span></span><br><span class="w"><span class="it">from the</span></span> <span class="w"><span>water.</span></span></h1>
+    <p>One 120-foot yacht, five crew and a day planned around you. Build your route below and see the price as you go.</p>
+  </div>
+  <form class="bar" id="qbar" onsubmit="return false">
+    <div><label for="qDate">Date</label><input type="date" id="qDate"></div>
+    <div><label for="qGuests">Guests</label><select id="qGuests"></select></div>
+    <div><label for="qHours">Length</label><select id="qHours"><option value="4">4 hours</option><option value="6" selected>6 hours</option><option value="8">8 hours</option></select></div>
+    <div><label for="qRoute">Route</label><select id="qRoute"></select></div>
+    <button class="btn btn-sand" id="qGo">Build it →</button>
+  </form>
+</header>
+
+<section class="intro">
+  <h2 class="serif rv">The bay is the <span class="it">venue</span>. We bring everything else.</h2>
+  <div class="nums rv">
+    <div><b data-n="120">120</b><span>Feet of yacht</span></div>
+    <div><b data-n="12">12</b><span>Guests, maximum</span></div>
+    <div><b data-n="5">5</b><span>Crew, including a chef</span></div>
+    <div><b data-n="4">4</b><span>Routes to choose from</span></div>
+  </div>
+</section>
+
+<section class="decks" id="decks">
+  <div class="stick">
+    <div class="dhead"><h2 class="serif">Four decks. <span class="it">Pick a favorite.</span></h2><div class="dbar"><i id="dbar"></i></div></div>
+    <div class="dtrack" id="dtrack">
+      <div class="deck"><figure><img src="img/2-dock.webp" alt="Azure One at a private slip at sunset"></figure><div class="cap"><b>01</b><div><h3>The slip</h3><p>Board from a private slip at Miami Beach Marina. Valet is handled.</p></div></div></div>
+      <div class="deck"><figure><img src="img/3-aft.webp" alt="Aft deck lounge facing the skyline"></figure><div class="cap"><b>02</b><div><h3>Aft deck</h3><p>Shaded lounge, dining for twelve and the best view of the skyline.</p></div></div></div>
+      <div class="deck"><figure><img src="img/4-sundeck.webp" alt="Sundeck with jacuzzi"></figure><div class="cap"><b>03</b><div><h3>Sundeck</h3><p>Jacuzzi, sun pads and a bar. Most guests end up here.</p></div></div></div>
+      <div class="deck"><figure><img src="img/5-salon.webp" alt="Main salon with panoramic windows"></figure><div class="cap"><b>04</b><div><h3>Main salon</h3><p>Air-conditioned, panoramic windows, and somewhere to escape the midday sun.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="build">
+  <div class="bhead">
+    <h2 class="serif rv">Build your <span class="it">day</span>.</h2>
+    <p class="rv">Pick a route, how long you want out, and anything extra. The price updates as you go, with nothing hidden at the dock.</p>
+  </div>
+  <div class="bgrid">
+    <div class="map" id="map">
+      <svg viewBox="0 0 600 700" aria-label="Map of Biscayne Bay with charter routes">
+        <g class="grid">
+          <line x1="0" y1="140" x2="600" y2="140"/><line x1="0" y1="280" x2="600" y2="280"/><line x1="0" y1="420" x2="600" y2="420"/><line x1="0" y1="560" x2="600" y2="560"/>
+          <line x1="150" y1="0" x2="150" y2="700"/><line x1="300" y1="0" x2="300" y2="700"/><line x1="450" y1="0" x2="450" y2="700"/>
+        </g>
+        <path class="contour" d="M210 0 C230 160 250 300 240 420 S260 620 300 700"/>
+        <path class="contour" d="M500 0 C520 200 540 380 520 520 S540 650 560 700"/>
+        <path class="contour" d="M560 0 C575 200 590 400 585 700"/>
+        <!-- mainland -->
+        <path class="land" d="M0 0 H150 C140 60 160 120 148 180 C136 240 158 290 150 330 C142 370 178 380 170 420 C160 470 128 520 136 580 C142 640 120 680 126 700 H0Z"/>
+        <!-- Miami Beach barrier island, gap at Haulover -->
+        <path class="land2" d="M392 0 H420 L424 46 H398Z"/>
+        <path class="land2" d="M400 62 L426 62 C432 140 440 220 446 300 C448 318 446 330 438 336 L414 338 C412 300 408 220 404 150 Z"/>
+        <!-- causeway -->
+        <path d="M150 300 C230 296 300 292 404 288" stroke="#1B4C70" stroke-width="5" fill="none"/>
+        <!-- Star Island, Fisher, Virginia Key, Key Biscayne -->
+        <ellipse class="land2" cx="330" cy="268" rx="22" ry="10"/>
+        <ellipse class="land2" cx="448" cy="360" rx="16" ry="10"/>
+        <path class="land2" d="M392 398 C410 388 436 392 440 410 C444 430 420 446 400 440 C386 434 380 410 392 398Z"/>
+        <path class="land2" d="M402 468 C430 452 470 460 474 496 C478 540 460 580 436 586 C414 590 398 560 396 530 C394 504 390 480 402 468Z"/>
+        <!-- Stiltsville houses -->
+        <g fill="#3E7A9C"><rect x="410" y="634" width="6" height="6"/><rect x="426" y="628" width="6" height="6"/><rect x="440" y="642" width="6" height="6"/><rect x="420" y="652" width="6" height="6"/></g>
+        <!-- labels -->
+        <text class="lbl" x="22" y="250">Downtown</text>
+        <text class="lbl" x="22" y="266">Brickell</text>
+        <text class="lbl" x="466" y="190" transform="rotate(84 466 190)">Miami Beach</text>
+        <text class="lbl" x="478" y="520">Key Biscayne</text>
+        <text class="lbl" x="250" y="470">Biscayne Bay</text>
+        <text class="lbl" x="520" y="90">Atlantic</text>
+        <!-- routes -->
+        <path class="route" id="r-sandbar" d="M425 336 C390 300 372 250 368 200 C364 150 372 100 404 54"/>
+        <path class="route" id="r-stilts" d="M428 340 C450 352 470 362 492 380 C512 410 510 470 500 540 C494 590 470 620 430 640"/>
+        <path class="route" id="r-star" d="M424 336 C390 330 360 310 344 290 C330 272 306 262 300 276 C296 292 330 300 360 304 C392 310 410 322 424 336"/>
+        <path class="route" id="r-sunset" d="M424 338 C380 350 330 352 280 346 C230 340 196 330 186 360 C178 392 220 410 280 400 C340 390 392 362 424 338"/>
+        <!-- POIs -->
+        <g class="poi" id="p-marina"><circle cx="426" cy="338" r="6"/><text class="lbl b" x="352" y="362">Marina</text></g>
+        <g class="poi dim" id="p-sandbar"><circle cx="404" cy="54" r="5"/><text class="lbl" x="322" y="40">Haulover Sandbar</text></g>
+        <g class="poi dim" id="p-stilts"><circle cx="430" cy="640" r="5"/><text class="lbl" x="458" y="666">Stiltsville</text></g>
+        <g class="poi dim" id="p-star"><circle cx="300" cy="276" r="5"/><text class="lbl" x="232" y="250">Star Island</text></g>
+        <g class="poi dim" id="p-sunset"><circle cx="186" cy="362" r="5"/><text class="lbl" x="196" y="384">Skyline view</text></g>
+        <!-- boat -->
+        <g class="boat" id="boat"><circle r="11" fill="rgba(127,211,216,.18)"/><circle r="4.5" fill="#F3EBDD"/></g>
+      </svg>
+      <div class="compass">N</div>
+      <div class="mapcard"><div><b id="mcName">Haulover Sandbar</b><span id="mcDesc">Swim, paddleboards and the famous sandbar party.</span></div><div style="text-align:right;white-space:nowrap"><b id="mcTime">40 min</b><span>each way</span></div></div>
+    </div>
+
+    <div class="ctrl" id="ctrl">
+      <div class="grp"><div class="gl"><span>Route</span><span id="routeMin"></span></div><div class="routes" id="routes"></div></div>
+      <div class="grp"><div class="gl"><span>How long</span><span>Base rate</span></div>
+        <div class="seg" id="seg"><i class="pill" id="pill"></i><button data-h="4">4 hrs<small>$5,500</small></button><button data-h="6" class="on">6 hrs<small>$7,500</small></button><button data-h="8">8 hrs<small>$9,500</small></button></div>
+      </div>
+      <div class="row2">
+        <div class="grp"><div class="gl"><span>Guests</span><span>Max 12</span></div><div class="step"><button id="gMinus" aria-label="Fewer guests">−</button><output id="gOut">8</output><button id="gPlus" aria-label="More guests">+</button></div></div>
+        <div class="grp"><div class="gl"><span>Date</span><span id="dayName"></span></div><input class="date" type="date" id="bDate"></div>
+      </div>
+      <div class="grp"><div class="gl"><span>Extras</span><span>Optional</span></div><div class="xs" id="xs"></div></div>
+      <div class="total" id="total">
+        <div class="pre">
+          <div class="lines" id="lines"></div>
+          <div class="big"><div><span class="ey" style="display:block;margin-bottom:8px">Your charter, all in</span><b id="tot">$7,500</b><small>Includes fuel and the 18% crew gratuity</small></div></div>
+          <button class="btn btn-sand" id="req">Request this charter →</button>
+        </div>
+        <div class="sent"><h4>Request sent.</h4><p id="sentTxt">Our charter manager will confirm availability within the hour.</p><button class="btn btn-ghost" id="again">Change something</button></div>
+      </div>
+      <div class="plan"><div class="gl" style="display:flex;justify-content:space-between;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:rgba(8,25,43,.55);margin-bottom:6px"><span>Your day</span><span id="planLen"></span></div><ol id="plan"></ol></div>
+    </div>
+  </div>
+</section>
+
+<section class="aboard" id="aboard">
+  <div class="ab">
+    <figure class="rv"><img src="img/5-salon.webp" alt="Main salon" data-par="14" loading="lazy"></figure>
+    <div class="rv"><div class="ey">The crew</div><h3 class="serif">Five crew. <span class="it">Zero logistics.</span></h3><p>Your captain, two stewards, a deckhand and a private chef handle everything from the dock to the sandbar. You bring sunscreen.</p>
+      <div class="spec"><div><span>Captain</span>USCG licensed</div><div><span>Chef</span>Menu sent ahead</div><div><span>Stewards</span>Two</div><div><span>Deckhand</span>Water toys</div></div></div>
+  </div>
+  <div class="ab">
+    <figure class="rv"><img src="img/4-sundeck.webp" alt="Sundeck jacuzzi" data-par="14" loading="lazy"></figure>
+    <div class="rv"><div class="ey">The yacht</div><h3 class="serif">Azure <span class="it">One</span>.</h3><p>A 120-foot motor yacht refit in 2025, with a sundeck jacuzzi, five cabins and a full set of water toys.</p>
+      <div class="spec"><div><span>Length</span>120 ft</div><div><span>Cruising</span>14 knots</div><div><span>Cabins</span>5</div><div><span>Refit</span>2025</div><div><span>Toys</span>Seabob, SUPs</div><div><span>Tender</span>Yes</div></div></div>
+  </div>
+</section>
+
+<section class="quote">
+  <video src="v/b.mp4" poster="v/b.jpg" autoplay muted loop playsinline preload="none"></video>
+  <blockquote class="rv">The skyline looks better <span class="it">from out here</span>.<cite>Sunset departures daily at 5pm</cite></blockquote>
+</section>
+
+<footer>
+  <div class="fbig">Azure <i>One</i>.</div>
+  <div class="fcols">
+    <div><h6>Departures</h6><p>Miami Beach Marina<br>300 Alton Rd, Slip 12</p></div>
+    <div><h6>Charter desk</h6><a href="#build">Build a charter</a><a href="#top">(305) 555-0190</a></div>
+    <div><h6>Hours</h6><p>Daily, 8am to 9pm</p></div>
+    <div><h6>Follow</h6><a href="#top">Instagram</a><a href="#top">YouTube</a></div>
+  </div>
+  <div class="legal"><span>© 2026 Azure Charters. A concept site by Siteline.</span><span>Prices shown are a demo.</span></div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+document.body.classList.remove('no-js');
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const desk=()=>innerWidth>980;
+let lenis=null;
+if(window.Lenis&&!reduce){lenis=new Lenis({lerp:.09});const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf)}
+const toEl=el=>lenis?lenis.scrollTo(el,{offset:-20}):el.scrollIntoView({behavior:'smooth'});
+$$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const h=a.getAttribute('href');if(h.length<2)return;const el=$(h);if(!el)return;e.preventDefault();toEl(el)}));
+
+/* hero intro */
+if(!reduce){$$('.hero h1 .w>span').forEach((s,i)=>s.animate([{transform:'translateY(110%)'},{transform:'none'}],{duration:1200,delay:250+i*140,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}));
+  $('.hero video').animate([{transform:'scale(1.2)'},{transform:'scale(1.08)'}],{duration:2600,easing:'cubic-bezier(.2,.8,.2,1)'});
+  $$('.hcopy p,.bar').forEach((s,i)=>s.animate([{opacity:0,transform:'translateY(20px)'},{opacity:1,transform:'none'}],{duration:1000,delay:800+i*150,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}))}
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+$$('.rv').forEach(el=>io.observe(el));
+
+/* scroll effects */
+const nav=$('#nav'),decks=$('#decks'),dtrack=$('#dtrack'),dbar=$('#dbar'),par=$$('[data-par]'),hv=$('.hero video');
+function onScroll(){
+  nav.classList.toggle('sc',scrollY>40);
+  if(!reduce&&scrollY<innerHeight)hv.style.transform='scale(1.08) translateY('+scrollY*.18+'px)';
+  if(desk()){const r=decks.getBoundingClientRect(),tot=decks.offsetHeight-innerHeight,p=Math.min(1,Math.max(0,-r.top/tot)),max=dtrack.scrollWidth-innerWidth;dtrack.style.transform='translateX('+(-p*max)+'px)';dbar.style.transform='scaleX('+p+')';
+    $$('.deck img').forEach((im,i)=>{const q=p*3-i;im.style.transform='scale(1.12) translateX('+(q*-3)+'%)'})}
+  if(!reduce)par.forEach(im=>{const r=im.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const k=(r.top+r.height/2-innerHeight/2)/innerHeight;im.style.transform='translateY('+(-8-k*(+im.dataset.par))+'%)'});
+}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+
+/* data */
+const R=[
+ {id:'sandbar',n:'Haulover Sandbar',s:'Swim, paddleboards and the sandbar scene',t:'40 min',min:4,stop:'Anchor at the sandbar',desc:'Swim, paddleboards and the famous sandbar party.'},
+ {id:'stilts',n:'Stiltsville',s:'Open water past Key Biscayne',t:'55 min',min:6,stop:'Swim stop at Stiltsville',desc:'Open water past Key Biscayne to the houses on stilts.'},
+ {id:'star',n:'Star Island',s:'Celebrity homes and the skyline',t:'15 min',min:4,stop:'Slow cruise past Star Island',desc:'A slow loop past the homes on Star Island and Fisher.'},
+ {id:'sunset',n:'Skyline sunset',s:'Brickell at golden hour',t:'25 min',min:4,stop:'Sunset off Brickell',desc:'Golden hour along the Brickell and Downtown skyline.'}
+];
+const X=[
+ {id:'chef',n:'Chef\'s lunch',d:'Three courses, cooked on board',p:650,per:0},
+ {id:'bar',n:'Open bar',d:'Premium spirits, wine and champagne',p:45,per:1},
+ {id:'jet',n:'Jet ski',d:'Two Sea-Doos with fuel',p:450,per:0},
+ {id:'seabob',n:'Seabob',d:'Underwater scooter, two units',p:350,per:0},
+ {id:'dj',n:'Live DJ',d:'Three hours on the sundeck',p:600,per:0},
+ {id:'cake',n:'Celebration setup',d:'Cake, flowers and balloons',p:300,per:0}
+];
+const RATE={4:5500,6:7500,8:9500};
+const st={route:'sandbar',h:6,g:8,x:new Set(['chef']),date:null};
+
+/* build UI */
+$('#routes').innerHTML=R.map(r=>`<button class="rt" data-r="${r.id}"><b>${r.n}</b><span>${r.s}</span></button>`).join('');
+$('#xs').innerHTML=X.map(x=>`<label class="x"><input type="checkbox" value="${x.id}" ${st.x.has(x.id)?'checked':''}><span class="tg"></span><span class="n">${x.n}<small>${x.d}</small></span><span class="p">+$${x.p}${x.per?' pp':''}</span></label>`).join('');
+$('#qGuests').innerHTML=[...Array(12)].map((_,i)=>`<option ${i+1===8?'selected':''}>${i+1}</option>`).join('');
+$('#qRoute').innerHTML=R.map(r=>`<option value="${r.id}">${r.n}</option>`).join('');
+const d0=new Date();d0.setDate(d0.getDate()+10);const iso=d=>d.toISOString().slice(0,10);
+['#qDate','#bDate'].forEach(s=>{$(s).value=iso(d0);$(s).min=iso(new Date())});st.date=iso(d0);
+
+$$('.rt').forEach(b=>b.onclick=()=>{st.route=b.dataset.r;const r=R.find(x=>x.id===st.route);if(st.h<r.min)st.h=r.min;render(true)});
+$$('#seg button').forEach(b=>b.onclick=()=>{if(b.disabled)return;st.h=+b.dataset.h;render()});
+$('#gMinus').onclick=()=>{st.g=Math.max(1,st.g-1);render()};
+$('#gPlus').onclick=()=>{st.g=Math.min(12,st.g+1);render()};
+$('#bDate').onchange=e=>{st.date=e.target.value;render()};
+$$('#xs input').forEach(i=>i.onchange=()=>{i.checked?st.x.add(i.value):st.x.delete(i.value);render()});
+$('#qGo').onclick=()=>{st.date=$('#qDate').value;st.g=+$('#qGuests').value;st.route=$('#qRoute').value;st.h=Math.max(+$('#qHours').value,R.find(r=>r.id===st.route).min);$('#bDate').value=st.date;render(true);toEl($('#build'))};
+
+/* map animation */
+const boat=$('#boat');let path=null,len=0,t0=0;
+function setRoute(){
+  $$('.route').forEach(p=>p.classList.toggle('on',p.id==='r-'+st.route));
+  $$('.poi').forEach(p=>p.classList.toggle('dim',!(p.id==='p-marina'||p.id==='p-'+st.route)));
+  path=$('#r-'+st.route);len=path.getTotalLength();
+  if(!reduce){path.style.strokeDasharray=len;path.animate([{strokeDashoffset:len},{strokeDashoffset:0}],{duration:1400,easing:'cubic-bezier(.6,0,.2,1)'})}
+  t0=performance.now();
+}
+function sail(now){if(path){const k=((now-t0)/9000)%1,e=k<.5?k*2:2-k*2,pt=path.getPointAtLength(e*len);boat.setAttribute('transform',`translate(${pt.x} ${pt.y})`)}requestAnimationFrame(sail)}
+requestAnimationFrame(sail);
+
+/* number tween */
+let shown=0;
+function tween(to){const from=shown,s=performance.now();const f=n=>{const k=Math.min(1,(n-s)/700),e=1-Math.pow(1-k,3);shown=Math.round(from+(to-from)*e);$('#tot').textContent='$'+shown.toLocaleString();if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+
+function fmtTime(m){let h=Math.floor(m/60),mm=m%60,ap=h>=12?'pm':'am';h=h%12||12;return h+':'+String(mm).padStart(2,'0')+ap}
+function render(routeChanged){
+  const r=R.find(x=>x.id===st.route);
+  $$('.rt').forEach(b=>b.classList.toggle('on',b.dataset.r===st.route));
+  const btns=$$('#seg button');btns.forEach((b,i)=>{b.disabled=+b.dataset.h<r.min;b.classList.toggle('on',+b.dataset.h===st.h);if(+b.dataset.h===st.h)$('#pill').style.transform='translateX('+(i*100)+'%)'});
+  $('#routeMin').textContent=r.min>4?'Needs 6+ hours':'';
+  $('#gOut').textContent=st.g;
+  $('#mcName').textContent=r.n;$('#mcDesc').textContent=r.desc;$('#mcTime').textContent=r.t;
+  if(st.date){const d=new Date(st.date+'T12:00');$('#dayName').textContent=d.toLocaleDateString('en-US',{weekday:'long'})}
+  let lines=[[`${st.h}-hour charter, ${r.n}`,RATE[st.h]]];
+  X.forEach(x=>{if(st.x.has(x.id))lines.push([x.n+(x.per?` × ${st.g}`:''),x.p*(x.per?st.g:1)])});
+  const sub=lines.reduce((a,l)=>a+l[1],0),grat=Math.round(sub*.18);
+  lines.push(['Crew gratuity (18%)',grat]);
+  $('#lines').innerHTML=lines.map(l=>`<div><span>${l[0]}</span><span>$${l[1].toLocaleString()}</span></div>`).join('');
+  tween(sub+grat);
+  /* itinerary */
+  const dep=st.route==='sunset'?17*60-(st.h-4)*60:11*60,leg=parseInt(r.t),plan=[[dep-15,'Board at Miami Beach Marina, slip 12'],[dep,'Depart. Drinks on the aft deck'],[dep+leg,r.stop]];
+  if(st.x.has('chef'))plan.push([dep+leg+60,'Chef\'s lunch on the aft deck']);
+  if(st.x.has('jet')||st.x.has('seabob'))plan.push([dep+leg+(st.x.has('chef')?120:45),'Water toys in the water']);
+  if(st.x.has('dj'))plan.push([dep+Math.round(st.h*60/2),'DJ starts on the sundeck']);
+  if(st.x.has('cake'))plan.push([dep+st.h*60-60,'Cake and toast']);
+  plan.push([dep+st.h*60-leg,'Head back with the skyline behind you']);plan.push([dep+st.h*60,'Back at the slip']);
+  plan.sort((a,b)=>a[0]-b[0]);
+  $('#plan').innerHTML=plan.map(p=>`<li><time>${fmtTime(p[0])}</time><span>${p[1]}</span></li>`).join('');
+  $('#planLen').textContent=fmtTime(dep)+' to '+fmtTime(dep+st.h*60);
+  if(routeChanged||!path)setRoute();
+}
+$('#req').onclick=()=>{const r=R.find(x=>x.id===st.route),d=new Date(st.date+'T12:00');$('#sentTxt').textContent=`${r.n}, ${st.h} hours for ${st.g} on ${d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})}. Our charter manager will confirm within the hour. (Demo)`;$('#total').classList.add('ok')};
+$('#again').onclick=()=>$('#total').classList.remove('ok');
+render(true);
 </script>
-<script>{
-const L=[{h:4,p:5500},{h:6,p:7500},{h:8,p:9500}];let li=1;
-const A=[{n:"Chef's lunch for the group",p:85,per:true},{n:'Jet ski with fuel',p:450},{n:'Seabob',p:350},{n:'Flowers and table setting',p:250},{n:'Live DJ',p:800}];
-const len=document.getElementById('len');len.innerHTML=L.map((l,i)=>'<button type="button" aria-pressed="'+(i===li)+'" data-i="'+i+'">'+l.h+' hours<small>$'+l.p.toLocaleString()+'</small></button>').join('');
-len.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;li=+b.dataset.i;len.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));calc()});
-const adds=document.getElementById('adds');adds.innerHTML=A.map((a,i)=>'<label><input type="checkbox" data-i="'+i+'"'+(i===0?' checked':'')+'><span>'+a.n+'</span><em>$'+a.p+(a.per?' per guest':'')+'</em></label>').join('');
-adds.addEventListener('change',calc);
-const gs=document.getElementById('gs');gs.addEventListener('input',calc);
-const f=n=>'$'+Math.round(n).toLocaleString();
-function calc(){const g=+gs.value;document.getElementById('gv').textContent=g;const base=L[li].p;let ex=0;
- adds.querySelectorAll('input:checked').forEach(c=>{const a=A[+c.dataset.i];ex+=a.per?a.p*g:a.p});
- const tax=(base+ex)*.07,tot=base+ex+tax;
- document.getElementById('tot').innerHTML='<div><span>'+L[li].h+'-hour charter</span><span>'+f(base)+'</span></div><div><span>Extras</span><span>'+f(ex)+'</span></div><div><span>Sales tax (7%)</span><span>'+f(tax)+'</span></div><div class="big"><span>Total for '+g+' guests</span><b>'+f(tot)+'</b></div>';}
-calc();
-const R=[{n:'Haulover Sandbar',h:'4 to 6 hours',d:'Anchor in waist-deep turquoise water with music, floats and lunch on the aft deck.'},
- {n:'Star Island and the islands',h:'4 hours',d:'A slow cruise past the waterfront mansions of Star, Fisher and Palm Islands with the skyline behind.'},
- {n:'Key Biscayne and Stiltsville',h:'6 to 8 hours',d:'Head south to the houses on stilts, swim off the reef edge and come back at sunset.'}];
-document.querySelector('.routes').innerHTML=R.map(r=>'<article class="rt rv in"><span class="hrs">'+r.h+'</span><h3>'+r.n+'</h3><p>'+r.d+'</p></article>').join('');
-}</script>
-</body></html>
+</body>
+</html>

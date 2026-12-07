@@ -1,274 +1,570 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Halo Aesthetics, Miami</title>
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/1-facade.webp">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halo · Medical aesthetics, Design District</title>
+<meta name="description" content="Halo is a quiet medical aesthetics studio in the Miami Design District. Find your treatment in three questions and book online.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/fraunces@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/fraunces@5/wght-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/dm-sans@5/index.css">
 <style>
-:root{--bg:#f4efe8;--ink:#2a2420;--muted:#6e645b;--line:rgba(42,36,32,.14);--accent:#55604a;--onaccent:#fff;--dark:#2a2420;--field:#fbf8f4;--rad:18px;--disp:'Marcellus',Georgia,serif;--sans:'Manrope',system-ui,sans-serif;--wordtrack:.38em;--h1track:0}
-
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:auto}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
-img{display:block;max-width:100%}
-a{color:inherit}
-button,input,select,textarea{font:inherit;color:inherit}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-/* loader */
-#ld{position:fixed;inset:0;z-index:100;background:var(--dark);color:#fff;display:grid;place-items:center;transition:opacity .9s ease,visibility .9s}
-#ld.out{opacity:0;visibility:hidden}
-#ld .w{font:400 clamp(28px,5vw,44px)/1 var(--disp);letter-spacing:var(--wordtrack)}
-#ld .bar{width:min(260px,60vw);height:1px;background:rgba(255,255,255,.18);margin:26px auto 12px;position:relative;overflow:hidden}
-#ld .bar i{position:absolute;inset:0;background:#fff;transform-origin:left;transform:scaleX(0);transition:transform .3s}
-#ld .pc{font-size:12px;opacity:.6;text-align:center;font-variant-numeric:tabular-nums}
-/* nav */
-nav.top{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px max(4vw,16px);color:#fff;transition:background .4s,color .4s,padding .4s}
-nav.top.solid{background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--ink);padding-block:12px;border-bottom:1px solid var(--line)}
-nav.top .brand{font:400 22px/1 var(--disp);letter-spacing:var(--wordtrack);text-decoration:none;white-space:nowrap}
-nav.top .links{display:flex;gap:26px;font-size:14px}
-nav.top .links a{text-decoration:none;opacity:.85}
-nav.top .links a:hover{opacity:1}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 22px;border-radius:999px;border:1px solid currentColor;text-decoration:none;font-size:14px;font-weight:500;cursor:pointer;background:transparent;transition:background .3s,color .3s,transform .3s}
-.btn.fill{background:var(--accent);border-color:var(--accent);color:var(--onaccent)}
-.btn:hover{transform:translateY(-1px)}
-.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-@media(max-width:820px){nav.top .links{display:none}}
-/* hero */
-.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;color:#fff;background:var(--dark)}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08);animation:kb 14s ease-out forwards}
-@keyframes kb{to{transform:scale(1)}}
-.hero::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 45%,rgba(0,0,0,.62) 100%)}
-.hero .in{position:absolute;left:max(4vw,16px);right:max(4vw,16px);bottom:clamp(40px,9vh,96px);z-index:2;display:flex;align-items:flex-end;justify-content:space-between;gap:32px;flex-wrap:wrap}
-.hero h1{font:400 clamp(46px,8vw,118px)/.95 var(--disp);margin:0;letter-spacing:var(--h1track);max-width:11ch;text-wrap:balance}
-.hero p{max-width:40ch;margin:18px 0 0;font-size:17px;opacity:.9}
-.hero .meta{display:grid;grid-template-columns:repeat(2,auto);gap:14px 36px;font-size:13px}
-.hero .meta b{display:block;font:400 26px/1.1 var(--disp);letter-spacing:0}
-.hero .meta span{opacity:.75}
-.hero .ctas{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
-.hero .btn{color:#fff}
-.hero .btn.fill{color:var(--onaccent)}
-/* video */
-.vid{position:relative;height:100svh;min-height:520px;overflow:hidden;background:var(--dark)}
-.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.vid .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.5),rgba(0,0,0,0) 55%);pointer-events:none}
-.vid .cap{position:absolute;left:max(4vw,16px);bottom:clamp(48px,12vh,120px);max-width:min(460px,86vw);color:#fff;opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease;pointer-events:none}
-.vid .cap.on{opacity:1;transform:none}
-.vid .cap small{display:block;font-size:13px;opacity:.75;margin-bottom:10px}
-.vid .cap h2{font:400 clamp(34px,4.6vw,64px)/1 var(--disp);margin:0 0 14px;letter-spacing:var(--h1track);text-wrap:balance}
-.vid .cap p{margin:0;font-size:17px;opacity:.9}
-.vid .ctl{position:absolute;right:max(4vw,16px);bottom:clamp(48px,12vh,120px);display:flex;align-items:center;gap:14px;color:#fff;font-size:12px}
-.vid .ctl i{display:block;width:120px;height:1px;background:rgba(255,255,255,.25);position:relative}
-.vid .ctl i b{position:absolute;inset:0;background:#fff;transform-origin:left;transform:scaleX(0)}
-.vid .ctl button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.6);background:rgba(0,0,0,.15);color:#fff;cursor:pointer;font-size:14px;backdrop-filter:blur(6px)}
-@media(max-width:700px){.vid .ctl i{display:none}.vid .shade{background:linear-gradient(0deg,rgba(0,0,0,.6),rgba(0,0,0,0) 60%)}.vid .ctl{bottom:auto;top:84px}}
-/* still sequence */
-.seq{position:relative;height:360vh;background:var(--dark)}
-.seq .stick{position:sticky;top:0;height:100svh;overflow:hidden}
-.seq .ly{position:absolute;inset:0;opacity:0;will-change:opacity,transform}
-.seq .ly img{width:100%;height:100%;object-fit:cover;will-change:transform}
-.seq .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.5),rgba(0,0,0,0) 55%);pointer-events:none}
-.seq .cap{position:absolute;left:max(4vw,16px);bottom:clamp(48px,12vh,120px);max-width:min(460px,86vw);color:#fff;opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease;pointer-events:none}
-.seq .cap.on{opacity:1;transform:none}
-.seq .cap small{display:block;font-size:13px;opacity:.75;margin-bottom:10px}
-.seq .cap h2{font:400 clamp(34px,4.6vw,64px)/1 var(--disp);margin:0 0 14px;letter-spacing:var(--h1track);text-wrap:balance}
-.seq .cap p{margin:0;font-size:17px;opacity:.9}
-.seq .dots{position:absolute;right:max(4vw,16px);bottom:clamp(48px,12vh,120px);display:flex;gap:8px}
-.seq .dots i{width:28px;height:2px;background:rgba(255,255,255,.3);position:relative;overflow:hidden}
-.seq .dots i b{position:absolute;inset:0;background:#fff;transform-origin:left;transform:scaleX(0)}
-@media(max-width:700px){.seq .shade{background:linear-gradient(0deg,rgba(0,0,0,.6),rgba(0,0,0,0) 60%)}}
-/* sections */
-.band{padding:clamp(72px,11vw,150px) max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-.kick{font-size:13px;color:var(--muted);margin:0 0 16px}
-h2.t{font:400 clamp(36px,4.8vw,64px)/1.02 var(--disp);margin:0 0 22px;letter-spacing:var(--h1track);text-wrap:balance;max-width:16ch}
-.lead{font-size:18px;color:var(--muted);max-width:56ch;margin:0}
-.rv{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s ease}
-.rv.in{opacity:1;transform:none}
-.dark{background:var(--dark);color:#fff}
-.dark .kick,.dark .lead{color:rgba(255,255,255,.7)}
-.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(32px,6vw,96px);align-items:center}
-@media(max-width:900px){.split{grid-template-columns:minmax(0,1fr)}}
-.ph{border-radius:var(--rad);overflow:hidden;position:relative}
-.ph img{width:100%;height:100%;object-fit:cover}
-/* gallery */
-.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(5vw,16px) 8px;scrollbar-width:none}
-.gal::-webkit-scrollbar{display:none}
-.gal figure{flex:0 0 min(78vw,820px);margin:0;scroll-snap-align:center;border-radius:var(--rad);overflow:hidden;aspect-ratio:16/10;position:relative}
-.gal figure img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s ease}
-.gal figure:hover img{transform:scale(1.04)}
-.gal figcaption{position:absolute;left:18px;bottom:16px;color:#fff;font-size:14px;text-shadow:0 1px 12px rgba(0,0,0,.5)}
-.galnav{display:flex;gap:10px;justify-content:flex-end;max-width:1240px;margin:0 auto 22px;padding:0 max(5vw,16px)}
-.galnav button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:18px}
-/* form */
-.form{display:grid;gap:14px;max-width:560px}
-.form .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media(max-width:600px){.form .row{grid-template-columns:1fr}}
-.form label{display:grid;gap:6px;font-size:13px;color:var(--muted)}
-.form input,.form select,.form textarea{min-height:50px;padding:12px 16px;border-radius:12px;border:1px solid var(--line);background:var(--field);font-size:16px}
-.form textarea{min-height:110px;resize:vertical}
-.note{font-size:14px;padding:14px 16px;border-radius:12px;background:var(--field);border:1px solid var(--line);display:none}
-.note.on{display:block}
-footer{padding:56px max(5vw,16px) 40px;background:var(--dark);color:rgba(255,255,255,.75);font-size:14px}
-footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-end}
-footer .brand{font:400 28px/1 var(--disp);letter-spacing:var(--wordtrack);color:#fff}
-footer .by{margin-top:28px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12);font-size:13px;color:rgba(255,255,255,.55)}
-footer .by a{color:#fff}
-
-
-.hero::after{background:linear-gradient(90deg,rgba(30,22,16,.55),rgba(30,22,16,0) 62%),linear-gradient(180deg,rgba(0,0,0,.3),rgba(0,0,0,0) 30%,rgba(0,0,0,.45) 100%)}
-.hero h1{font-size:clamp(46px,7.4vw,108px)}
-.filt{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0 12px}
-.filt button{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:14px}
-.filt button[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
-.tlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px;margin-top:20px}
-.tc{background:var(--field);border:1px solid var(--line);border-radius:var(--rad);padding:26px;display:flex;flex-direction:column;gap:10px;animation:fi .5s ease both}
-@keyframes fi{from{opacity:0;transform:translateY(10px)}}
-.tc h3{font:400 24px/1.15 var(--disp);margin:0}
-.tc p{margin:0;color:var(--muted);font-size:15px;flex:1}
-.tc .ft{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px;padding-top:16px;border-top:1px solid var(--line)}
-.tc .pr{font:400 20px/1 var(--disp);white-space:nowrap}.tc .pr span{font:13px var(--sans);color:var(--muted);margin-left:8px}
-.tc button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--ink);background:transparent;cursor:pointer;font-size:14px}
-.tc button:hover{background:var(--ink);color:#fff}
-.bk{display:grid;gap:22px;background:var(--field);border:1px solid var(--line);border-radius:var(--rad);padding:clamp(22px,3vw,36px)}
-.lbl{display:grid;gap:10px;font-size:13px;color:var(--muted)}
-.bk select,.bk input{min-height:50px;padding:12px 16px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:16px;color:var(--ink)}
-.chips{display:flex;gap:8px;flex-wrap:wrap}
-.chips button{min-height:44px;min-width:64px;padding:6px 14px;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:14px;color:var(--ink);line-height:1.2}
-.chips button small{display:block;font-size:11px;color:var(--muted)}
-.chips button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
-.chips button[aria-pressed=true] small{color:rgba(255,255,255,.8)}
-.chips button:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
-.sum{padding:16px 18px;border-radius:12px;background:#fff;border:1px dashed var(--line);font-size:15px}
-.sum b{font-weight:600}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media(max-width:600px){.row2{grid-template-columns:1fr}}
-
-</style></head><body>
-<div id="ld"><div><div class="w">HALO</div><div class="bar"><i></i></div><div class="pc">0%</div></div></div>
-
-<nav class="top"><a class="brand" href="#top">HALO</a>
-<div class="links"><a href="#welcome">The studio</a><a href="#treatments">Treatments</a><a href="#suite">Your suite</a><a href="#book">Book</a></div>
-<a class="btn" href="#book">Book a visit</a></nav>
-
-<header class="hero" id="top"><img src="img/1-facade.webp" alt="The arched entrance of Halo Aesthetics">
-<div class="in"><div><h1>Skin, done quietly.</h1><p>Medical aesthetics in the Miami Design District. Natural results, private suites and providers who take their time.</p>
-<div class="ctas"><a class="btn fill" href="#book">Book a visit</a><a class="btn" href="#treatments">See treatments</a></div></div>
-<div class="meta"><div><b>Free</b><span>First consultation</span></div><div><b>Mon to Sat</b><span>9 am to 7 pm</span></div><div><b>4</b><span>Private suites</span></div><div><b>Design District</b><span>Miami</span></div></div></div></header>
-
-<section class="vid" id="welcome"><video muted playsinline preload="auto" poster="v/a.jpg" src="v/a.mp4"></video><div class="shade"></div>
-
-<div class="cap" data-at="0-0.3"><small>Welcome</small><h2>Come in from the heat.</h2><p>A calm, light-filled studio a short walk from the Design District's main streets.</p></div>
-<div class="cap" data-at="0.36-0.64"><small>Arrival</small><h2>No waiting room.</h2><p>Tea at the desk, then straight to your suite with a provider who has already read your intake.</p></div>
-<div class="cap" data-at="0.7-1"><small>The studio</small><h2>Made to slow you down.</h2><p>Limewashed walls, travertine and soft daylight in every room.</p></div>
-<div class="ctl"><i><b></b></i><button type="button" aria-label="Play">&#9654;</button></div></section>
-
-<section class="band" id="treatments"><div class="wrap">
-<p class="kick rv">Treatments</p><h2 class="t rv">Everything we offer, priced up front.</h2>
-<div class="filt rv" role="tablist"></div>
-<div class="tlist" id="tlist"></div>
-</div></section>
-
-<section class="seq" id="suite"><div class="stick"><div class="ly"><img src="img/3-hall.webp" alt="" decoding="async"></div><div class="ly"><img src="img/4-suite.webp" alt="" decoding="async"></div><div class="ly"><img src="img/5-serums.webp" alt="" decoding="async"></div><div class="shade"></div>
-
-<div class="cap" data-at="0-0.3"><small>Your suite</small><h2>Every treatment in a private room.</h2><p>Four suites, each with its own window, linens and music.</p></div>
-<div class="cap" data-at="0.36-0.64"><small>The care</small><h2>Medical grade, never clinical.</h2><p>The same devices you'd find in a dermatology practice, in a room that feels like a hotel.</p></div>
-<div class="cap" data-at="0.7-1"><small>After</small><h2>Leave with a plan.</h2><p>Every visit ends with a written plan for your skin and your next steps.</p></div>
-<div class="dots"><i><b></b></i><i><b></b></i><i><b></b></i></div></div></section>
-
-<section class="band" id="book"><div class="wrap split" style="align-items:start">
-<div><p class="kick rv">Book</p><h2 class="t rv">Pick a treatment and a time.</h2><p class="lead rv">Choose what you'd like, pick a day, and we'll confirm by text within the hour.</p>
-<div class="ph rv" style="aspect-ratio:4/3;margin-top:36px"><img src="img/4-suite.webp" alt="A Halo treatment suite"></div></div>
-<form class="bk rv" data-preview="the front desk" novalidate>
-<label class="lbl">Treatment<select id="b-t" name="t"></select></label>
-<div class="lbl">Day<div class="chips" id="b-d"></div></div>
-<div class="lbl">Time<div class="chips" id="b-h"></div></div>
-<div class="sum" id="b-sum"></div>
-<div class="row2"><label class="lbl">Name<input name="name" autocomplete="name"></label><label class="lbl">Phone<input name="phone" type="tel" autocomplete="tel"></label></div>
-<button class="btn fill" type="submit">Request appointment</button><div class="note" role="status"></div></form>
-</div></section>
-
-<section class="band" style="padding-inline:0;background:var(--field)"><div class="wrap" style="padding:0 max(5vw,16px)"><p class="kick rv">The studio</p><h2 class="t rv">Have a look around.</h2></div>
-<div class="galnav"><button data-gal="g1" data-dir="-1" aria-label="Previous">&larr;</button><button data-gal="g1" data-dir="1" aria-label="Next">&rarr;</button></div>
-<div class="gal" id="g1">
-<figure><img loading="lazy" src="img/2-reception.webp" alt=""><figcaption>Reception</figcaption></figure>
-<figure><img loading="lazy" src="img/3-hall.webp" alt=""><figcaption>The hallway to the suites</figcaption></figure>
-<figure><img loading="lazy" src="img/4-suite.webp" alt=""><figcaption>Suite two</figcaption></figure>
-<figure><img loading="lazy" src="img/5-serums.webp" alt=""><figcaption>Our in-house serums</figcaption></figure>
-<figure><img loading="lazy" src="img/1-facade.webp" alt=""><figcaption>The entrance</figcaption></figure>
-</div></section>
-
-<footer><div class="wrap"><div><div class="brand">HALO</div><p style="margin:12px 0 0">Medical aesthetics &middot; Miami Design District &middot; Mon to Sat, 9 am to 7 pm</p></div><a class="btn" style="color:#fff" href="#book">Book a visit</a></div>
-<div class="wrap by">A concept website by <a href="/">Siteline</a>. Halo Aesthetics is a fictional business, and all treatments, prices and hours are for demonstration.</div></footer>
-
-<script>
-{
-const ld=document.getElementById('ld'),ldb=ld.querySelector('.bar i'),ldp=ld.querySelector('.pc');
-let shown=false;function reveal(){if(shown)return;shown=true;ldb.style.transform='scaleX(1)';ldp.textContent='100%';setTimeout(()=>ld.classList.add('out'),250)}
-const heroImg=document.querySelector('.hero img');let pr=0;const pt=setInterval(()=>{pr=Math.min(.9,pr+.07);ldb.style.transform='scaleX('+pr+')';ldp.textContent=Math.round(pr*100)+'%'},120);
-function done(){clearInterval(pt);reveal()}
-if(heroImg.complete)done();else{heroImg.addEventListener('load',done);heroImg.addEventListener('error',done)}setTimeout(done,4000);
-const V=[...document.querySelectorAll('.vid')].map(sec=>{const v=sec.querySelector('video');const o={sec,v,caps:[...sec.querySelectorAll('[data-at]')],bar:sec.querySelector('.ctl b'),btn:sec.querySelector('.ctl button'),vis:false};
- o.btn.addEventListener('click',()=>{if(v.ended){v.currentTime=0;v.play().catch(()=>{})}else if(v.paused)v.play().catch(()=>{});else v.pause()});
- v.addEventListener('play',()=>{o.btn.textContent='\u275A\u275A';o.btn.setAttribute('aria-label','Pause')});
- v.addEventListener('pause',()=>{o.btn.textContent=v.ended?'\u21BB':'\u25B6';o.btn.setAttribute('aria-label',v.ended?'Replay':'Play')});
- v.addEventListener('ended',()=>{o.btn.textContent='\u21BB';o.btn.setAttribute('aria-label','Replay')});
- return o});
-const vio=new IntersectionObserver(es=>es.forEach(e=>{const o=V.find(x=>x.sec===e.target);o.vis=e.intersectionRatio>.55;
- if(o.vis){if(o.v.ended)o.v.currentTime=0;o.v.play().catch(()=>{})}else if(!o.v.paused)o.v.pause()}),{threshold:[0,.55,1]});
-V.forEach(o=>vio.observe(o.sec));
-function tick(){for(const o of V){const d=o.v.duration||8;const q=Math.min(1,o.v.currentTime/d);
-  for(const c of o.caps){const [a,b]=c.dataset.at.split('-').map(Number);c.classList.toggle('on',q>=a&&(q<b||(b===1&&q>=a)))}
-  if(o.bar)o.bar.style.transform='scaleX('+q+')';}
- requestAnimationFrame(tick)}
-requestAnimationFrame(tick);
-const S=[...document.querySelectorAll('.seq')].map(sec=>({sec,ly:[...sec.querySelectorAll('.ly')],caps:[...sec.querySelectorAll('[data-at]')],dots:[...sec.querySelectorAll('.dots b')]}));
-const sm=t=>t*t*(3-2*t);
-function seqTick(){for(const o of S){const r=o.sec.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)continue;const q=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));const n=o.ly.length,x=q*n;
- o.ly.forEach((l,i)=>{const local=x-i;const p=i===0?1:sm(Math.min(1,Math.max(0,(local+.22)/.3)));
-  l.style.opacity=p>0?1:0;l.style.clipPath='inset('+((1-p)*100).toFixed(2)+'% 0 0 0)';const k=Math.min(1,Math.max(0,(local+.25)/1.3));l.firstElementChild.style.transform='scale('+(1.12-.12*k)+')';});
- o.caps.forEach(c=>{const [a,b]=c.dataset.at.split('-').map(Number);c.classList.toggle('on',q>=a&&(q<b||b===1))});
- o.dots.forEach((d,i)=>{d.style.transform='scaleX('+Math.min(1,Math.max(0,x-i))+')'})}
- requestAnimationFrame(seqTick)}
-requestAnimationFrame(seqTick);
-const nav=document.querySelector('nav.top');
-function overVid(){return [...V,...S].some(o=>{const r=o.sec.getBoundingClientRect();return r.top<=90&&r.bottom>=90})}
-function navc(){nav.classList.toggle('solid',scrollY>innerHeight*.85&&!overVid())}
-addEventListener('scroll',navc,{passive:true});navc();
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'});
-document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)});
-document.querySelectorAll('[data-gal]').forEach(b=>b.addEventListener('click',()=>{const g=document.getElementById(b.dataset.gal);g.scrollBy({left:(b.dataset.dir==='1'?1:-1)*g.clientWidth*.7,behavior:'smooth'})}));
-document.querySelectorAll('form[data-preview]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const n=f.querySelector('[name=name]');const note=f.querySelector('.note');const who=(n&&n.value.trim())||'there';note.textContent='Thank you, '+who+'. This is a concept site by Siteline, so nothing was sent. On a live site this request would go straight to '+(f.dataset.preview||'the team')+'.';note.classList.add('on');}));
+:root{
+  --bg:#F1EAE0;--bg2:#E8DDCF;--card:#FBF7F1;--ink:#2A231D;--mute:#6F6358;--line:rgba(42,35,29,.14);
+  --clay:#A9603F;--clay2:#C98A6B;--sage:#6E7B61;
+  --serif:'Fraunces Variable',Fraunces,ui-serif,serif;--sans:'DM Sans Variable','DM Sans',system-ui,sans-serif;
+  --pad:clamp(20px,4.5vw,72px);--r:22px
 }
-</script>
-<script>{
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.serif{font-family:var(--serif);font-weight:340;font-variation-settings:"SOFT" 100,"WONK" 0;letter-spacing:-.02em}
+.it{font-style:italic;font-variation-settings:"SOFT" 100,"WONK" 1}
+.eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 24px;border-radius:999px;font-weight:500;font-size:15px;transition:transform .35s cubic-bezier(.2,.8,.2,1),background .3s,color .3s}
+.btn-ink{background:var(--ink);color:var(--bg)}
+.btn-ink:hover{background:var(--clay)}
+.btn-line{border:1px solid var(--ink)}
+.btn-line:hover{background:var(--ink);color:var(--bg)}
+.btn:active{transform:scale(.97)}
+.arr{display:inline-block;transition:transform .3s}
+.btn:hover .arr{transform:translateX(4px)}
+
+/* top strip + nav */
+.strip{background:var(--ink);color:var(--bg);font-size:13px;text-align:center;padding:9px 16px;letter-spacing:.02em}
+.strip b{font-weight:500;color:var(--clay2)}
+nav{position:sticky;top:0;z-index:50;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:18px var(--pad);background:rgba(241,234,224,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+nav.sc{border-color:var(--line)}
+nav .l,nav .r{display:flex;gap:28px;font-size:14px}
+nav .r{justify-content:flex-end;align-items:center}
+nav .l a,nav .r a.t{opacity:.75;transition:opacity .2s}
+nav .l a:hover,nav .r a.t:hover{opacity:1}
+.logo{font-family:var(--serif);font-size:30px;font-weight:380;letter-spacing:-.03em;display:flex;align-items:center;gap:8px}
+.logo i{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--clay);position:relative}
+.logo i:after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--clay);opacity:.25}
+nav .btn{height:42px;padding:0 18px;font-size:14px}
+.menu{display:none}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,64px);padding:clamp(28px,5vw,64px) var(--pad) clamp(40px,6vw,90px);align-items:end;min-height:calc(100svh - 120px)}
+.hero h1{font-size:clamp(54px,8.6vw,138px);line-height:.92;margin:22px 0 28px}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .ln span{display:inline-block}
+.hero p.lede{max-width:440px;font-size:18px;color:var(--mute)}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.hero .meta{display:flex;gap:34px;margin-top:48px;padding-top:22px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.hero .meta b{display:block;font-family:var(--serif);font-weight:400;font-size:24px;color:var(--ink)}
+.arch{position:relative;aspect-ratio:4/5;border-radius:999px 999px var(--r) var(--r);overflow:hidden;background:var(--bg2);max-height:78svh;justify-self:end;width:100%}
+.arch video,.arch img{width:100%;height:100%;object-fit:cover}
+.arch .tag{position:absolute;left:18px;bottom:18px;background:rgba(251,247,241,.88);backdrop-filter:blur(8px);border-radius:999px;padding:10px 16px;font-size:13px;display:flex;align-items:center;gap:10px}
+.dot{width:8px;height:8px;border-radius:50%;background:#5E8C5A;box-shadow:0 0 0 0 rgba(94,140,90,.5);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(94,140,90,0)}100%{box-shadow:0 0 0 0 rgba(94,140,90,0)}}
+
+/* marquee of words */
+.words{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:18px 0}
+.words .tr{display:inline-flex;gap:46px;animation:mq 38s linear infinite;font-family:var(--serif);font-size:clamp(22px,2.6vw,34px);font-style:italic;color:var(--mute)}
+.words .tr span:nth-child(even){font-style:normal;color:var(--clay);font-size:.7em;align-self:center}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* studio */
+section{padding:clamp(72px,10vw,150px) var(--pad)}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:clamp(36px,5vw,64px)}
+.sh h2{font-size:clamp(38px,5.4vw,84px);line-height:1;max-width:14ch}
+.sh p{max-width:380px;color:var(--mute)}
+.rooms{display:grid;grid-template-columns:1.2fr .9fr 1fr;gap:clamp(12px,1.6vw,24px);align-items:start}
+.room figure{overflow:hidden;border-radius:var(--r)}
+.room:nth-child(1) figure{aspect-ratio:4/5}
+.room:nth-child(2) figure{aspect-ratio:3/4;margin-top:16%}
+.room:nth-child(3) figure{aspect-ratio:1/1;margin-top:6%;border-radius:999px 999px var(--r) var(--r)}
+.room img{width:100%;height:118%;object-fit:cover}
+.room figcaption{display:flex;justify-content:space-between;margin-top:14px;font-size:14px}
+.room figcaption span:last-child{color:var(--mute)}
+
+/* finder */
+#finder{background:var(--ink);color:var(--bg);border-radius:clamp(24px,3vw,44px);margin:0 clamp(10px,1.4vw,20px);padding:clamp(56px,8vw,120px) var(--pad)}
+#finder .eyebrow{color:rgba(241,234,224,.6)}
+.fgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,6vw,100px)}
+.fintro h2{font-size:clamp(40px,5.2vw,80px);line-height:1;margin:18px 0 22px}
+.fintro p{color:rgba(241,234,224,.7);max-width:360px}
+.prog{display:flex;gap:6px;margin-top:40px;max-width:280px}
+.prog i{flex:1;height:3px;border-radius:3px;background:rgba(241,234,224,.18);overflow:hidden;position:relative}
+.prog i:after{content:"";position:absolute;inset:0;background:var(--clay2);transform:scaleX(0);transform-origin:left;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.prog i.on:after{transform:scaleX(1)}
+.fstage{position:relative;min-height:470px}
+.step{position:absolute;inset:0;opacity:0;visibility:hidden;transform:translateY(24px);transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1),visibility 0s .6s}
+.step.on{opacity:1;visibility:visible;transform:none;transition:opacity .5s .1s,transform .6s .1s cubic-bezier(.2,.8,.2,1)}
+.step h3{font-family:var(--serif);font-weight:340;font-size:clamp(28px,3vw,42px);line-height:1.1;margin:10px 0 26px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{text-align:left;border:1px solid rgba(241,234,224,.2);border-radius:16px;padding:18px 20px;transition:background .25s,border-color .25s,transform .25s;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.opt:hover{border-color:rgba(241,234,224,.55);transform:translateY(-2px)}
+.opt.sel{background:var(--bg);color:var(--ink);border-color:var(--bg)}
+.opt small{display:block;color:rgba(241,234,224,.55);font-size:13px;margin-top:2px}
+.opt.sel small{color:var(--mute)}
+.opt .k{width:22px;height:22px;flex:none;border-radius:50%;border:1px solid currentColor;opacity:.5;display:grid;place-items:center;font-size:12px}
+.fnav{display:flex;justify-content:space-between;margin-top:22px;font-size:14px}
+.fnav button{opacity:.6}.fnav button:hover{opacity:1}
+.result .match{background:var(--bg);color:var(--ink);border-radius:var(--r);padding:clamp(22px,2.6vw,34px);display:grid;grid-template-columns:1fr auto;gap:18px;align-items:end}
+.result .match h4{font-family:var(--serif);font-weight:360;font-size:clamp(30px,3.4vw,46px);line-height:1}
+.result .match p{color:var(--mute);margin-top:10px;max-width:420px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chips span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+.score{font-family:var(--serif);font-size:15px;color:var(--clay)}
+.alts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.alt{border:1px solid rgba(241,234,224,.2);border-radius:16px;padding:16px 18px;display:flex;justify-content:space-between;gap:10px;font-size:15px}
+.alt span:last-child{color:rgba(241,234,224,.6)}
+.result .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.result .btn-ink{background:var(--clay)}
+.result .btn-ink:hover{background:var(--bg);color:var(--ink)}
+.result .btn-line{border-color:rgba(241,234,224,.4)}
+
+/* menu */
+.tabs{display:flex;gap:8px;margin-bottom:26px;flex-wrap:wrap}
+.tabs button{height:42px;padding:0 18px;border-radius:999px;border:1px solid var(--line);font-size:14px;transition:.25s}
+.tabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.mlist{border-top:1px solid var(--line);position:relative}
+.mrow{display:grid;grid-template-columns:1.4fr 2fr .7fr .6fr auto;gap:20px;align-items:center;padding:24px 0;border-bottom:1px solid var(--line);transition:padding .35s}
+.mrow h5{font-family:var(--serif);font-weight:360;font-size:clamp(22px,2.2vw,30px);line-height:1.1}
+.mrow p{color:var(--mute);font-size:15px}
+.mrow .d,.mrow .p{font-size:15px}
+.mrow .p{font-family:var(--serif);font-size:20px}
+.mrow .bk{height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);font-size:14px;transition:.25s;white-space:nowrap}
+.mrow:hover{padding-left:14px}
+.mrow:hover .bk{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.mrow.hide{display:none}
+.peek{position:fixed;width:220px;height:270px;border-radius:999px 999px 18px 18px;overflow:hidden;pointer-events:none;z-index:40;opacity:0;transform:scale(.85);transition:opacity .3s,transform .3s;left:0;top:0}
+.peek.on{opacity:1;transform:scale(1)}
+.peek img{width:100%;height:100%;object-fit:cover}
+
+/* booking */
+#book{background:var(--bg2)}
+.bk-wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,80px);align-items:start}
+.bk-wrap h2{font-size:clamp(40px,5.2vw,80px);line-height:1;margin:16px 0 20px}
+.bk-wrap .lead{color:var(--mute);max-width:380px}
+.bk-img{margin-top:36px;border-radius:var(--r);overflow:hidden;aspect-ratio:16/11}
+.bk-img img{width:100%;height:100%;object-fit:cover}
+.panel{background:var(--card);border-radius:calc(var(--r) + 6px);padding:clamp(20px,2.6vw,36px);box-shadow:0 30px 80px -40px rgba(42,35,29,.35)}
+.fld{margin-bottom:24px}
+.fld>label{display:flex;justify-content:space-between;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
+select{width:100%;height:52px;border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:0 16px;font:inherit;color:var(--ink);appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 22px) 23px,calc(100% - 17px) 23px;background-size:5px 5px;background-repeat:no-repeat}
+.provs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.prov{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-align:left;transition:.25s}
+.prov .av{width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;font-family:var(--serif);font-size:16px;background:var(--bg2)}
+.prov small{display:block;color:var(--mute);font-size:12.5px}
+.prov.on{border-color:var(--ink);background:var(--bg)}
+.prov.on .av{background:var(--ink);color:var(--bg)}
+.days{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;scroll-snap-type:x mandatory}
+.days::-webkit-scrollbar{display:none}
+.day{flex:0 0 64px;height:76px;border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;scroll-snap-align:start;transition:.25s}
+.day small{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.day b{font-family:var(--serif);font-weight:400;font-size:22px}
+.day.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.day.on small{color:rgba(241,234,224,.6)}
+.day:disabled{opacity:.35;cursor:not-allowed}
+.times{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.time{height:44px;border:1px solid var(--line);border-radius:12px;font-size:14px;transition:.2s}
+.time:hover:not(:disabled){border-color:var(--ink)}
+.time.on{background:var(--clay);color:#fff;border-color:var(--clay)}
+.time:disabled{text-decoration:line-through;opacity:.35;cursor:not-allowed}
+.sum{display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid var(--line);padding-top:20px;margin-top:6px}
+.sum div{font-size:14px;color:var(--mute)}
+.sum div b{display:block;color:var(--ink);font-weight:500;font-size:15px}
+.sum .btn:disabled{opacity:.35;cursor:not-allowed}
+.done{display:none;text-align:center;padding:30px 10px}
+.done .ring{width:74px;height:74px;margin:0 auto 18px;border-radius:50%;border:1.5px solid var(--clay);display:grid;place-items:center}
+.done svg{width:30px;height:30px;stroke:var(--clay);stroke-width:2;fill:none;stroke-dasharray:40;stroke-dashoffset:40}
+.done.on svg{animation:draw .7s .2s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.done h4{font-family:var(--serif);font-weight:360;font-size:34px}
+.done p{color:var(--mute);margin:8px auto 22px;max-width:340px}
+.panel.ok .bform{display:none}
+.panel.ok .done{display:block}
+.note{font-size:12.5px;color:var(--mute);margin-top:12px}
+
+/* visit */
+.visit{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.6vw,22px);counter-reset:s}
+.vs{border-top:1px solid var(--ink);padding-top:20px}
+.vs:before{counter-increment:s;content:"0" counter(s);font-family:var(--serif);font-size:15px;color:var(--clay)}
+.vs h4{font-family:var(--serif);font-weight:360;font-size:28px;margin:22px 0 10px}
+.vs p{color:var(--mute);font-size:15px}
+.serum{margin-top:clamp(40px,6vw,80px);display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(20px,4vw,60px);align-items:center}
+.serum figure{border-radius:var(--r);overflow:hidden;aspect-ratio:16/10}
+.serum img{width:100%;height:100%;object-fit:cover}
+.serum blockquote{font-family:var(--serif);font-weight:320;font-size:clamp(26px,2.8vw,40px);line-height:1.2}
+.serum cite{display:block;font-style:normal;font-family:var(--sans);font-size:14px;color:var(--mute);margin-top:18px}
+
+/* faq */
+.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(24px,5vw,80px)}
+.faq h2{font-size:clamp(38px,4.6vw,68px);line-height:1}
+.q{border-bottom:1px solid var(--line)}
+.q button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 0;text-align:left;font-family:var(--serif);font-size:clamp(20px,1.9vw,26px);font-weight:360}
+.q button i{width:30px;height:30px;flex:none;border-radius:50%;border:1px solid var(--line);position:relative;transition:transform .35s}
+.q button i:before,.q button i:after{content:"";position:absolute;left:50%;top:50%;width:11px;height:1.5px;background:var(--ink);transform:translate(-50%,-50%)}
+.q button i:after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .35s}
+.q.on button i:after{transform:translate(-50%,-50%) rotate(0)}
+.q .a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1)}
+.q .a>div{overflow:hidden;color:var(--mute)}
+.q .a p{padding-bottom:24px;max-width:560px}
+.q.on .a{grid-template-rows:1fr}
+
+/* footer */
+footer{padding:clamp(60px,8vw,110px) var(--pad) 30px;background:var(--ink);color:var(--bg)}
+.fcols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px;font-size:15px}
+.fcols h6{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:rgba(241,234,224,.5);font-weight:500;margin-bottom:14px}
+.fcols p,.fcols a{color:rgba(241,234,224,.85);display:block;line-height:1.9}
+.fcols .big{font-family:var(--serif);font-weight:320;font-size:clamp(28px,3vw,40px);line-height:1.15;color:var(--bg)}
+.mark{font-family:var(--serif);font-weight:300;font-size:clamp(120px,26vw,420px);line-height:.8;letter-spacing:-.06em;margin-top:60px;color:transparent;-webkit-text-stroke:1px rgba(241,234,224,.25);user-select:none}
+.legal{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid rgba(241,234,224,.15);padding-top:22px;margin-top:20px;font-size:13px;color:rgba(241,234,224,.5)}
+
+.bk-wrap>*,.fgrid>*,.faq>*,.serum>*{min-width:0}
+.sheet{position:fixed;inset:0;z-index:45;background:var(--bg);padding:120px var(--pad) 40px;display:flex;flex-direction:column;gap:6px;opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+.sheet a{font-family:var(--serif);font-size:40px;font-weight:340;letter-spacing:-.02em;padding:8px 0;border-bottom:1px solid var(--line);transform:translateY(14px);transition:transform .5s}
+.sheet.on{opacity:1;visibility:visible;transition:opacity .35s}
+.sheet.on a{transform:none}
+/* reveal */
+.rv{opacity:0;transform:translateY(30px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.no-js .rv{opacity:1;transform:none}
+
+@media (max-width:980px){
+  nav{grid-template-columns:auto 1fr auto}
+  nav .l,nav .r a.t{display:none}
+  nav .logo{order:-1}
+  nav .r{gap:10px}
+  .menu{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:1px solid var(--line)}
+  .hero{grid-template-columns:1fr;min-height:0;padding-top:18px}
+  .arch{max-height:none;aspect-ratio:4/4.6;order:-1}
+  .hero .meta{gap:22px}
+  .sh{flex-direction:column;align-items:start}
+  .rooms{grid-template-columns:1fr 1fr}
+  .room:nth-child(1){grid-column:1/-1}
+  .room:nth-child(1) figure{aspect-ratio:4/3}
+  .room:nth-child(2) figure{margin-top:0}
+  .room:nth-child(3) figure{margin-top:0;aspect-ratio:3/4}
+  .fgrid,.bk-wrap,.faq,.serum{grid-template-columns:1fr}
+  .fstage{min-height:560px}
+  .mrow{grid-template-columns:1fr auto;gap:6px 16px;padding:20px 0}
+  .mrow p{grid-column:1/-1;order:3}
+  .mrow .d{order:4;color:var(--mute);font-size:14px}
+  .mrow .p{grid-row:1;grid-column:2;text-align:right}
+  .mrow .bk{order:5;justify-self:end}
+  .mrow:hover{padding-left:0}
+  .visit{grid-template-columns:1fr 1fr;gap:28px 16px}
+  .fcols{grid-template-columns:1fr 1fr}
+  .fcols>div:first-child{grid-column:1/-1}
+  .peek{display:none}
+}
+@media (max-width:560px){
+  body{font-size:15px}
+  .strip{font-size:12px}
+  nav{padding:14px var(--pad)}
+  nav .btn{height:40px;padding:0 14px}
+  .logo{font-size:26px}
+  .hero h1{font-size:clamp(50px,15vw,72px)}
+  .hero p.lede{font-size:16px}
+  .opts,.alts{grid-template-columns:1fr}
+  .opt{padding:15px 16px}
+  .fstage{min-height:640px}
+  .provs{grid-template-columns:1fr}
+  .times{grid-template-columns:repeat(3,1fr)}
+  .sum{flex-direction:column;align-items:stretch}
+  .sum .btn{justify-content:center}
+  .result .match{grid-template-columns:1fr}
+  .visit{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body class="no-js">
+<div class="strip">Now booking January · <b>First consultation is free</b></div>
+<nav id="nav">
+  <div class="l"><a href="#studio">The studio</a><a href="#finder">Find a treatment</a><a href="#menu">Menu</a></div>
+  <a class="logo" href="#top" aria-label="Halo home"><i></i>Halo</a>
+  <div class="r"><a class="t" href="#visit">Your visit</a><a class="btn btn-ink" href="#book">Book <span class="arr">→</span></a><button class="menu" aria-label="Open menu" id="mbtn"><svg width="16" height="10" viewBox="0 0 16 10"><path d="M0 1h16M0 9h16" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
+</nav>
+
+<div class="sheet" id="sheet"><a href="#studio">The studio</a><a href="#finder">Find a treatment</a><a href="#menu">Menu and prices</a><a href="#visit">Your visit</a><a href="#book">Book a visit</a></div>
+<header class="hero" id="top">
+  <div>
+    <div class="eyebrow">Medical aesthetics · Design District</div>
+    <h1 class="serif"><span class="ln"><span>Skin,</span></span><span class="ln"><span class="it">done</span></span><span class="ln"><span>quietly.</span></span></h1>
+    <p class="lede">Natural results from nurse injectors and a board-certified physician, in private suites with no rush and no upsell.</p>
+    <div class="cta">
+      <a class="btn btn-ink" href="#finder">Find my treatment <span class="arr">→</span></a>
+      <a class="btn btn-line" href="#book">Book a visit</a>
+    </div>
+    <div class="meta"><div><b>Free</b>First consult</div><div><b>4</b>Private suites</div><div><b>Mon–Sat</b>9am to 7pm</div></div>
+  </div>
+  <div class="arch rv">
+    <video src="v/a.mp4" poster="v/a.jpg" autoplay muted loop playsinline preload="metadata"></video>
+    <div class="tag"><span class="dot"></span><span id="nextSlot">Next opening today, 4:30pm</span></div>
+  </div>
+</header>
+
+<div class="words" aria-hidden="true"><div class="tr" id="wtr"><span>Tox</span><span>✦</span><span>Filler</span><span>✦</span><span>HydraFacial</span><span>✦</span><span>Microneedling</span><span>✦</span><span>Chemical peels</span><span>✦</span><span>IPL</span><span>✦</span><span>Laser hair removal</span><span>✦</span><span>Skin boosters</span><span>✦</span></div></div>
+
+<section id="studio">
+  <div class="sh">
+    <h2 class="serif rv">A studio built to <span class="it">slow down</span>.</h2>
+    <p class="rv">Light-filled rooms, warm stone and a single appointment at a time per suite. You'll never sit in a waiting room.</p>
+  </div>
+  <div class="rooms">
+    <div class="room rv"><figure><img src="img/2-reception.webp" alt="Halo reception with travertine desk and olive trees" data-par="12"></figure><figcaption><span>Reception</span><span>Ground floor</span></figcaption></div>
+    <div class="room rv"><figure><img src="img/3-hall.webp" alt="Arched hallway leading to the treatment suites" data-par="18"></figure><figcaption><span>The arches</span><span>To the suites</span></figcaption></div>
+    <div class="room rv"><figure><img src="img/4-suite.webp" alt="Private treatment suite with natural light" data-par="10"></figure><figcaption><span>Suite three</span><span>Private</span></figcaption></div>
+  </div>
+</section>
+
+<section id="finder">
+  <div class="fgrid">
+    <div class="fintro">
+      <div class="eyebrow">Treatment finder</div>
+      <h2 class="serif">Not sure where to <span class="it">start</span>?</h2>
+      <p>Answer three questions and we'll match you with a treatment. Your provider confirms everything at your free consult.</p>
+      <div class="prog" id="prog"><i class="on"></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="fstage" id="fstage">
+      <div class="step on" data-step="0">
+        <div class="eyebrow">1 of 3</div>
+        <h3>What would you most like to change?</h3>
+        <div class="opts" data-q="concern">
+          <button class="opt" data-v="lines"><span>Fine lines<small>Forehead, eyes, frown</small></span><span class="k">→</span></button>
+          <button class="opt" data-v="tone"><span>Dull or uneven tone<small>Tired, flat skin</small></span><span class="k">→</span></button>
+          <button class="opt" data-v="texture"><span>Texture and scarring<small>Pores, acne marks</small></span><span class="k">→</span></button>
+          <button class="opt" data-v="volume"><span>Lost volume<small>Lips, cheeks, jawline</small></span><span class="k">→</span></button>
+          <button class="opt" data-v="spots"><span>Sun spots and redness<small>Brown spots, flushing</small></span><span class="k">→</span></button>
+          <button class="opt" data-v="hair"><span>Unwanted hair<small>Face or body</small></span><span class="k">→</span></button>
+        </div>
+      </div>
+      <div class="step" data-step="1">
+        <div class="eyebrow">2 of 3</div>
+        <h3>How much downtime can you handle?</h3>
+        <div class="opts" data-q="down">
+          <button class="opt" data-v="0"><span>None at all<small>Back to work the same day</small></span><span class="k">→</span></button>
+          <button class="opt" data-v="2"><span>A day or two<small>Some pinkness is fine</small></span><span class="k">→</span></button>
+          <button class="opt" data-v="7"><span>Up to a week<small>For the bigger result</small></span><span class="k">→</span></button>
+        </div>
+        <div class="fnav"><button data-back>← Back</button></div>
+      </div>
+      <div class="step" data-step="2">
+        <div class="eyebrow">3 of 3</div>
+        <h3>When do you want to see results?</h3>
+        <div class="opts" data-q="when">
+          <button class="opt" data-v="now"><span>This week<small>An event is coming up</small></span><span class="k">→</span></button>
+          <button class="opt" data-v="month"><span>Within a month<small>Steady improvement</small></span><span class="k">→</span></button>
+          <button class="opt" data-v="long"><span>No rush<small>Long-term skin health</small></span><span class="k">→</span></button>
+        </div>
+        <div class="fnav"><button data-back>← Back</button></div>
+      </div>
+      <div class="step result" data-step="3">
+        <div class="eyebrow">Your match</div>
+        <h3 id="rTitle">We'd start you with this.</h3>
+        <div class="match">
+          <div>
+            <div class="score" id="rScore">Best match</div>
+            <h4 id="rName">HydraFacial Signature</h4>
+            <p id="rWhy">Cleanses, extracts and hydrates in one session, with zero downtime.</p>
+            <div class="chips" id="rChips"></div>
+          </div>
+          <div class="serif" style="font-size:34px" id="rPrice">$250</div>
+        </div>
+        <div class="alts" id="rAlts"></div>
+        <div class="row"><a class="btn btn-ink" href="#book" id="rBook">Book this treatment <span class="arr">→</span></a><button class="btn btn-line" id="restart">Start over</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="sh">
+    <h2 class="serif rv">The <span class="it">menu</span>.</h2>
+    <p class="rv">Every price is listed up front. Your provider will tell you if something isn't right for you, even if it costs us the booking.</p>
+  </div>
+  <div class="tabs" id="tabs"><button class="on" data-c="all">All</button><button data-c="inj">Injectables</button><button data-c="skin">Skin</button><button data-c="laser">Laser and light</button></div>
+  <div class="mlist" id="mlist"></div>
+</section>
+
+<section id="book">
+  <div class="bk-wrap">
+    <div>
+      <div class="eyebrow">Book online</div>
+      <h2 class="serif">Pick a time. <span class="it">We'll handle</span> the rest.</h2>
+      <p class="lead">Real-time availability for every provider. You'll get a confirmation text and a reminder the day before.</p>
+      <div class="bk-img rv"><img src="img/4-suite.webp" alt="Treatment suite" loading="lazy"></div>
+    </div>
+    <div class="panel rv" id="panel">
+      <div class="bform">
+        <div class="fld"><label for="bTreat">Treatment <span id="bLen">45 min</span></label><select id="bTreat"></select></div>
+        <div class="fld"><label>Provider</label>
+          <div class="provs" id="provs">
+            <button class="prov on" data-p="0"><span class="av">ER</span><span>Dr. Elena Ruiz<small>Physician, injectables</small></span></button>
+            <button class="prov" data-p="1"><span class="av">MC</span><span>Maya Chen, NP<small>Skin and laser</small></span></button>
+          </div>
+        </div>
+        <div class="fld"><label>Day <span id="bMonth"></span></label><div class="days" id="days"></div></div>
+        <div class="fld"><label>Time</label><div class="times" id="times"></div></div>
+        <div class="sum"><div>Your visit<b id="bSum">Choose a time</b></div><button class="btn btn-ink" id="bGo" disabled>Confirm booking <span class="arr">→</span></button></div>
+        <p class="note">Concept site by Siteline. Bookings here are a demo.</p>
+      </div>
+      <div class="done" id="done">
+        <div class="ring"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+        <h4>You're booked.</h4>
+        <p id="dTxt">See you soon.</p>
+        <button class="btn btn-line" id="again">Book another</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="visit">
+  <div class="sh"><h2 class="serif rv">Your first <span class="it">visit</span>.</h2><p class="rv">Ninety minutes, start to finish. Nothing happens until you've had a chance to ask every question.</p></div>
+  <div class="visit">
+    <div class="vs rv"><h4>Arrive</h4><p>Park on NE 40th. Tea and a quiet room, not a waiting room.</p></div>
+    <div class="vs rv"><h4>Consult</h4><p>Twenty minutes with your provider, a skin analysis and an honest plan with prices.</p></div>
+    <div class="vs rv"><h4>Treat</h4><p>Only if you're ready. Numbing, comfort and a provider who explains each step.</p></div>
+    <div class="vs rv"><h4>Follow up</h4><p>A check-in text at 48 hours and a free review visit at two weeks.</p></div>
+  </div>
+  <div class="serum">
+    <figure class="rv"><img src="img/5-serums.webp" alt="Serums on a limestone ledge" loading="lazy"></figure>
+    <blockquote class="rv">"The goal is that people say you look rested, not that you've had something done."<cite>Dr. Elena Ruiz, medical director</cite></blockquote>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <h2 class="serif rv">Good <span class="it">questions</span>.</h2>
+  <div>
+    <div class="q on"><button>Is the consultation really free?<i></i></button><div class="a"><div><p>Yes. Twenty minutes with a provider, a skin analysis and a written plan. There's no charge and no pressure to book.</p></div></div></div>
+    <div class="q"><button>Who does the treatments?<i></i></button><div class="a"><div><p>Only licensed medical providers: our medical director and nurse practitioners. Every injectable treatment is done by a physician or NP.</p></div></div></div>
+    <div class="q"><button>How long do results last?<i></i></button><div class="a"><div><p>Tox usually lasts three to four months, fillers six to eighteen months, and skin treatments build over a series. Your provider will give you a timeline for your plan.</p></div></div></div>
+    <div class="q"><button>What if I need to reschedule?<i></i></button><div class="a"><div><p>Move or cancel online up to 24 hours before at no charge. Inside 24 hours there is a $50 fee.</p></div></div></div>
+  </div>
+</section>
+
+<footer>
+  <div class="fcols">
+    <div><p class="big">Skin, done quietly.<br>See you in the studio.</p></div>
+    <div><h6>Visit</h6><p>140 NE 40th St<br>Design District, Miami</p></div>
+    <div><h6>Hours</h6><p>Mon–Fri 9am–7pm<br>Sat 10am–5pm</p></div>
+    <div><h6>Contact</h6><a href="#book">Book online</a><a href="#top">(305) 555-0144</a><a href="#top">Instagram</a></div>
+  </div>
+  <div class="mark" aria-hidden="true">Halo</div>
+  <div class="legal"><span>© 2026 Halo Aesthetics. A concept site by Siteline.</span><span>Results vary. A consultation is required for all treatments.</span></div>
+</footer>
+<div class="peek" id="peek"><img id="peekImg" alt=""></div>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+document.body.classList.remove('no-js');
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* smooth scroll */
+let lenis=null;
+if(window.Lenis&&!reduce){lenis=new Lenis({lerp:.1});const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf)}
+$$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=a.getAttribute('href');if(t.length<2)return;const el=$(t);if(!el)return;e.preventDefault();lenis?lenis.scrollTo(el,{offset:-70}):el.scrollIntoView({behavior:'smooth'})}));
+
+/* nav border, parallax */
+const nav=$('#nav'),par=$$('[data-par]');
+const onScroll=()=>{nav.classList.toggle('sc',scrollY>20);
+  if(!reduce)par.forEach(im=>{const r=im.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const p=(r.top+r.height/2-innerHeight/2)/innerHeight;im.style.transform='translateY('+(-8-p*(+im.dataset.par))+'%)'})};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+$$('.rv').forEach(el=>io.observe(el));
+
+/* hero headline intro */
+if(!reduce){$$('.hero h1 .ln span').forEach((s,i)=>{s.animate([{transform:'translateY(105%)'},{transform:'none'}],{duration:1100,delay:150+i*120,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'})});
+  $$('.hero .lede,.hero .cta,.hero .meta').forEach((s,i)=>s.animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{duration:900,delay:600+i*120,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}))}
+
+/* marquee double */
+const wtr=$('#wtr');wtr.innerHTML+=wtr.innerHTML;
+
+/* treatments data */
 const T=[
- {c:'Injectables',n:'Neurotoxin',d:'Softens lines on the forehead, between the brows and around the eyes. Botox or Dysport.',p:'$14',u:'per unit',m:30},
- {c:'Injectables',n:'Lip filler',d:'Subtle shape and hydration with hyaluronic acid. We start with half a syringe.',p:'$750',u:'from',m:45},
- {c:'Injectables',n:'Cheek and jaw contour',d:'Restores structure along the cheekbones and jawline for a lifted, natural look.',p:'$850',u:'from',m:60},
- {c:'Skin',n:'HydraFacial Signature',d:'Cleanse, extract and hydrate in one session with no downtime.',p:'$250',u:'',m:45},
- {c:'Skin',n:'Chemical peel',d:'Brightens dullness and evens tone. Strength chosen at your consult.',p:'$200',u:'from',m:30},
- {c:'Skin',n:'Microneedling with PRP',d:'Collagen induction for texture, scarring and fine lines.',p:'$650',u:'',m:75},
- {c:'Laser',n:'IPL photofacial',d:'Fades sun spots, redness and broken capillaries.',p:'$400',u:'',m:45},
- {c:'Laser',n:'Laser hair removal',d:'Fast, comfortable sessions for every skin tone.',p:'$150',u:'from',m:30}];
-const cats=['All','Injectables','Skin','Laser'];let cat='All';
-const filt=document.querySelector('.filt');filt.innerHTML=cats.map(c=>'<button role="tab" aria-selected="'+(c===cat)+'">'+c+'</button>').join('');
-const list=document.getElementById('tlist');
-function render(){list.innerHTML=T.map((t,i)=>({t,i})).filter(o=>cat==='All'||o.t.c===cat).map(o=>'<article class="tc"><small style="color:var(--muted);font-size:12px">'+o.t.c+' &middot; '+o.t.m+' min</small><h3>'+o.t.n+'</h3><p>'+o.t.d+'</p><div class="ft"><span class="pr">'+o.t.p+(o.t.u?'<span>'+o.t.u+'</span>':'')+'</span><button data-i="'+o.i+'">Book this</button></div></article>').join('');
- filt.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.textContent===cat));}
-filt.addEventListener('click',e=>{const b=e.target.closest('button');if(b){cat=b.textContent;render()}});render();
-const sel=document.getElementById('b-t');sel.innerHTML=T.map((t,i)=>'<option value="'+i+'">'+t.n+' ('+t.m+' min)</option>').join('');
-list.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;sel.value=b.dataset.i;sum();document.getElementById('book').scrollIntoView({behavior:'smooth'})});
-const dd=document.getElementById('b-d'),hh=document.getElementById('b-h');let day=null,hour=null;
-const now=new Date();const days=[];for(let i=1;days.length<7;i++){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i);if(d.getDay()!==0)days.push(d)}
-dd.innerHTML=days.map((d,i)=>'<button type="button" aria-pressed="false" data-i="'+i+'">'+d.toLocaleDateString('en-US',{weekday:'short'})+'<small>'+d.toLocaleDateString('en-US',{month:'short',day:'numeric'})+'</small></button>').join('');
-const hours=['9:00 am','10:30 am','12:00 pm','1:30 pm','3:00 pm','4:30 pm','6:00 pm'];
-function slots(){hh.innerHTML=hours.map((h,i)=>{const busy=day!==null&&((day*3+i*5)%7===0||(day+i)%5===0);return '<button type="button" aria-pressed="'+(hour===h)+'" '+(busy||day===null?'disabled':'')+'>'+h+'</button>'}).join('')}
-dd.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;day=+b.dataset.i;hour=null;dd.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));slots();sum()});
-hh.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;hour=b.textContent;hh.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));sum()});
-sel.addEventListener('change',sum);
-function sum(){const t=T[+sel.value];const s=document.getElementById('b-sum');s.innerHTML='<b>'+t.n+'</b>, '+t.m+' minutes, '+t.p+(t.u?' '+t.u:'')+'<br>'+(day===null?'Pick a day':days[day].toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}))+(hour?' at '+hour:day===null?'':', pick a time')}
-day=0;dd.querySelector('button').setAttribute('aria-pressed','true');slots();sum();
-}</script>
-</body></html>
+ {id:'tox',n:'Tox (Botox or Dysport)',c:'inj',d:'30 min',p:14,unit:'per unit',down:0,soon:'now',for:['lines'],why:'Relaxes the muscles behind forehead lines, frown lines and crow\'s feet. Results show in 3 to 7 days.',img:'img/4-suite.webp'},
+ {id:'lip',n:'Lip filler',c:'inj',d:'45 min',p:750,from:1,down:2,soon:'now',for:['volume'],why:'Soft hyaluronic filler for shape and hydration. Swelling settles in a day or two.',img:'img/2-reception.webp'},
+ {id:'cheek',n:'Cheek and jaw contour',c:'inj',d:'60 min',p:850,from:1,down:2,soon:'month',for:['volume'],why:'Restores lost volume and definition along the cheeks and jawline.',img:'img/3-hall.webp'},
+ {id:'boost',n:'Skin booster',c:'inj',d:'45 min',p:600,down:2,soon:'month',for:['tone','lines','texture'],why:'Micro-injections of hyaluronic acid for glow and fine crepey lines. Best as a series of three.',img:'img/5-serums.webp'},
+ {id:'hydra',n:'HydraFacial Signature',c:'skin',d:'45 min',p:250,down:0,soon:'now',for:['tone','texture'],why:'Cleanses, extracts and hydrates in one session, with zero downtime. Ideal before an event.',img:'img/5-serums.webp'},
+ {id:'peel',n:'Chemical peel',c:'skin',d:'30 min',p:200,from:1,down:7,soon:'month',for:['tone','spots','texture'],why:'Lifts dullness and evens tone. Expect a few days of light peeling.',img:'img/4-suite.webp'},
+ {id:'mn',n:'Microneedling with PRP',c:'skin',d:'75 min',p:650,down:2,soon:'long',for:['texture','lines'],why:'Collagen induction for texture, pores and acne scarring. Builds over three sessions.',img:'img/3-hall.webp'},
+ {id:'ipl',n:'IPL photofacial',c:'laser',d:'45 min',p:400,down:2,soon:'month',for:['spots','tone'],why:'Light energy that fades sun spots and redness. Spots darken, then flake off within a week.',img:'img/1-facade.webp'},
+ {id:'hair',n:'Laser hair removal',c:'laser',d:'30 min',p:150,from:1,down:0,soon:'long',for:['hair'],why:'Fast, comfortable sessions for every skin tone. Most people need six to eight.',img:'img/2-reception.webp'}
+];
+const money=t=>'$'+t.p.toLocaleString()+(t.unit?' '+t.unit:'')+(t.from?'+':'');
+
+/* menu list */
+const ml=$('#mlist');
+ml.innerHTML=T.map(t=>`<div class="mrow" data-c="${t.c}" data-img="${t.img}"><h5>${t.n}</h5><p>${t.why}</p><span class="d">${t.d}</span><span class="p">${money(t)}</span><button class="bk" data-book="${t.id}">Book</button></div>`).join('');
+$$('#tabs button').forEach(b=>b.onclick=()=>{$$('#tabs button').forEach(x=>x.classList.toggle('on',x===b));$$('.mrow').forEach(r=>r.classList.toggle('hide',b.dataset.c!=='all'&&r.dataset.c!==b.dataset.c))});
+const peek=$('#peek'),peekImg=$('#peekImg');let px=0,py=0,tx=0,ty=0;
+if(matchMedia('(hover:hover)').matches){
+  $$('.mrow').forEach(r=>{r.addEventListener('mouseenter',()=>{peekImg.src=r.dataset.img;peek.classList.add('on')});r.addEventListener('mouseleave',()=>peek.classList.remove('on'))});
+  addEventListener('mousemove',e=>{tx=e.clientX+24;ty=e.clientY-135});
+  (function lp(){px+=(tx-px)*.15;py+=(ty-py)*.15;peek.style.left=px+'px';peek.style.top=py+'px';requestAnimationFrame(lp)})();
+}
+
+/* finder */
+const ans={};let cur=0;
+const steps=$$('.step'),bars=$$('#prog i');
+const go=i=>{cur=i;steps.forEach((s,k)=>s.classList.toggle('on',k===i));bars.forEach((b,k)=>b.classList.toggle('on',k<=i))};
+$$('.opts').forEach(g=>$$('.opt',g).forEach(o=>o.onclick=()=>{$$('.opt',g).forEach(x=>x.classList.toggle('sel',x===o));ans[g.dataset.q]=o.dataset.v;setTimeout(()=>{if(cur<2)go(cur+1);else{showResult();go(3)}},280)}));
+$$('[data-back]').forEach(b=>b.onclick=()=>go(Math.max(0,cur-1)));
+$('#restart').onclick=()=>{$$('.opt').forEach(o=>o.classList.remove('sel'));go(0)};
+function showResult(){
+  const dmax=+ans.down;
+  const sc=T.map(t=>{let s=0;if(t.for.includes(ans.concern))s+=60+(t.for[0]===ans.concern?10:0);if(t.down<=dmax)s+=20;else s-=25;if(t.soon===ans.when)s+=15;else if(ans.when==='now'&&t.soon!=='now')s-=8;return {t,s}}).sort((a,b)=>b.s-a.s);
+  const top=sc[0].t,alts=sc.slice(1,3);
+  $('#rName').textContent=top.n;$('#rWhy').textContent=top.why;$('#rPrice').textContent=money(top);
+  $('#rScore').textContent=Math.min(98,Math.round(sc[0].s*.95))+'% match';
+  const dl=top.down===0?'No downtime':top.down===2?'1 to 2 days downtime':'Up to a week of downtime';
+  $('#rChips').innerHTML=`<span>${top.d}</span><span>${dl}</span><span>${top.c==='inj'?'Physician or NP':'Licensed provider'}</span>`;
+  $('#rAlts').innerHTML=alts.map(a=>`<div class="alt"><span>${a.t.n}</span><span>${money(a.t)}</span></div>`).join('');
+  $('#rBook').dataset.book=top.id;
+}
+
+/* booking */
+const sel=$('#bTreat');sel.innerHTML=T.map(t=>`<option value="${t.id}">${t.n} · ${money(t)}</option>`).join('');
+const provNames=['Dr. Elena Ruiz','Maya Chen, NP'];let prov=0,day=null,time=null;
+const today=new Date();today.setHours(0,0,0,0);
+const dayList=[...Array(14)].map((_,i)=>{const d=new Date(today);d.setDate(d.getDate()+i);return d});
+const hrs=['9:00','10:00','11:30','1:00','2:30','3:30','4:30','6:00'];
+const seed=(a,b,c)=>{let x=Math.sin(a*12.9898+b*78.233+c*37.719)*43758.5453;return x-Math.floor(x)};
+const busy=(di,h)=>seed(di,h,prov+sel.selectedIndex*.3)<.42;
+function renderDays(){
+  $('#days').innerHTML=dayList.map((d,i)=>{const sun=d.getDay()===0;return `<button class="day${i===day?' on':''}" data-i="${i}" ${sun?'disabled':''}><small>${d.toLocaleDateString('en-US',{weekday:'short'})}</small><b>${d.getDate()}</b></button>`}).join('');
+  $('#bMonth').textContent=dayList[day??1].toLocaleDateString('en-US',{month:'long'});
+  $$('.day').forEach(b=>b.onclick=()=>{day=+b.dataset.i;time=null;renderDays();renderTimes()});
+}
+function renderTimes(){
+  const di=day??-1;
+  $('#times').innerHTML=hrs.map((h,k)=>{const off=di<0||busy(di,k)||(di===0&&k<5);return `<button class="time${time===k?' on':''}" data-k="${k}" ${off?'disabled':''}>${h}${k<3?'am':'pm'}</button>`}).join('');
+  $$('.time').forEach(b=>b.onclick=()=>{time=+b.dataset.k;renderTimes()});
+  upd();
+}
+function upd(){
+  const t=T[sel.selectedIndex];$('#bLen').textContent=t.d;
+  const ok=day!=null&&time!=null;$('#bGo').disabled=!ok;
+  $('#bSum').textContent=ok?`${t.n.split(' (')[0]} · ${dayList[day].toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})}, ${hrs[time]}${time<3?'am':'pm'}`:(day==null?'Choose a day':'Choose a time');
+}
+sel.onchange=()=>{time=null;renderTimes()};
+$$('.prov').forEach(b=>b.onclick=()=>{prov=+b.dataset.p;$$('.prov').forEach(x=>x.classList.toggle('on',x===b));time=null;renderTimes()});
+$('#bGo').onclick=()=>{const t=T[sel.selectedIndex];$('#dTxt').textContent=`${t.n.split(' (')[0]} with ${provNames[prov]} on ${dayList[day].toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})} at ${hrs[time]}${time<3?'am':'pm'}. A confirmation text is on its way.`;$('#panel').classList.add('ok');$('#done').classList.add('on')};
+$('#again').onclick=()=>{$('#panel').classList.remove('ok');$('#done').classList.remove('on');time=null;renderTimes()};
+day=1;renderDays();renderTimes();
+document.addEventListener('click',e=>{const b=e.target.closest('[data-book]');if(!b)return;const i=T.findIndex(t=>t.id===b.dataset.book);if(i>-1){sel.selectedIndex=i;time=null;renderTimes()}if(b.tagName==='BUTTON'){e.preventDefault();const el=$('#book');lenis?lenis.scrollTo(el,{offset:-70}):el.scrollIntoView({behavior:'smooth'})}});
+
+/* next slot tag */
+(()=>{const now=new Date(),h=now.getHours();const txt=h<16?'Next opening today, 4:30pm':'Next opening tomorrow, 10:00am';$('#nextSlot').textContent=txt})();
+
+/* mobile sheet */
+const sheet=$('#sheet'),mb=$('#mbtn');mb.onclick=()=>{const on=sheet.classList.toggle('on');mb.setAttribute('aria-label',on?'Close menu':'Open menu');lenis&&(on?lenis.stop():lenis.start())};
+$$('#sheet a').forEach(a=>a.addEventListener('click',()=>{sheet.classList.remove('on');lenis&&lenis.start()}));
+/* faq */
+$$('.q button').forEach(b=>b.onclick=()=>{const q=b.parentElement,on=q.classList.contains('on');$$('.q').forEach(x=>x.classList.remove('on'));if(!on)q.classList.add('on')});
+</script>
+</body>
+</html>

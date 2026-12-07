@@ -1346,7 +1346,7 @@ if (!mobile && !reduce) {
     const fd = new FormData(f), data = {name, business: biz, email, website: fd.get('website') || '', needs: fd.getAll('need').join(', '), budget: fd.get('budget') || '', message: fd.get('message') || '', _subject: 'New Siteline lead: ' + biz, _template: 'table', _captcha: 'false'};
     fetch('https://formsubmit.co/ajax/hello@madebysiteline.com', {method: 'POST', headers: {'Content-Type': 'application/json', Accept: 'application/json'}, body: JSON.stringify(data)})
       .then(r => { if (!r.ok) throw 0; const box = document.createElement('div'); box.className = 'sent'; box.textContent = 'Thanks, ' + name + '. We got your details and will be in touch within one business day.'; f.replaceChildren(box); })
-      .catch(() => { btn.disabled = false; btn.textContent = 'Send my details'; err.textContent = 'Something went wrong sending that. Please try again in a moment.'; });
+      .catch(() => { btn.disabled = false; btn.textContent = 'Send my details'; err.innerHTML = 'Couldn\'t send that. Email us directly at <a href="mailto:hello@madebysiteline.com?subject=' + encodeURIComponent('New project: ' + biz) + '" style="color:inherit;text-decoration:underline">hello@madebysiteline.com</a> and we\'ll reply within one business day.'; });
   });
 }
 

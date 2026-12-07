@@ -10,10 +10,10 @@
 <style>
 :root{--ink:#0B0B0C;--ink2:#121214;--bone:#EDEBE6;--mute:#8E9298;--line:rgba(237,235,230,.12);--red:#E1261C;--chrome:linear-gradient(180deg,#FFFFFF 0%,#C9CED4 38%,#6C737C 52%,#E9ECEF 64%,#9AA1AA 100%)}
 *{box-sizing:border-box;margin:0;padding:0}
-html{background:var(--ink)}
+html{background:var(--ink);overflow-x:clip}
 html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
-body{background:var(--ink);color:var(--bone);font-family:'Archivo Variable',Archivo,system-ui,sans-serif;font-variation-settings:'wdth' 100;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{background:var(--ink);color:var(--bone);font-family:'Archivo Variable',Archivo,system-ui,sans-serif;font-variation-settings:'wdth' 100;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
@@ -692,5 +692,65 @@ tf.addEventListener('submit', e => {
   tf.innerHTML = `<div class="done"><h4 class="cond">You're in, ${n.split(' ')[0].replace(/[<>&]/g, '')}.</h4><p>A coach will text you to lock in your free round (${when.toLowerCase()}). This is a concept site, so no message will actually be sent.</p></div>`;
 });
 </script>
+
+
+<!-- email-popup -->
+<style>
+#cpop{position:fixed;inset:0;z-index:9000;background:#0B0B0C;color:#EDEBE6;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);overflow-y:auto;clip-path:inset(0 0 100% 0);transition:clip-path .8s cubic-bezier(.8,0,.2,1)}
+#cpop[hidden]{display:none}
+#cpop.on{clip-path:inset(0 0 0 0)}
+#cpop .im{position:relative;overflow:hidden}
+#cpop .im img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.15);transform:scale(1.15);transition:transform 1.4s cubic-bezier(.2,.8,.2,1) .2s}
+#cpop.on .im img{transform:none}
+#cpop .im:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 60%,#0B0B0C)}
+#cpop .tx{padding:clamp(28px,5vw,72px);display:flex;flex-direction:column;justify-content:center;font-family:'Archivo Variable',Archivo,system-ui,sans-serif}
+#cpop .ey{display:inline-flex;align-self:flex-start;background:#E1261C;color:#fff;font-weight:700;font-size:12px;letter-spacing:.16em;text-transform:uppercase;padding:8px 12px}
+#cpop h3{font-weight:900;font-stretch:125%;text-transform:uppercase;font-size:clamp(62px,8.4vw,136px);line-height:.84;letter-spacing:-.02em;margin:22px 0 20px}
+#cpop h3 span{display:block;overflow:hidden}#cpop h3 span i{display:block;font-style:normal;transform:translateY(105%);transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+#cpop.on h3 span:nth-child(1) i{transform:none;transition-delay:.35s}#cpop.on h3 span:nth-child(2) i{transform:none;transition-delay:.45s;color:#E1261C}#cpop.on h3 span:nth-child(3) i{transform:none;transition-delay:.55s}
+#cpop p{font-size:17px;line-height:1.5;color:#8E9298;margin:0 0 26px;max-width:460px}
+#cpop form{display:flex;max-width:520px;border:2px solid #EDEBE6}
+#cpop form.err{animation:epShake .4s}
+#cpop input{flex:1;min-width:0;background:none;border:0;outline:0;color:#EDEBE6;font:500 17px 'Archivo Variable',Archivo,sans-serif;padding:0 18px;height:62px}
+#cpop input::placeholder{color:#8E9298}
+#cpop button[type=submit]{background:#E1261C;color:#fff;border:0;padding:0 26px;font:800 15px 'Archivo Variable',Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:background .2s}
+#cpop button[type=submit]:hover{background:#ff3a2e}
+#cpop .no{background:none;border:0;color:#8E9298;font:500 14px 'Archivo Variable',Archivo,sans-serif;text-decoration:underline;cursor:pointer;margin-top:18px;align-self:flex-start;padding:0}
+#cpop .x{position:absolute;top:18px;right:18px;width:48px;height:48px;border:1.5px solid rgba(237,235,230,.3);background:none;color:#EDEBE6;font-size:22px;cursor:pointer;z-index:2}
+#cpop .ok{display:none}#cpop.done .fm{display:none}#cpop.done .ok{display:block}
+#cpop .tk{display:inline-flex;flex-direction:column;gap:4px;border:2px dashed #E1261C;padding:18px 22px;margin-bottom:22px}#cpop .tk b{font-weight:900;font-size:30px;letter-spacing:.04em}#cpop .tk span{color:#8E9298;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+@media (max-width:760px){#cpop{grid-template-columns:minmax(0,1fr);grid-template-rows:30svh 1fr}#cpop .im:after{background:linear-gradient(transparent 40%,#0B0B0C)}#cpop .tx{justify-content:flex-start;padding:4px 22px 28px}#cpop h3{margin:16px 0 14px}#cpop p{font-size:15.5px}#cpop form{flex-direction:column;border:0;gap:8px}#cpop input{border:2px solid #EDEBE6;flex:none;height:58px}#cpop .x{top:12px;right:12px;background:rgba(11,11,12,.5)}#cpop button[type=submit]{height:58px}}
+@keyframes epShake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}</style>
+<div id="cpop" role="dialog" aria-modal="true" aria-labelledby="cpopT" hidden>
+<button class="x" data-x aria-label="Close">×</button>
+<div class="im"><img src="img/2-wraps.webp" alt=""></div>
+<div class="tx"><div class="fm"><span class="ey">New members only</span><h3 id="cpopT"><span><i>First</i></span><span><i>class</i></span><span><i>free.</i></span></h3>
+<p>Drop your email and we'll send your free class pass. Gloves and wraps on us. Any level, any class on the schedule.</p>
+<form novalidate><input type="email" placeholder="Your email" aria-label="Email" autocomplete="email"><button type="submit">Claim it</button></form>
+<button class="no" data-x>Nah, I'll pay full price</button></div>
+<div class="ok"><span class="ey">You're in</span><h3 style="font-size:clamp(54px,7vw,110px)"><span><i style="transform:none">See you</i></span><span><i style="transform:none;color:#E1261C">on the mat.</i></span></h3><div class="tk"><b>FREE CLASS PASS</b><span>Code COUNTER1 · sent to your email</span></div><p>Show the code at the front desk. Show up 10 minutes early for wraps.</p><button class="no" data-x style="color:#EDEBE6">Back to the site</button></div></div>
+</div>
+<script>
+(function(){
+  var root=document.getElementById('cpop');if(!root)return;
+  var key='cpop-seen',shown=false,opened=0;
+  function seen(){try{return sessionStorage.getItem(key)}catch(e){return null}}
+  function mark(){try{sessionStorage.setItem(key,'1')}catch(e){}}
+  function open(){if(shown||seen())return;shown=true;mark();opened=Date.now();root.hidden=false;requestAnimationFrame(function(){requestAnimationFrame(function(){root.classList.add('on')})});
+    var f=root.querySelector('input[type=email]');if(f&&matchMedia('(hover:hover)').matches)setTimeout(function(){f.focus({preventScroll:true})},700)}
+  function close(){root.classList.remove('on');setTimeout(function(){root.hidden=true},600)}
+  root.addEventListener('click',function(e){if(e.target.closest('[data-x]'))close()});
+  addEventListener('keydown',function(e){if(e.key==='Escape'&&root.classList.contains('on'))close()});
+  var form=root.querySelector('form');
+  form.addEventListener('submit',function(e){e.preventDefault();var em=form.querySelector('input[type=email]');
+    var sms=form.dataset.mode==='sms';if(sms?em.value.replace(/\D/g,'').length<7:!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value.trim())){em.focus();form.classList.add('err');setTimeout(function(){form.classList.remove('err')},600);return}
+    root.classList.add('done')});
+  setTimeout(open,6000);
+  
+  addEventListener('scroll',function(){var h=document.documentElement;if(h.scrollTop/(h.scrollHeight-innerHeight||1)>.4)open()},{passive:true});
+  document.addEventListener('mouseout',function(e){if(!e.relatedTarget&&e.clientY<8)open()});
+})();
+</script>
+<!-- /email-popup -->
 </body>
 </html>

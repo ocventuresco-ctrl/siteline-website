@@ -420,5 +420,74 @@ $('#dReq').onclick=()=>$('#ok').classList.add('on');
 $('#dPdf').onclick=()=>$('#ok').classList.add('on');
 update();
 </script>
+
+
+<!-- email-popup -->
+<style>
+#lpop{position:fixed;inset:0;z-index:9000}
+#lpop[hidden]{display:none}
+#lpop .bd{position:absolute;inset:0;background:rgba(20,20,18,.5);opacity:0;transition:opacity .7s}
+#lpop .cd{position:absolute;top:0;right:0;bottom:0;width:min(520px,100%);background:var(--bg,#F3F1EC);color:var(--ink,#141412);display:flex;flex-direction:column;overflow-y:auto;transform:translateX(100%);transition:transform .9s cubic-bezier(.7,0,.2,1)}
+#lpop.on .bd{opacity:1}#lpop.on .cd{transform:none}
+#lpop .im{position:relative;height:42%;min-height:240px;flex:none;overflow:hidden}
+#lpop .im img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 1.6s cubic-bezier(.2,.8,.2,1)}
+#lpop.on .im img{transform:none}
+#lpop .im .lbl{position:absolute;left:28px;bottom:22px;color:#fff;font:500 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase}
+#lpop .tx{padding:34px 40px 36px;flex:1;display:flex;flex-direction:column}
+#lpop .ey{font:500 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--bronze,#8A6A45)}
+#lpop h3{font-family:var(--serif);font-weight:400;font-size:44px;line-height:1.02;letter-spacing:-.01em;margin:16px 0 14px}
+#lpop h3 i{color:var(--bronze,#8A6A45)}
+#lpop p{font:400 15px/1.6 var(--sans);color:var(--mute,#6B675F);margin:0 0 22px}
+#lpop .lab{font:500 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
+#lpop .ch{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px}
+#lpop .ch label{cursor:pointer}
+#lpop .ch input{position:absolute;opacity:0;pointer-events:none}
+#lpop .ch span{display:inline-block;padding:10px 16px;border:1px solid rgba(20,20,18,.2);font:500 13px var(--sans);transition:.2s}
+#lpop .ch input:checked+span{background:var(--ink,#141412);color:var(--bg);border-color:var(--ink)}
+#lpop form.err .em{animation:epShake .4s}
+#lpop .em{display:block;width:100%;height:56px;border:0;border-bottom:1px solid rgba(20,20,18,.35);background:none;outline:0;font:400 18px var(--sans);color:var(--ink);padding:0;margin-bottom:22px}
+#lpop .em:focus{border-color:var(--bronze)}
+#lpop button[type=submit]{width:100%;height:58px;border:0;background:var(--ink,#141412);color:var(--bg,#F3F1EC);font:500 13px var(--sans);letter-spacing:.18em;text-transform:uppercase;cursor:pointer;transition:background .3s}
+#lpop button[type=submit]:hover{background:var(--bronze,#8A6A45)}
+#lpop small{display:block;margin-top:14px;font:400 12px/1.5 var(--sans);color:var(--mute)}
+#lpop .x{position:absolute;top:18px;right:18px;z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(20,20,18,.25);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;font-size:20px;cursor:pointer}
+#lpop .ok{display:none}#lpop.done .fm{display:none}#lpop.done .ok{display:block}
+#lpop .pdf{display:flex;align-items:center;gap:14px;padding:16px;border:1px solid rgba(20,20,18,.14);margin:6px 0 18px;background:#fff}
+#lpop .pdf b{display:grid;place-items:center;width:46px;height:56px;background:var(--ink);color:var(--bg);font:600 11px var(--sans);letter-spacing:.1em}
+#lpop .pdf span{font:500 14px/1.4 var(--sans)}#lpop .pdf em{display:block;font-style:normal;color:var(--mute);font-size:12.5px}
+@media (max-width:720px){#lpop .im{height:32%;min-height:190px}#lpop .tx{padding:26px 22px 28px}#lpop h3{font-size:36px}}
+@keyframes epShake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}</style>
+<div id="lpop" role="dialog" aria-modal="true" aria-labelledby="lpopT" hidden><div class="bd" data-x></div><div class="cd">
+<button class="x" data-x aria-label="Close">×</button>
+<div class="im"><img src="img/3-penthouse.webp" alt=""><span class="lbl">The Lumen · Brochure</span></div>
+<div class="tx"><div class="fm"><div class="ey">Private release</div><h3 id="lpopT">Floor plans and the <i>full</i> price list.</h3>
+<p>Get the residence brochure by email, with every plan, finish and current price, before public release.</p>
+<form novalidate><div class="lab">I'm interested in</div><div class="ch"><label><input type="radio" name="lr" checked><span>1 Bedroom</span></label><label><input type="radio" name="lr"><span>2 Bedroom</span></label><label><input type="radio" name="lr"><span>3 Bedroom</span></label><label><input type="radio" name="lr"><span>Penthouse</span></label></div>
+<input class="em" type="email" placeholder="Email address" aria-label="Email" autocomplete="email"><button type="submit">Email me the brochure</button></form>
+<small>A sales advisor may follow up once. No mailing lists sold, ever.</small></div>
+<div class="ok"><div class="ey">On its way</div><h3>Check your <i>inbox.</i></h3><div class="pdf"><b>PDF</b><span>The Lumen, Residence Brochure<em>32 pages · plans, finishes, pricing</em></span></div><p>Want to see it in person? Private tours run daily, 10 to 6.</p><button type="submit" data-x>Back to the residences</button></div></div>
+</div></div>
+<script>
+(function(){
+  var root=document.getElementById('lpop');if(!root)return;
+  var key='lpop-seen',shown=false,opened=0;
+  function seen(){try{return sessionStorage.getItem(key)}catch(e){return null}}
+  function mark(){try{sessionStorage.setItem(key,'1')}catch(e){}}
+  function open(){if(shown||seen())return;shown=true;mark();opened=Date.now();root.hidden=false;requestAnimationFrame(function(){requestAnimationFrame(function(){root.classList.add('on')})});
+    var f=root.querySelector('input[type=email]');if(f&&matchMedia('(hover:hover)').matches)setTimeout(function(){f.focus({preventScroll:true})},900)}
+  function close(){root.classList.remove('on');setTimeout(function(){root.hidden=true},600)}
+  root.addEventListener('click',function(e){if(e.target.closest('[data-x]'))close()});
+  addEventListener('keydown',function(e){if(e.key==='Escape'&&root.classList.contains('on'))close()});
+  var form=root.querySelector('form');
+  form.addEventListener('submit',function(e){e.preventDefault();var em=form.querySelector('input[type=email]');
+    var sms=form.dataset.mode==='sms';if(sms?em.value.replace(/\D/g,'').length<7:!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value.trim())){em.focus();form.classList.add('err');setTimeout(function(){form.classList.remove('err')},600);return}
+    root.classList.add('done')});
+  setTimeout(open,10000);
+  
+  addEventListener('scroll',function(){var h=document.documentElement;if(h.scrollTop/(h.scrollHeight-innerHeight||1)>.5)open()},{passive:true});
+  document.addEventListener('mouseout',function(e){if(!e.relatedTarget&&e.clientY<8)open()});
+})();
+</script>
+<!-- /email-popup -->
 </body>
 </html>

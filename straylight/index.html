@@ -434,5 +434,62 @@ if(!reduce){$$('.block').forEach(b=>$$('.t',b).forEach((t,i)=>{const d=Math.hypo
   t.animate([{opacity:0,scale:.9,rotate:`${i%2?5:-5}deg`},{opacity:1,scale:1,rotate:'0deg'}],{duration:1000,delay:100+d*.3,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'})}))}
 addEventListener('resize',()=>{const c=[cx+innerWidth/2/Z,cy+innerHeight/2/Z];Z=baseZ();cx=gx=c[0]-innerWidth/2/Z;cy=gy=c[1]-innerHeight/2/Z;apply()});
 </script>
+
+
+<!-- email-popup -->
+<style>
+#spop{position:fixed;inset:0;z-index:60;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:16px;touch-action:auto;user-select:text;-webkit-user-select:text}
+#spop[hidden]{display:none}
+#spop .bd{position:absolute;inset:0;background:rgba(12,12,12,.35);opacity:0;transition:opacity .5s}
+#spop .cd{position:relative;width:min(460px,100%);background:var(--red,#E8321E);color:#fff;padding:34px 30px 26px;opacity:0;transform:translateY(-120vh) rotate(-14deg);transition:transform .9s cubic-bezier(.3,1.35,.5,1),opacity .2s;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
+#spop.on .bd{opacity:1}#spop.on .cd{opacity:1;transform:rotate(-2.5deg)}
+#spop .tape{position:absolute;top:-12px;left:50%;width:110px;height:28px;background:rgba(255,255,255,.65);transform:translateX(-50%) rotate(3deg)}
+#spop .ey{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;opacity:.85}
+#spop h3{font-weight:800;letter-spacing:-.04em;text-transform:uppercase;line-height:.86;font-size:58px;margin:12px 0 12px}
+#spop p{font-size:14.5px;line-height:1.45;opacity:.92;margin:0 0 18px}
+#spop .tabs{display:flex;gap:6px;margin-bottom:8px}
+#spop .tabs button{flex:1;height:36px;border:1.5px solid #fff;background:none;color:#fff;font:800 12px var(--sans);letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+#spop .tabs button.on{background:#fff;color:var(--red)}
+#spop form{display:flex;border:2px solid #fff}
+#spop form.err{animation:epShake .4s}
+#spop input{flex:1;min-width:0;background:none;border:0;outline:0;color:#fff;font:500 16px var(--sans);padding:0 14px;height:54px}
+#spop input::placeholder{color:rgba(255,255,255,.7)}
+#spop button[type=submit]{background:#fff;color:var(--red);border:0;padding:0 18px;font:800 14px var(--sans);letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+#spop .perf{border-top:2px dashed rgba(255,255,255,.5);margin:20px -30px 0;padding:14px 30px 0;display:flex;justify-content:space-between;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+#spop .x{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;border:1.5px solid rgba(255,255,255,.6);background:none;color:#fff;font-size:18px;cursor:pointer}
+#spop .ok{display:none}#spop.done .fm{display:none}#spop.done .ok{display:block}
+@media (max-width:760px){#spop h3{font-size:44px}#spop .cd{width:calc(100% - 16px);padding:30px 22px 22px}#spop .perf{margin:18px -22px 0;padding:12px 22px 0}}
+@keyframes epShake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}</style>
+<div id="spop" role="dialog" aria-modal="true" aria-labelledby="spopT" hidden><div class="bd" data-x></div><div class="cd">
+<span class="tape"></span><button class="x" data-x aria-label="Close">×</button>
+<div class="fm"><div class="ey">Drop 07 · Early access</div><h3 id="spopT">Cop it 10 min early.</h3>
+<p>Get a private link before the drop goes public. Most pieces sell out inside 5 minutes.</p>
+<div class="tabs"><button class="on" data-m="email" type="button">Email</button><button data-m="sms" type="button">Text</button></div>
+<form novalidate data-mode="email"><input type="email" placeholder="Email address" aria-label="Email" autocomplete="email"><button type="submit">Get in</button></form>
+<div class="perf"><span>Admit one</span><span>Fri · 7:50PM ET</span></div></div>
+<div class="ok"><div class="ey">Ticket confirmed</div><h3>You're in.</h3><p>Your link lands Friday at 7:50PM ET, ten minutes before everyone else. Be ready.</p><div class="perf"><span>Admit one</span><span>Fri · 7:50PM ET</span></div></div>
+</div></div>
+<script>
+(function(){
+  var root=document.getElementById('spop');if(!root)return;
+  var key='spop-seen',shown=false,opened=0;
+  function seen(){try{return sessionStorage.getItem(key)}catch(e){return null}}
+  function mark(){try{sessionStorage.setItem(key,'1')}catch(e){}}
+  function open(){if(shown||seen())return;shown=true;mark();opened=Date.now();root.hidden=false;requestAnimationFrame(function(){requestAnimationFrame(function(){root.classList.add('on')})});
+    var f=root.querySelector('input[type=email]');if(f&&matchMedia('(hover:hover)').matches)setTimeout(function(){f.focus({preventScroll:true})},700)}
+  function close(){root.classList.remove('on');setTimeout(function(){root.hidden=true},600)}
+  root.addEventListener('click',function(e){if(e.target.closest('[data-x]'))close()});
+  addEventListener('keydown',function(e){if(e.key==='Escape'&&root.classList.contains('on'))close()});
+  var form=root.querySelector('form');
+  form.addEventListener('submit',function(e){e.preventDefault();var em=form.querySelector('input');
+    var sms=form.dataset.mode==='sms';if(sms?em.value.replace(/\D/g,'').length<7:!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value.trim())){em.focus();form.classList.add('err');setTimeout(function(){form.classList.remove('err')},600);return}
+    root.classList.add('done')});
+  setTimeout(open,8000);
+  root.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){root.querySelectorAll('.tabs button').forEach(function(x){x.classList.toggle('on',x===b)});var f=root.querySelector('form'),i=f.querySelector('input');f.dataset.mode=b.dataset.m;if(b.dataset.m==='sms'){i.type='tel';i.placeholder='Phone number';i.autocomplete='tel'}else{i.type='email';i.placeholder='Email address';i.autocomplete='email'}i.value='';i.focus()}});
+  addEventListener('scroll',function(){var h=document.documentElement;if(h.scrollTop/(h.scrollHeight-innerHeight||1)>2)open()},{passive:true});
+  document.addEventListener('mouseout',function(e){if(!e.relatedTarget&&e.clientY<8)open()});
+})();
+</script>
+<!-- /email-popup -->
 </body>
 </html>

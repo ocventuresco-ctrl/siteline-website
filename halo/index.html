@@ -566,5 +566,67 @@ $$('#sheet a').forEach(a=>a.addEventListener('click',()=>{sheet.classList.remove
 /* faq */
 $$('.q button').forEach(b=>b.onclick=()=>{const q=b.parentElement,on=q.classList.contains('on');$$('.q').forEach(x=>x.classList.remove('on'));if(!on)q.classList.add('on')});
 </script>
+
+
+<!-- email-popup -->
+<style>
+#hpop{position:fixed;inset:0;z-index:9000;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:20px}
+#hpop[hidden]{display:none}
+#hpop .bd{position:absolute;inset:0;background:rgba(42,35,29,.42);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transition:opacity .6s}
+#hpop .cd{position:relative;width:min(860px,100%);display:grid;grid-template-columns:1fr 1.05fr;background:var(--card,#FBF7F1);border-radius:28px;overflow:hidden;box-shadow:0 40px 90px -30px rgba(42,35,29,.45);opacity:0;transform:translateY(26px) scale(.97);transition:opacity .6s,transform .8s cubic-bezier(.2,.8,.2,1)}
+#hpop.on .bd{opacity:1}#hpop.on .cd{opacity:1;transform:none}
+#hpop .im{position:relative;min-height:440px;background:#e6dccd}
+#hpop .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#hpop .im span{position:absolute;left:18px;bottom:18px;background:rgba(251,247,241,.9);color:var(--ink,#2A231D);border-radius:99px;padding:8px 14px;font:500 12.5px/1 var(--sans);letter-spacing:.02em}
+#hpop .tx{padding:46px 42px 36px;display:flex;flex-direction:column;justify-content:center;color:var(--ink,#2A231D)}
+#hpop .ey{font:600 11.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--clay,#A9603F)}
+#hpop h3{font-family:var(--serif);font-weight:400;font-size:46px;line-height:1.02;letter-spacing:-.02em;margin:14px 0 14px}
+#hpop h3 em{font-style:italic;color:var(--clay,#A9603F)}
+#hpop p{font:400 15.5px/1.55 var(--sans);color:var(--mute,#6F6358);margin:0 0 22px}
+#hpop form{display:flex;flex-direction:column;gap:10px}
+#hpop form.err{animation:epShake .4s}
+#hpop input{height:54px;border-radius:99px;border:1px solid rgba(42,35,29,.18);background:#fff;padding:0 22px;font:400 16px var(--sans);color:var(--ink);outline:0;transition:border-color .2s}
+#hpop input:focus{border-color:var(--clay,#A9603F)}
+#hpop button[type=submit]{height:54px;border:0;border-radius:99px;background:var(--ink,#2A231D);color:#FBF7F1;font:500 15.5px var(--sans);cursor:pointer;transition:background .25s}
+#hpop button[type=submit]:hover{background:var(--clay,#A9603F)}
+#hpop small{display:block;margin-top:12px;font:400 12px/1.4 var(--sans);color:var(--mute,#6F6358)}
+#hpop .no{background:none;border:0;margin-top:14px;font:500 13px var(--sans);color:var(--mute);text-decoration:underline;cursor:pointer;align-self:flex-start;padding:0}
+#hpop .x{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(251,247,241,.92);color:var(--ink);font-size:20px;cursor:pointer;z-index:2}
+#hpop .ok{display:none}
+#hpop.done .fm{display:none}#hpop.done .ok{display:block}
+#hpop .code{display:inline-flex;align-items:center;gap:12px;margin:6px 0 18px;padding:14px 20px;border:1.5px dashed var(--clay,#A9603F);border-radius:14px;font:600 22px var(--sans);letter-spacing:.08em;color:var(--clay)}
+@media (max-width:720px){#hpop{place-items:end center;padding:10px}#hpop .cd{grid-template-columns:1fr;border-radius:24px}#hpop .im{min-height:170px}#hpop .tx{padding:26px 22px 24px}#hpop h3{font-size:36px}}
+@keyframes epShake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}</style>
+<div id="hpop" role="dialog" aria-modal="true" aria-labelledby="hpopT" hidden><div class="bd" data-x></div><div class="cd">
+<button class="x" data-x aria-label="Close">×</button>
+<div class="im"><img src="img/4-suite.webp" alt=""><span>New client welcome</span></div>
+<div class="tx"><div class="fm"><div class="ey">Your first visit</div><h3 id="hpopT">$50 off your <em>first</em> treatment.</h3>
+<p>Join the Halo list for your welcome credit, plus first pick of open appointments and seasonal offers.</p>
+<form novalidate><input type="email" placeholder="Your email" aria-label="Email" autocomplete="email"><button type="submit">Send my $50 credit</button></form>
+<small>One or two emails a month. Unsubscribe anytime.</small><button class="no" data-x>No thanks</button></div>
+<div class="ok"><div class="ey">You're on the list</div><h3>Your credit is <em>ready</em>.</h3><div class="code">HALO50</div><p>Use it when you book, or show it at the front desk. We also sent it to your inbox.</p><button type="submit" data-x style="height:54px;border:0;border-radius:99px;background:var(--ink);color:#FBF7F1;font:500 15.5px var(--sans);cursor:pointer;width:100%">Book my visit</button></div></div>
+</div></div>
+<script>
+(function(){
+  var root=document.getElementById('hpop');if(!root)return;
+  var key='hpop-seen',shown=false,opened=0;
+  function seen(){try{return sessionStorage.getItem(key)}catch(e){return null}}
+  function mark(){try{sessionStorage.setItem(key,'1')}catch(e){}}
+  function open(){if(shown||seen())return;shown=true;mark();opened=Date.now();root.hidden=false;requestAnimationFrame(function(){requestAnimationFrame(function(){root.classList.add('on')})});
+    var f=root.querySelector('input[type=email]');if(f&&matchMedia('(hover:hover)').matches)setTimeout(function(){f.focus({preventScroll:true})},700)}
+  function close(){root.classList.remove('on');setTimeout(function(){root.hidden=true},600)}
+  root.addEventListener('click',function(e){if(e.target.closest('[data-x]'))close()});
+  addEventListener('keydown',function(e){if(e.key==='Escape'&&root.classList.contains('on'))close()});
+  var form=root.querySelector('form');
+  form.addEventListener('submit',function(e){e.preventDefault();var em=form.querySelector('input[type=email]');
+    var sms=form.dataset.mode==='sms';if(sms?em.value.replace(/\D/g,'').length<7:!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value.trim())){em.focus();form.classList.add('err');setTimeout(function(){form.classList.remove('err')},600);return}
+    root.classList.add('done')});
+  setTimeout(open,7000);
+  
+  addEventListener('scroll',function(){var h=document.documentElement;if(h.scrollTop/(h.scrollHeight-innerHeight||1)>.45)open()},{passive:true});
+  document.addEventListener('mouseout',function(e){if(!e.relatedTarget&&e.clientY<8)open()});
+})();
+</script>
+<!-- /email-popup -->
 </body>
 </html>

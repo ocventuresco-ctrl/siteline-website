@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verbena · Flower studio, Miami</title>
+<meta name="description" content="Verbena is a flower studio in Little River, Miami. Same-day delivery across the city, weekly subscriptions and event florals.">
+<meta property="og:title" content="Verbena · Flower studio, Miami">
+<meta property="og:description" content="Order by 2 pm for same-day delivery across Miami.">
+<meta property="og:image" content="https://d2ol7oe51mr4n9.cloudfront.net/user_3H301t0xiNbigfM8Pw2kMDdGfDE/af2ff3e7-80bb-4bc9-9e17-ee51a14ad3c2.webp">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/bodoni-moda@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/bodoni-moda@5/wght-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/dm-sans@5/index.css">
+<style>
+:root{
+  --bg:#F4EFE8;--bg2:#E9E2D6;--card:#FBF8F3;--ink:#1E2A22;--mute:#69716A;--line:rgba(30,42,34,.14);
+  --moss:#2F4A3A;--moss2:#46664F;--blush:#E7B7A8;--coral:#D9785C;
+  --serif:'Bodoni Moda Variable','Bodoni Moda',ui-serif,serif;--sans:'DM Sans Variable','DM Sans',system-ui,sans-serif;
+  --pad:clamp(20px,4.5vw,72px);--r:18px
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+.serif{font-family:var(--serif);font-weight:420;letter-spacing:-.02em;line-height:1}
+.it{font-style:italic;font-weight:400}
+.eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 26px;border-radius:999px;font-weight:500;font-size:15px;transition:transform .3s cubic-bezier(.2,.8,.2,1),background .3s,color .3s}
+.btn-moss{background:var(--moss);color:var(--bg)}
+.btn-moss:hover{background:var(--coral)}
+.btn-light{background:var(--bg);color:var(--ink)}
+.btn-light:hover{background:var(--blush)}
+.btn-line{border:1px solid currentColor}
+.btn:active{transform:scale(.97)}
+.wrap{padding:0 var(--pad);max-width:1440px;margin:0 auto}
+section{padding:clamp(72px,10vw,140px) 0}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+.strip{background:var(--moss);color:var(--bg);font-size:13px;text-align:center;padding:9px 16px;font-variant-numeric:tabular-nums}
+.strip b{font-weight:500;color:var(--blush)}
+nav{position:fixed;top:38px;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:18px var(--pad);color:#fff;transition:background .4s,color .4s,top .4s,padding .4s}
+nav.solid{top:0;background:rgba(244,239,232,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--ink);border-bottom:1px solid var(--line);padding:14px var(--pad)}
+.logo{font-family:var(--serif);font-size:30px;font-weight:500;letter-spacing:.02em}
+.logo i{font-weight:400}
+nav .links{display:flex;gap:30px;font-size:14px}
+nav .cta{height:42px;padding:0 20px;border-radius:999px;border:1px solid currentColor;font-size:14px;display:flex;align-items:center}
+nav.solid .cta{background:var(--moss);color:var(--bg);border-color:var(--moss)}
+@media(max-width:860px){nav .links{display:none}}
+
+.hero{position:relative;height:100svh;min-height:640px;display:flex;align-items:flex-end;color:#fff;overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08);animation:settle 2.6s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes settle{to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(18,28,22,.78),rgba(18,28,22,.1) 55%,rgba(18,28,22,.35))}
+.hero .in{position:relative;z-index:1;padding:0 var(--pad) clamp(40px,6vw,80px);width:100%;display:grid;grid-template-columns:1.3fr .7fr;gap:30px;align-items:end}
+.hero h1{font-size:clamp(54px,9.4vw,150px)}
+.hero p{max-width:400px;font-size:18px;opacity:.9;margin-bottom:26px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.cd{background:rgba(255,255,255,.12);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.22);border-radius:var(--r);padding:18px 20px;font-variant-numeric:tabular-nums}
+.cd .t{font-family:var(--serif);font-size:44px;line-height:1;letter-spacing:.01em}
+.cd small{display:block;font-size:13px;opacity:.8;margin-top:6px}
+@media(max-width:860px){.hero .in{grid-template-columns:1fr}}
+
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+.head h2{font-size:clamp(42px,6.2vw,92px)}
+.head p{max-width:380px;color:var(--mute)}
+.occ{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.occ button{height:42px;padding:0 18px;border-radius:999px;border:1px solid var(--line);font-size:14px;transition:.25s}
+.occ button.on{background:var(--moss);color:var(--bg);border-color:var(--moss)}
+.shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px}
+.p{display:flex;flex-direction:column;gap:10px;transition:opacity .4s}
+.p .ph{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/5;background:var(--bg2)}
+.p .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.p:hover .ph img{transform:scale(1.05)}
+.p .badge{position:absolute;left:12px;top:12px;background:var(--card);border-radius:999px;padding:5px 12px;font-size:12px}
+.p .quick{position:absolute;left:12px;right:12px;bottom:12px;height:46px;border-radius:999px;background:var(--moss);color:var(--bg);font-size:14px;transform:translateY(70px);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.p:hover .quick,.p .quick:focus{transform:none}
+@media(hover:none){.p .quick{transform:none}}
+.p .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.p h3{font-family:var(--serif);font-weight:440;font-size:24px}
+.p .pr{font-size:15px}
+.p small{color:var(--mute);font-size:13px;margin-top:-6px}
+.p.hide{display:none}
+
+.sub{background:var(--moss);color:var(--bg);border-radius:clamp(24px,3vw,40px);margin:0 var(--pad);overflow:hidden;display:grid;grid-template-columns:1fr 1fr}
+.sub .ph img{width:100%;height:100%;object-fit:cover;min-height:420px}
+.sub .bd{padding:clamp(28px,5vw,72px)}
+.sub .eyebrow{color:rgba(244,239,232,.6)}
+.sub h2{font-size:clamp(40px,5.4vw,80px);margin:14px 0 18px}
+.sub p.l{color:rgba(244,239,232,.75);max-width:420px;margin-bottom:28px}
+.seg{display:flex;background:rgba(255,255,255,.08);border-radius:999px;padding:4px;margin-bottom:14px;width:max-content;max-width:100%}
+.seg button{height:40px;padding:0 18px;border-radius:999px;font-size:14px;transition:.25s;white-space:nowrap}
+.seg button.on{background:var(--bg);color:var(--ink)}
+.sizes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:24px}
+.sizes button{border:1px solid rgba(244,239,232,.22);border-radius:14px;padding:14px;text-align:left;transition:.25s}
+.sizes button b{display:block;font-family:var(--serif);font-weight:440;font-size:20px}
+.sizes button small{font-size:12px;opacity:.7}
+.sizes button.on{background:var(--blush);color:var(--ink);border-color:var(--blush)}
+.subtot{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;border-top:1px solid rgba(244,239,232,.18);padding-top:22px}
+.subtot .n{font-family:var(--serif);font-size:52px;line-height:1}
+.subtot small{display:block;font-size:13px;opacity:.7}
+.save{display:inline-block;background:var(--blush);color:var(--ink);border-radius:999px;font-size:12px;padding:3px 10px;margin-left:8px;vertical-align:middle}
+@media(max-width:900px){.sub{grid-template-columns:1fr}.sub .ph img{min-height:0;aspect-ratio:16/10}}
+
+.zip{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,80px);align-items:center}
+.zip .ph{border-radius:var(--r);overflow:hidden;aspect-ratio:4/4.6}
+.zip .ph img{width:100%;height:100%;object-fit:cover}
+.zip h2{font-size:clamp(40px,5.4vw,80px);margin:14px 0 18px}
+.zip p{color:var(--mute);max-width:440px}
+.zf{display:flex;gap:8px;margin-top:28px;max-width:460px}
+.zf input{flex:1;height:52px;border-radius:999px;border:1px solid var(--line);background:var(--card);padding:0 22px;min-width:0}
+.zres{margin-top:16px;font-size:15px;min-height:48px}
+.zres b{color:var(--moss2)}
+.zones{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.zones span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:5px 12px;color:var(--mute)}
+@media(max-width:860px){.zip{grid-template-columns:1fr}.zip .ph{aspect-ratio:16/12}}
+
+.events{position:relative;border-radius:clamp(24px,3vw,40px);margin:0 var(--pad);overflow:hidden;color:#fff;min-height:620px;display:flex;align-items:flex-end}
+.events>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.events::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,28,22,.82),rgba(18,28,22,.2) 70%)}
+.events .bd{position:relative;z-index:1;padding:clamp(28px,5vw,72px);max-width:620px}
+.events h2{font-size:clamp(40px,5.6vw,84px);margin:14px 0 16px}
+.events p{opacity:.85;margin-bottom:24px}
+.events .eyebrow{color:rgba(255,255,255,.7)}
+.ef{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.ef input,.ef select{height:50px;border-radius:14px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;padding:0 16px;backdrop-filter:blur(6px)}
+.ef input::placeholder{color:rgba(255,255,255,.6)}
+.ef option{color:var(--ink)}
+.stats{display:flex;gap:30px;margin-top:22px;font-size:13px;opacity:.85;flex-wrap:wrap}
+.stats b{display:block;font-family:var(--serif);font-size:30px;font-weight:420}
+
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.how div{border-top:1px solid var(--ink);padding-top:18px}
+.how b{font-family:var(--serif);font-weight:420;font-size:26px;display:block;margin-bottom:6px}
+.how p{color:var(--mute);font-size:15px}
+@media(max-width:860px){.how{grid-template-columns:1fr}}
+.bigname{font-family:var(--serif);font-size:clamp(90px,21vw,340px);line-height:.85;text-align:center;letter-spacing:-.03em;color:var(--bg2);margin-top:60px;user-select:none;font-weight:420}
+footer{padding:28px var(--pad) 40px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
+
+.modal{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:rgba(18,28,22,.5);opacity:0;pointer-events:none;transition:.35s;padding:16px}
+.modal.on{opacity:1;pointer-events:auto}
+.mc{background:var(--bg);border-radius:24px;width:min(480px,100%);padding:28px;transform:translateY(20px);transition:transform .4s cubic-bezier(.2,.8,.2,1);max-height:92vh;overflow:auto}
+.modal.on .mc{transform:none}
+.mc h3{font-family:var(--serif);font-weight:440;font-size:32px;line-height:1.05}
+.mc .pr{color:var(--mute);margin:4px 0 20px}
+.mc label{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:14px 0 8px}
+.mc .opts{display:flex;gap:8px;flex-wrap:wrap}
+.mc .opts button{height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--line);font-size:14px}
+.mc .opts button.on{background:var(--moss);color:var(--bg);border-color:var(--moss)}
+.mc textarea{width:100%;border-radius:14px;border:1px solid var(--line);background:var(--card);padding:12px 14px;resize:none;height:80px}
+.mc .foot{display:flex;justify-content:space-between;align-items:center;margin-top:22px;gap:12px}
+.mc .foot b{font-family:var(--serif);font-size:34px;font-weight:420}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--moss);color:var(--bg);padding:14px 22px;border-radius:999px;font-size:14px;z-index:100;transition:transform .45s cubic-bezier(.2,.8,.2,1);max-width:92vw;text-align:center}
+.toast.on{transform:translate(-50%,0)}
+.mbar{display:none}
+@media(max-width:860px){.mbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:60}.mbar .btn{flex:1;box-shadow:0 10px 30px -10px rgba(0,0,0,.4)}body{padding-bottom:76px}}
+</style>
+</head>
+<body>
+<div class="strip" id="strip">Order in <b id="cdS">--:--:--</b> for same-day delivery across Miami</div>
+<nav id="nav">
+  <a href="#" class="logo">Verb<i>e</i>na</a>
+  <div class="links"><a href="#shop">Shop</a><a href="#subscribe">Subscriptions</a><a href="#events">Weddings &amp; events</a><a href="#delivery">Delivery</a></div>
+  <a href="#shop" class="cta">Send flowers</a>
+</nav>
+
+<header class="hero">
+  <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3H301t0xiNbigfM8Pw2kMDdGfDE/bd860506-8e8e-4617-80cf-5cb1721f8361.webp" alt="Verbena flower studio with buckets of roses, anthurium and palm fronds in afternoon light">
+  <div class="in">
+    <div class="reveal">
+      <p class="eyebrow" style="color:rgba(255,255,255,.75);margin-bottom:16px">Flower studio &middot; Little River, Miami</p>
+      <h1 class="serif">Flowers that<br>say it <span class="it">for you.</span></h1>
+    </div>
+    <div class="reveal">
+      <p>Hand-tied in our studio every morning and at their door the same afternoon. No wire-service filler, no sad carnations.</p>
+      <div class="ctas"><a href="#shop" class="btn btn-light">Shop by occasion &rarr;</a></div>
+      <div class="cd" style="margin-top:18px"><div class="t" id="cdH">--:--:--</div><small id="cdL">left for same-day delivery</small></div>
+    </div>
+  </div>
+</header>
+
+<section id="shop">
+  <div class="wrap">
+    <div class="head reveal"><div><p class="eyebrow">Shop</p><h2 class="serif" style="margin-top:14px">What's the <span class="it">occasion?</span></h2></div><p>Choose the moment and we'll show what fits. Every bouquet is made by hand, so each one is a little different.</p></div>
+    <div class="occ reveal" id="occ"><button class="on" data-o="all">All</button><button data-o="bday">Birthday</button><button data-o="love">Love</button><button data-o="thanks">Thank you</button><button data-o="sym">Sympathy</button><button data-o="just">Just because</button></div>
+    <div class="shop" id="grid"></div>
+  </div>
+</section>
+
+<div id="subscribe" class="sub reveal">
+  <div class="ph"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3H301t0xiNbigfM8Pw2kMDdGfDE/513e538f-04ae-4d69-998b-0346624d017c.webp" alt="Seasonal arrangement in a ceramic vase on a dining table" loading="lazy"></div>
+  <div class="bd">
+    <p class="eyebrow">Subscriptions</p>
+    <h2 class="serif">Fresh flowers,<br><span class="it">on repeat.</span></h2>
+    <p class="l">A new seasonal arrangement on your table, on your schedule. Skip or pause any week from your phone.</p>
+    <div class="seg" id="freq"><button class="on" data-f="1" data-d="0.15">Weekly</button><button data-f="2" data-d="0.1">Every 2 weeks</button><button data-f="4" data-d="0">Monthly</button></div>
+    <div class="sizes" id="sizes"><button data-p="55"><b>Petite</b><small>Bedside, desk</small></button><button class="on" data-p="85"><b>Classic</b><small>Kitchen, entry</small></button><button data-p="140"><b>Grand</b><small>Statement piece</small></button></div>
+    <div class="subtot"><div><small id="subL">Per delivery, billed weekly</small><span class="n" id="subP">$72</span><span class="save" id="subS">Save 15%</span></div><button class="btn btn-light" id="subGo">Start my subscription</button></div>
+  </div>
+</div>
+
+<section id="delivery">
+  <div class="wrap zip">
+    <div class="ph reveal"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3H301t0xiNbigfM8Pw2kMDdGfDE/39b371cc-b980-47c6-9d4e-19df254c0fc6.webp" alt="A wrapped bouquet left on a sunny Miami doorstep" loading="lazy"></div>
+    <div class="reveal">
+      <p class="eyebrow">Delivery</p>
+      <h2 class="serif">At their door<br>by <span class="it">this afternoon.</span></h2>
+      <p>Order before 2 pm and we deliver the same day, 12 to 6 pm. You'll get a photo of your bouquet before it leaves the studio.</p>
+      <form class="zf" id="zf"><input id="zipIn" inputmode="numeric" maxlength="5" placeholder="Enter a ZIP code" aria-label="ZIP code"><button class="btn btn-moss" type="submit">Check</button></form>
+      <div class="zres" id="zres"></div>
+      <div class="zones"><span>Brickell</span><span>Wynwood</span><span>Design District</span><span>Coral Gables</span><span>Coconut Grove</span><span>Miami Beach</span><span>Key Biscayne</span></div>
+    </div>
+  </div>
+</section>
+
+<div id="events" class="events reveal">
+  <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3H301t0xiNbigfM8Pw2kMDdGfDE/d5fc0f5c-1b72-4d30-99a2-62e4048d9ef1.webp" alt="Floral arch of roses and orchids at a waterfront wedding ceremony at sunset" loading="lazy">
+  <div class="bd">
+    <p class="eyebrow">Weddings &amp; events</p>
+    <h2 class="serif">The part of the photos <span class="it">everyone saves.</span></h2>
+    <p>Arches, tablescapes and installations for weddings, launches and dinners. Tell us the date and we'll send a mood board within two days.</p>
+    <form class="ef" id="ef" onsubmit="return false"><input placeholder="Your name" required><input type="date" aria-label="Event date"><select aria-label="Event type"><option>Wedding</option><option>Brand event</option><option>Private dinner</option><option>Other</option></select><select aria-label="Guest count"><option>Under 50 guests</option><option>50 to 150 guests</option><option>150+ guests</option></select></form>
+    <button class="btn btn-light" id="efGo">Get my mood board &rarr;</button>
+    <div class="stats"><div><b>300+</b>Events dressed</div><div><b>48 hr</b>Mood board turnaround</div></div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="head reveal"><div><p class="eyebrow">How it works</p><h2 class="serif" style="margin-top:14px">Made today, <span class="it">not shipped.</span></h2></div></div>
+    <div class="how">
+      <div class="reveal"><b>1. You choose</b><p>Pick by occasion or let us design something in your budget.</p></div>
+      <div class="reveal"><b>2. We build it</b><p>Hand-tied in the studio from flowers that came in this morning.</p></div>
+      <div class="reveal"><b>3. We deliver</b><p>A photo before it leaves, a text when it lands.</p></div>
+    </div>
+  </div>
+  <div class="bigname" aria-hidden="true">Verb<i class="it">e</i>na</div>
+</section>
+<footer><span>&copy; 2026 Verbena Flower Studio. A concept site by <a href="/" style="text-decoration:underline">Siteline</a>.</span><span>Orders on this site are a demo.</span></footer>
+<div class="mbar"><a href="#shop" class="btn btn-moss" id="mCta">Send flowers today</a></div>
+
+<div class="modal" id="modal"><div class="mc" role="dialog" aria-modal="true" aria-labelledby="mT">
+  <div style="display:flex;justify-content:space-between;align-items:start;gap:10px"><h3 id="mT"></h3><button id="mX" aria-label="Close" style="font-size:26px;line-height:1">&times;</button></div>
+  <p class="pr" id="mD"></p>
+  <label>Size</label><div class="opts" id="mSize"><button data-a="0" class="on">Original</button><button data-a="25">Deluxe +$25</button><button data-a="55">Lush +$55</button></div>
+  <label>Delivery</label><div class="opts" id="mDay"></div>
+  <label>Card message</label><textarea id="mMsg" maxlength="160" placeholder="Happy birthday! Love, us"></textarea>
+  <div class="foot"><b id="mP"></b><button class="btn btn-moss" id="mGo">Send it</button></div>
+  <p style="font-size:12px;color:var(--mute);margin-top:12px">Concept site by Siteline. Orders here are a demo.</p>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const IMG='https://d2ol7oe51mr4n9.cloudfront.net/user_3H301t0xiNbigfM8Pw2kMDdGfDE/';
+const P=[
+ {n:'The Little River',p:95,o:['bday','love','just'],img:'28e1c6c2-c868-47d6-8bfc-b688a3e94458',pos:'50% 40%',b:'Bestseller',d:'Garden roses, ranunculus, anthurium'},
+ {n:'Front Step',p:78,o:['bday','thanks','just'],img:'39b371cc-b980-47c6-9d4e-19df254c0fc6',pos:'70% 60%',b:'Bright',d:'Hibiscus tones, bird of paradise'},
+ {n:'Sunday Table',p:120,o:['thanks','sym','love'],img:'513e538f-04ae-4d69-998b-0346624d017c',pos:'45% 55%',b:'Vase included',d:'Coral roses, lisianthus, grasses'},
+ {n:'Kraft & Ribbon',p:68,o:['love','just','bday'],img:'fb5c41bf-3548-48a1-8e5c-0711b6b50d36',pos:'62% 40%',b:'Under $70',d:'Red and blush roses, eucalyptus'},
+ {n:'Quiet Garden',p:110,o:['sym','thanks'],img:'28e1c6c2-c868-47d6-8bfc-b688a3e94458',pos:'30% 85%',b:'Soft palette',d:'White anthurium, jasmine, greens'},
+ {n:'Studio Bucket',p:165,o:['love','bday','just'],img:'bd860506-8e8e-4617-80cf-5cb1721f8361',pos:'14% 55%',b:'Statement',d:'An armful of everything in season'}
+];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+$('#grid').innerHTML=P.map((x,i)=>`<div class="p reveal" data-o="${x.o.join(' ')}"><div class="ph"><img src="${IMG+x.img}.webp" style="object-position:${x.pos}" alt="${x.n} bouquet" loading="lazy"><span class="badge">${x.b}</span><button class="quick" data-i="${i}">Send today</button></div><div class="row"><h3>${x.n}</h3><span class="pr">$${x.p}</span></div><small>${x.d}</small></div>`).join('');
+$('#occ').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#occ button').forEach(x=>x.classList.toggle('on',x===b));const o=b.dataset.o;$$('.p').forEach(p=>p.classList.toggle('hide',o!=='all'&&!p.dataset.o.split(' ').includes(o)))});
+// countdown to 2pm
+function cut(){const n=new Date(),c=new Date(n);c.setHours(14,0,0,0);const day=n.getDay();let same=n<c&&day!==0;let ms=c-n;if(!same){const t=new Date(n);t.setDate(t.getDate()+(day===6?2:1));t.setHours(14,0,0,0);ms=t-n}const h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4),s=Math.floor(ms%6e4/1e3),f=v=>String(v).padStart(2,'0'),str=`${f(h)}:${f(m)}:${f(s)}`;$('#cdS').textContent=str;$('#cdH').textContent=str;if(!same){$('#strip').innerHTML=`Same-day cutoff has passed. Order in <b id="cdS">${str}</b> for delivery tomorrow`;$('#cdL').textContent='until the next same-day cutoff'}return same}
+let SAME=cut();setInterval(()=>{SAME=cut()},1000);
+// nav
+const nav=$('#nav');addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>innerHeight*.6),{passive:true});
+// modal
+let cur=null,add=0,dayIdx=0;
+function days(){const n=new Date(),out=[];for(let i=0;out.length<3;i++){const d=new Date(n);d.setDate(n.getDate()+i);if(d.getDay()===0)continue;if(i===0&&!SAME)continue;out.push(i===0?'Today':i===1?'Tomorrow':d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}))}return out}
+function openM(i){cur=P[i];add=0;dayIdx=0;$('#mT').textContent=cur.n;$('#mD').textContent=cur.d;$$('#mSize button').forEach((b,k)=>b.classList.toggle('on',k===0));$('#mDay').innerHTML=days().map((d,k)=>`<button class="${k?'':'on'}">${d}</button>`).join('');mp();$('#modal').classList.add('on')}
+function mp(){$('#mP').textContent='$'+(cur.p+add)}
+$('#grid').addEventListener('click',e=>{const b=e.target.closest('.quick');if(b)openM(+b.dataset.i)});
+$('#mSize').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#mSize button').forEach(x=>x.classList.toggle('on',x===b));add=+b.dataset.a;mp()});
+$('#mDay').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#mDay button').forEach(x=>x.classList.toggle('on',x===b))});
+const closeM=()=>$('#modal').classList.remove('on');$('#mX').onclick=closeM;$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeM()});
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),3600)}
+$('#mGo').onclick=()=>{const d=$('#mDay .on').textContent;closeM();toast(cur.n+' is booked for '+d.toLowerCase()+'. (Demo order)')};
+// subscription
+function sub(){const base=+$('#sizes .on').dataset.p,f=$('#freq .on'),d=+f.dataset.d;$('#subP').textContent='$'+Math.round(base*(1-d));$('#subS').style.display=d?'inline-block':'none';$('#subS').textContent='Save '+Math.round(d*100)+'%';$('#subL').textContent='Per delivery, '+f.textContent.toLowerCase()}
+['#freq','#sizes'].forEach(id=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$(id+' button').forEach(x=>x.classList.toggle('on',x===b));sub()}));sub();
+$('#subGo').onclick=()=>toast('Subscription started. First delivery this week. (Demo)');
+// zip
+const ZIPS={'33127':'Wynwood','33137':'Design District','33138':'Little River','33150':'Little River','33131':'Brickell','33129':'Brickell','33130':'Brickell','33132':'Downtown','33133':'Coconut Grove','33134':'Coral Gables','33146':'Coral Gables','33139':'Miami Beach','33140':'Miami Beach','33141':'North Beach','33149':'Key Biscayne','33135':'Little Havana','33145':'Shenandoah','33136':'Overtown','33128':'Downtown'};
+$('#zf').addEventListener('submit',e=>{e.preventDefault();const z=$('#zipIn').value.trim();const r=$('#zres');if(!/^\d{5}$/.test(z)){r.textContent='Enter a 5 digit ZIP code.';return}r.innerHTML=ZIPS[z]?`<b>Yes, ${ZIPS[z]} gets same-day delivery.</b> Free on orders over $90.`:z.startsWith('33')?`<b>We deliver there next-day.</b> $18 delivery, or call the studio for a rush.`:`That's outside our area, but we can ship a dried arrangement anywhere in Florida.`});
+$('#efGo').onclick=()=>toast('Thanks! Your mood board is on the way within 48 hours. (Demo)');
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});$$('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

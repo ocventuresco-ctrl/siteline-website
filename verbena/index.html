@@ -55,14 +55,14 @@ nav.solid .cta{background:var(--moss);color:var(--bg);border-color:var(--moss)}
 .hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08);animation:settle 2.6s cubic-bezier(.2,.7,.2,1) forwards}
 @keyframes settle{to{transform:scale(1)}}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(18,28,22,.78),rgba(18,28,22,.1) 55%,rgba(18,28,22,.35))}
-.hero .in{position:relative;z-index:1;padding:0 var(--pad) clamp(40px,6vw,80px);width:100%;display:grid;grid-template-columns:1.3fr .7fr;gap:30px;align-items:end}
+.hero .hin{position:relative;z-index:1;padding:0 var(--pad) clamp(40px,6vw,80px);width:100%;display:grid;grid-template-columns:1.3fr .7fr;gap:30px;align-items:end}
 .hero h1{font-size:clamp(54px,9.4vw,150px)}
 .hero p{max-width:400px;font-size:18px;opacity:.9;margin-bottom:26px}
 .hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
 .cd{background:rgba(255,255,255,.12);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.22);border-radius:var(--r);padding:18px 20px;font-variant-numeric:tabular-nums}
 .cd .t{font-family:var(--serif);font-size:44px;line-height:1;letter-spacing:.01em}
 .cd small{display:block;font-size:13px;opacity:.8;margin-top:6px}
-@media(max-width:860px){.hero .in{grid-template-columns:1fr}}
+@media(max-width:860px){.hero .hin{grid-template-columns:1fr}}
 
 .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
 .head h2{font-size:clamp(42px,6.2vw,92px)}
@@ -125,9 +125,11 @@ nav.solid .cta{background:var(--moss);color:var(--bg);border-color:var(--moss)}
 .events h2{font-size:clamp(40px,5.6vw,84px);margin:14px 0 16px}
 .events p{opacity:.85;margin-bottom:24px}
 .events .eyebrow{color:rgba(255,255,255,.7)}
-.ef{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.ef{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
 .ef input,.ef select{height:50px;border-radius:14px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;padding:0 16px;backdrop-filter:blur(6px)}
 .ef input::placeholder{color:rgba(255,255,255,.6)}
+@media(max-width:560px){.ef{grid-template-columns:1fr}}
+.ef input,.ef select{min-width:0;width:100%}
 .ef option{color:var(--ink)}
 .stats{display:flex;gap:30px;margin-top:22px;font-size:13px;opacity:.85;flex-wrap:wrap}
 .stats b{display:block;font-family:var(--serif);font-size:30px;font-weight:420}
@@ -153,8 +155,8 @@ footer{padding:28px var(--pad) 40px;display:flex;justify-content:space-between;g
 .mc textarea{width:100%;border-radius:14px;border:1px solid var(--line);background:var(--card);padding:12px 14px;resize:none;height:80px}
 .mc .foot{display:flex;justify-content:space-between;align-items:center;margin-top:22px;gap:12px}
 .mc .foot b{font-family:var(--serif);font-size:34px;font-weight:420}
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--moss);color:var(--bg);padding:14px 22px;border-radius:999px;font-size:14px;z-index:100;transition:transform .45s cubic-bezier(.2,.8,.2,1);max-width:92vw;text-align:center}
-.toast.on{transform:translate(-50%,0)}
+.toast{opacity:0;position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--moss);color:var(--bg);padding:14px 22px;border-radius:999px;font-size:14px;z-index:100;transition:transform .45s cubic-bezier(.2,.8,.2,1);max-width:92vw;text-align:center}
+.toast.on{transform:translate(-50%,0);opacity:1}
 .mbar{display:none}
 @media(max-width:860px){.mbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:60}.mbar .btn{flex:1;box-shadow:0 10px 30px -10px rgba(0,0,0,.4)}body{padding-bottom:76px}}
 </style>
@@ -169,7 +171,7 @@ footer{padding:28px var(--pad) 40px;display:flex;justify-content:space-between;g
 
 <header class="hero">
   <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3H301t0xiNbigfM8Pw2kMDdGfDE/bd860506-8e8e-4617-80cf-5cb1721f8361.webp" alt="Verbena flower studio with buckets of roses, anthurium and palm fronds in afternoon light">
-  <div class="in">
+  <div class="hin">
     <div class="reveal">
       <p class="eyebrow" style="color:rgba(255,255,255,.75);margin-bottom:16px">Flower studio &middot; Little River, Miami</p>
       <h1 class="serif">Flowers that<br>say it <span class="it">for you.</span></h1>

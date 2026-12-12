@@ -168,8 +168,8 @@ footer{padding:28px var(--pad) 40px;display:flex;justify-content:space-between;g
 .df{padding:20px 24px 26px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
 .df select{height:48px;border-radius:14px;border:1px solid var(--line);background:var(--card);padding:0 14px}
 .df .sum{display:flex;justify-content:space-between;font-size:18px}
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--ink);color:var(--bg);padding:14px 22px;border-radius:999px;font-size:14px;z-index:100;transition:transform .45s cubic-bezier(.2,.8,.2,1);max-width:92vw;text-align:center}
-.toast.on{transform:translate(-50%,0)}
+.toast{opacity:0;position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--ink);color:var(--bg);padding:14px 22px;border-radius:999px;font-size:14px;z-index:100;transition:transform .45s cubic-bezier(.2,.8,.2,1);max-width:92vw;text-align:center}
+.toast.on{transform:translate(-50%,0);opacity:1}
 .mbar{display:none}
 @media(max-width:860px){.mbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:60;gap:8px}.mbar .btn{flex:1;height:50px;box-shadow:0 10px 30px -10px rgba(0,0,0,.35)}body{padding-bottom:76px}}
 </style>

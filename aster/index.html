@@ -17,7 +17,7 @@
 --serif:'Cormorant Garamond',ui-serif,serif;--sans:'DM Sans Variable','DM Sans',system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
-body{font:16px/1.6 var(--sans);color:var(--ink);background:#FBF7F1;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{font:16px/1.6 var(--sans);color:#2A1F1A;background:#FBF7F1;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}img{display:block;max-width:100%}
 .serif{font-family:var(--serif);font-weight:400;line-height:.95;letter-spacing:-.01em}
 .it{font-style:italic}
@@ -27,9 +27,9 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;backgroun
 .hero{position:relative;height:100vh;height:100svh;min-height:640px;overflow:hidden;color:var(--ink);transition:color .9s}
 .bg{position:absolute;inset:0;transition:opacity 1s}
 .bg.b0{background:radial-gradient(120% 90% at 60% 45%,var(--c1),var(--c2))}
-.word{position:absolute;left:50%;top:50%;transform:translate(-50%,-56%);font-family:var(--serif);font-style:italic;font-size:clamp(120px,22vw,380px);line-height:1;white-space:nowrap;color:transparent;-webkit-text-stroke:1.5px currentColor;opacity:.28;pointer-events:none;transition:opacity .6s,transform 1s cubic-bezier(.2,.7,.2,1);z-index:1}
+.word{position:absolute;left:50%;top:50%;transform:translate(-50%,-56%);font-family:var(--serif);font-style:italic;font-size:clamp(120px,22vw,380px);line-height:1;white-space:nowrap;color:currentColor;opacity:.09;pointer-events:none;transition:opacity .6s,transform 1s cubic-bezier(.2,.7,.2,1);z-index:1}
 .word.out{opacity:0;transform:translate(-50%,-50%) scale(.96)}
-canvas#petals{position:absolute;inset:0;z-index:4;pointer-events:none}
+canvas#petals{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
 nav{position:absolute;inset:0 0 auto 0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:22px var(--pad)}
 .logo{font-family:var(--serif);font-size:30px;font-weight:500;letter-spacing:.01em}
 .logo i{font-style:italic;opacity:.8}
@@ -180,10 +180,10 @@ $('#bars').innerHTML=B.map((b,i)=>`<i data-i="${i}"><b></b></i>`).join('');
 $('#grid').innerHTML=B.map((b,i)=>`<div class="card" style="background:linear-gradient(160deg,${b.c1},${b.c2});color:${b.ink}"><div class="ph"><img src="${IMG+b.img}.webp" alt="${b.name} bouquet" loading="lazy"></div><h3>${b.name}</h3><div class="row"><span>$${b.p}</span><button class="add" data-i="${i}">Send it</button></div></div>`).join('');
 const imgs=$$('#bq img');
 function setTheme(b,i){
-  const r=document.documentElement.style;r.setProperty('--ink',b.ink);r.setProperty('--acc',b.acc);
+  const r=document.getElementById('hero').style;r.setProperty('--ink',b.ink);r.setProperty('--acc',b.acc);
   const a=$('#bg0'),c=$('#bg1');const front=a.style.opacity==='0'?a:c,back=front===a?c:a;
   front.style.background=`radial-gradient(120% 90% at 60% 45%,${b.c1},${b.c2})`;front.style.opacity=1;back.style.opacity=0;
-  r.setProperty('--c1',b.c1);
+  r.setProperty('--c1',b.c1);r.setProperty('--c2',b.c2);
 }
 function go(i,user){
   const prev=cur;cur=(i+B.length)%B.length;const b=B[cur];

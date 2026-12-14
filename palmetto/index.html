@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Palmetto Cleaning Co. | Home cleaning in Miami, priced in 30 seconds</title>
+<meta name="description" content="Concept site by Siteline. Regular, deep and move-out cleaning across Miami with an instant price, real-time booking and a 72-hour re-clean guarantee.">
+<link rel="icon" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F0E7;--card:#FFFDF8;--ink:#0E1B33;--ink2:#1B2A47;--mute:#5E6577;--line:rgba(14,27,51,.12);--y:#F7C531;--y2:#FFE27A;--r:22px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:400 16px/1.6 'DM Sans',sans-serif;color:var(--ink);background:var(--bg);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,.num{font-family:'Inter Tight',sans-serif;letter-spacing:-.03em;line-height:1.02}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{width:min(1240px,92vw);margin:0 auto}
+.mk{background:linear-gradient(transparent 58%,var(--y) 58%,var(--y) 92%,transparent 92%);padding:0 .08em}
+.eyebrow{font:600 12px/1 'DM Sans';letter-spacing:.16em;text-transform:uppercase;color:var(--mute);display:flex;align-items:center;gap:10px}
+.eyebrow:before{content:"";width:22px;height:2px;background:var(--y)}
+.btn{display:inline-flex;align-items:center;gap:10px;font:600 15px/1 'DM Sans';padding:16px 22px;border-radius:999px;transition:transform .25s,box-shadow .25s,background .25s}
+.btn:hover{transform:translateY(-2px)}
+.b-ink{background:var(--ink);color:#fff;box-shadow:0 10px 24px -10px rgba(14,27,51,.6)}
+.b-y{background:var(--y);color:var(--ink);box-shadow:0 10px 24px -12px rgba(200,150,0,.8)}
+.b-line{border:1.5px solid var(--ink)}
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,box-shadow .3s}
+nav.s{background:rgba(244,240,231,.86);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.nv{display:flex;align-items:center;justify-content:space-between;height:74px}
+.logo{display:flex;align-items:center;gap:9px;font:800 22px/1 'Inter Tight';letter-spacing:-.04em}
+.logo i{width:30px;height:30px;border-radius:9px;background:var(--ink);display:grid;place-items:center}
+.logo i svg{width:18px;height:18px}
+.nl{display:flex;gap:28px;font-size:14px;font-weight:500;color:var(--ink2)}
+.nl a:hover{color:#000}
+.nr{display:flex;align-items:center;gap:16px;font-size:14px;font-weight:600}
+.nr .btn{padding:12px 18px;font-size:14px}
+@media(max-width:900px){.nl,.nr .ph{display:none}}
+/* hero */
+.hero{padding:126px 0 56px;position:relative}
+.hg{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.rate{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--mute);margin-bottom:22px;background:var(--card);border:1px solid var(--line);padding:8px 14px 8px 10px;border-radius:999px}
+.rate b{color:var(--ink)}
+.stars{color:#E9A800;letter-spacing:1px}
+.hero h1{font-size:clamp(46px,6.6vw,92px);font-weight:800}
+.hero p.lead{font-size:clamp(17px,1.5vw,19px);color:var(--mute);max-width:520px;margin:26px 0 32px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.ticks{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px;margin-top:34px;font-size:14px;color:var(--ink2);max-width:500px}
+.ticks span{display:flex;gap:9px;align-items:center}
+.ticks span:before{content:"";flex:none;width:18px;height:18px;border-radius:6px;background:var(--y) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230E1B33' stroke-width='3.2'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/12px no-repeat}
+.hv{position:relative;aspect-ratio:1/1.02}
+.photo{position:absolute;inset:4% 6% 6% 0;border-radius:32px;overflow:hidden;box-shadow:0 40px 80px -40px rgba(14,27,51,.5)}
+.photo img{width:100%;height:100%;object-fit:cover;transform:scale(1.08)}
+.chip{position:absolute;background:var(--card);border-radius:18px;padding:14px 16px;box-shadow:0 20px 40px -20px rgba(14,27,51,.45);font-size:13px;display:flex;gap:12px;align-items:center;z-index:3}
+.chip .dot{width:38px;height:38px;border-radius:12px;background:var(--y);display:grid;place-items:center;font:800 15px 'Inter Tight'}
+.chip b{display:block;font-size:14px}
+.chip small{color:var(--mute)}
+.c1{left:-6%;bottom:14%}
+.c2{right:0;top:-1%}
+.live{width:8px;height:8px;border-radius:50%;background:#1FBF6A;box-shadow:0 0 0 4px rgba(31,191,106,.2);animation:pl 1.6s infinite}
+@keyframes pl{50%{box-shadow:0 0 0 8px rgba(31,191,106,0)}}
+.fl{position:absolute;pointer-events:none;z-index:4;will-change:transform;filter:drop-shadow(0 30px 30px rgba(14,27,51,.22))}
+.fl img{width:100%;display:block}
+.bottle{width:min(23%,170px);right:-2%;bottom:-6%}
+@media(max-width:900px){.hg{grid-template-columns:1fr;gap:40px}.hv{max-width:560px;width:100%;margin:0 auto}.c1{left:0}.bottle{right:2%}}
+/* stats */
+.stats{background:var(--ink);color:#fff;padding:34px 0}
+.sg{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.sg div{display:flex;flex-direction:column;gap:6px;padding-left:18px;border-left:2px solid var(--y)}
+.sg .num{font-size:clamp(32px,3.6vw,46px);font-weight:800;color:var(--y)}
+.sg small{color:rgba(255,255,255,.7);font-size:13px;line-height:1.4}
+@media(max-width:760px){.sg{grid-template-columns:1fr 1fr}}
+/* sections */
+section.pad{padding:clamp(80px,10vw,130px) 0;position:relative}
+.sh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:46px}
+.sh h2{font-size:clamp(38px,5vw,66px);font-weight:800;max-width:720px;margin-top:16px}
+.sh p{max-width:380px;color:var(--mute)}
+/* quote */
+.qg{display:grid;grid-template-columns:1.35fr 1fr;gap:22px;align-items:start}
+.qf{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:30px;box-shadow:0 30px 60px -45px rgba(14,27,51,.5)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:28px}
+.steps button{text-align:left;font-size:13px;font-weight:600;color:var(--mute);padding-top:12px;border-top:3px solid var(--line);transition:.3s}
+.steps button.on,.steps button.done{color:var(--ink);border-color:var(--y)}
+.pane{display:none}.pane.on{display:block;animation:fi .45s ease}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}}
+.lbl{font:600 14px 'DM Sans';margin:22px 0 10px;display:flex;justify-content:space-between}
+.lbl:first-child{margin-top:0}
+.lbl em{font-style:normal;font-weight:500;color:var(--mute);font-size:13px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.opt{text-align:left;padding:14px 16px;border-radius:16px;border:1.5px solid var(--line);background:#fff;transition:.25s}
+.opt b{display:block;font:700 15px 'Inter Tight';letter-spacing:-.01em}
+.opt small{color:var(--mute);font-size:12.5px}
+.opt:hover{border-color:var(--ink)}
+.opt.on{background:var(--y);border-color:var(--y);box-shadow:0 10px 20px -14px rgba(200,150,0,.9)}
+.opt.on small{color:var(--ink2)}
+.cnt{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ctr{display:flex;align-items:center;justify-content:space-between;padding:10px 10px 10px 16px;border:1.5px solid var(--line);border-radius:16px;background:#fff;font-weight:600;font-size:14px}
+.ctr div{display:flex;align-items:center;gap:12px}
+.ctr button{width:34px;height:34px;border-radius:10px;background:var(--bg);font-size:18px;font-weight:600;transition:.2s}
+.ctr button:hover{background:var(--y)}
+.ctr span{font:800 18px 'Inter Tight';min-width:16px;text-align:center}
+.adds{display:flex;flex-wrap:wrap;gap:8px}
+.add{padding:10px 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-size:13.5px;font-weight:500;transition:.2s}
+.add.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.day{padding:12px 4px;border-radius:14px;border:1.5px solid var(--line);background:#fff;text-align:center;font-size:12px;color:var(--mute);transition:.2s}
+.day b{display:block;font:800 20px 'Inter Tight';color:var(--ink)}
+.day.on{background:var(--y);border-color:var(--y);color:var(--ink)}
+.day.full{opacity:.4;pointer-events:none;text-decoration:line-through}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.slot{padding:12px 6px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-size:13.5px;font-weight:600;transition:.2s}
+.slot.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.slot.gone{opacity:.35;pointer-events:none}
+.fld{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fld input{width:100%;font:500 15px 'DM Sans';padding:15px 16px;border-radius:14px;border:1.5px solid var(--line);background:#fff;color:var(--ink);outline:none;transition:.2s}
+.fld input:focus{border-color:var(--ink)}
+.fld .w{grid-column:1/-1}
+.nxt{display:flex;justify-content:space-between;align-items:center;margin-top:28px;gap:12px}
+.nxt .back{font-size:14px;font-weight:600;color:var(--mute)}
+.ok{text-align:center;padding:30px 10px}
+.ok .big{width:72px;height:72px;border-radius:22px;background:var(--y);display:grid;place-items:center;margin:0 auto 20px}
+.ok h3{font-size:32px;font-weight:800;margin-bottom:10px}
+.ok p{color:var(--mute);max-width:380px;margin:0 auto}
+.pc{position:sticky;top:96px;background:var(--ink);color:#fff;border-radius:28px;padding:30px;overflow:hidden}
+.pc:after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:radial-gradient(var(--y),transparent 70%);opacity:.14;right:-90px;top:-90px}
+.pc .eyebrow{color:var(--y2)}
+.pc .eyebrow:before{background:var(--y2)}
+.price{display:flex;align-items:flex-end;gap:10px;margin:18px 0 4px}
+.price .num{font-size:74px;font-weight:800;line-height:.9}
+.price s{color:rgba(255,255,255,.45);font-size:18px;margin-bottom:8px}
+.pc .per{color:rgba(255,255,255,.65);font-size:14px}
+.bd{margin:24px 0;padding:18px 0;border-top:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12);display:grid;gap:10px;font-size:14px}
+.bd div{display:flex;justify-content:space-between;color:rgba(255,255,255,.78)}
+.bd div b{color:#fff;font-weight:600}
+.bd .sv b{color:var(--y)}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.meta div{background:rgba(255,255,255,.06);border-radius:16px;padding:14px}
+.meta b{display:block;font:800 22px 'Inter Tight'}
+.meta small{color:rgba(255,255,255,.6);font-size:12.5px}
+.pc .btn{width:100%;justify-content:center;margin-top:20px}
+.sponge{width:150px;right:-20px;top:-10px}
+@media(max-width:980px){.qg{grid-template-columns:1fr}.pc{position:relative;top:0}.sponge{display:none}}
+@media(max-width:560px){.qf,.pc{padding:22px}.days{grid-template-columns:repeat(4,1fr)}.slots{grid-template-columns:1fr 1fr}.fld{grid-template-columns:1fr}}
+/* packages */
+.pk{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pkc{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:28px;display:flex;flex-direction:column;gap:12px;transition:transform .35s,box-shadow .35s}
+.pkc:hover{transform:translateY(-6px);box-shadow:0 30px 50px -35px rgba(14,27,51,.5)}
+.pkc.hot{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pkc .tag{align-self:flex-start;font:600 12px 'DM Sans';padding:6px 10px;border-radius:999px;background:var(--y);color:var(--ink)}
+.pkc h3{font-size:28px;font-weight:800}
+.pkc .from{font-size:14px;color:var(--mute)}.pkc.hot .from{color:rgba(255,255,255,.65)}
+.pkc .from b{font:800 34px 'Inter Tight';color:var(--ink);letter-spacing:-.03em}.pkc.hot .from b{color:var(--y)}
+.pkc ul{list-style:none;display:grid;gap:9px;font-size:14.5px;margin:8px 0 10px}
+.pkc li{display:flex;gap:10px}
+.pkc li:before{content:"";flex:none;margin-top:8px;width:6px;height:6px;border-radius:50%;background:var(--y)}
+.pkc .btn{margin-top:auto;justify-content:center}
+.gtee{margin-top:18px;display:flex;gap:18px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px 24px;max-width:620px}
+.seal{flex:none;width:64px;height:64px;border-radius:50%;background:var(--y);display:grid;place-items:center;font:800 22px/1 'Inter Tight';box-shadow:inset 0 0 0 5px var(--card),inset 0 0 0 7px var(--y)}
+.gtee b{font:700 17px 'Inter Tight'}
+.gtee p{font-size:14px;color:var(--mute)}
+.bucket{width:190px;right:3%;top:40px}
+@media(max-width:900px){.pk{grid-template-columns:1fr}.bucket{display:none}}
+/* compare */
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cmpi{display:grid;grid-template-columns:auto 1fr;gap:18px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px}
+.cmpi .n{font:800 15px 'Inter Tight';width:40px;height:40px;border-radius:12px;background:var(--ink);color:var(--y);display:grid;place-items:center}
+.cmpi h4{font-size:20px;font-weight:700;margin-bottom:6px}
+.cmpi p{font-size:14.5px;color:var(--mute)}
+.cmpi .vs{display:inline-block;margin-top:10px;font-size:12.5px;font-weight:600;color:#B4472F;background:rgba(180,71,47,.08);padding:5px 10px;border-radius:999px}
+@media(max-width:760px){.cmp{grid-template-columns:1fr}}
+/* how */
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
+.hw{padding:30px;border-radius:26px;background:var(--ink);color:#fff;position:relative;overflow:hidden;min-height:250px;display:flex;flex-direction:column}
+.hw:before{counter-increment:s;content:"0" counter(s);font:800 90px/1 'Inter Tight';color:rgba(247,197,49,.16);position:absolute;right:16px;top:10px}
+.hw .ic{width:48px;height:48px;border-radius:14px;background:var(--y);display:grid;place-items:center;margin-bottom:auto}
+.hw h4{font-size:23px;font-weight:700;margin:26px 0 8px}
+.hw p{color:rgba(255,255,255,.7);font-size:14.5px}
+.cloths{width:170px;left:-40px;bottom:-60px}
+@media(max-width:900px){.how{grid-template-columns:1fr}.cloths{display:none}}
+/* reviews */
+.rv{overflow:hidden;mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.rt{display:flex;gap:16px;width:max-content;animation:mq 60s linear infinite}
+.rv:hover .rt{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.rc{width:340px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.rc p{font-size:15px}
+.rc .who{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mute);margin-top:auto}
+.rc .who i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:700 13px 'Inter Tight';font-style:normal;color:var(--ink);background:var(--y2)}
+.rc .who b{color:var(--ink);display:block;font-size:14px}
+/* areas */
+.areas{display:flex;flex-wrap:wrap;gap:10px}
+.areas span{padding:12px 18px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-weight:500;font-size:15px;transition:.2s}
+.areas span:hover{background:var(--y);border-color:var(--y)}
+.zip{display:flex;gap:10px;margin-top:26px;max-width:480px}
+.zip input{flex:1;font:500 16px 'DM Sans';padding:15px 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);outline:none}
+.zr{margin-top:12px;font-size:14px;font-weight:600;min-height:22px}
+/* faq */
+.fq{max-width:860px;margin:0 auto}
+.fi{border-bottom:1px solid var(--line)}
+.fi button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;text-align:left;padding:24px 0;font:700 19px 'Inter Tight';letter-spacing:-.01em}
+.fi button i{flex:none;width:34px;height:34px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;transition:transform .3s,background .3s;font-style:normal;font-size:20px}
+.fi.on button i{transform:rotate(45deg);background:var(--y);border-color:var(--y)}
+.fa{max-height:0;overflow:hidden;transition:max-height .4s ease;color:var(--mute)}
+.fa p{padding:0 0 24px;max-width:700px}
+/* end */
+.end{background:var(--ink);color:#fff;padding:110px 0 40px;position:relative;overflow:hidden;border-radius:40px 40px 0 0}
+.eg{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:30px;padding-bottom:80px;border-bottom:1px solid rgba(255,255,255,.12)}
+.end h2{font-size:clamp(44px,6.4vw,90px);font-weight:800;max-width:780px}
+.end h2 em{font-style:normal;color:var(--y)}
+.bub{position:absolute;border-radius:50%;border:1.5px solid rgba(255,255,255,.18);animation:up linear infinite}
+@keyframes up{from{transform:translateY(0)}to{transform:translateY(-700px)}}
+.ft{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px;padding-top:50px;font-size:14px;color:rgba(255,255,255,.7)}
+.ft h5{font:600 12px 'DM Sans';letter-spacing:.14em;text-transform:uppercase;color:var(--y);margin-bottom:14px}
+.ft a{display:block;margin-bottom:8px}.ft a:hover{color:#fff}
+.ft .logo{color:#fff;margin-bottom:14px}
+.ft .logo i{background:var(--y)}
+.cr{margin-top:46px;font-size:12.5px;color:rgba(255,255,255,.45);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+.cr a{text-decoration:underline}
+@media(max-width:760px){.ft{grid-template-columns:1fr 1fr}}
+/* mobile bar */
+.mb{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;display:none;gap:8px;transform:translateY(130%);transition:transform .4s}
+.mb.show{transform:none}
+.mb a{flex:1;justify-content:center}
+@media(max-width:760px){.mb{display:flex}}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.vis{opacity:1;transform:none}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);background:var(--ink);color:#fff;padding:14px 20px;border-radius:999px;font-size:14px;font-weight:500;z-index:80;transition:transform .4s;white-space:nowrap}
+.toast.on{transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+
+<nav id="nav"><div class="wrap nv">
+  <a href="#" class="logo"><i><svg viewBox="0 0 24 24" fill="none" stroke="#F7C531" stroke-width="2.2" stroke-linecap="round"><path d="M12 21V10"/><path d="M12 10c-1-3-4-5-8-5 1 3 4 5 8 5z"/><path d="M12 10c1-3 4-5 8-5-1 3-4 5-8 5z"/><path d="M12 13c-2-1.5-5-2-7.5-1"/><path d="M12 13c2-1.5 5-2 7.5-1"/></svg></i>palmetto</a>
+  <div class="nl"><a href="#price">Home cleans</a><a href="#packages">Move-out cleans</a><a href="#compare">Why us</a><a href="#areas">Areas</a><a href="#faq">FAQ</a></div>
+  <div class="nr"><a class="ph" href="#price">(305) 555-0148</a><a href="#price" class="btn b-y">Get my price</a></div>
+</div></nav>
+
+<header class="hero"><div class="wrap hg">
+  <div>
+    <div class="rate reveal"><span class="stars">★★★★★</span><span><b>4.9</b> from 1,200+ Google reviews</span></div>
+    <h1 class="reveal">Home and move-out cleaning, <span class="mk">priced in 30 seconds.</span></h1>
+    <p class="lead reveal">Pick your bedrooms and bathrooms, see the exact price, and book a time. The same two vetted cleaners every visit, supplies included, and a 72-hour re-clean if anything's missed.</p>
+    <div class="cta reveal"><a href="#price" class="btn b-ink">See my price <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="#packages" class="btn b-line">Moving out? See move-out cleans</a></div>
+    <div class="ticks reveal"><span>Background-checked, insured crews</span><span>Supplies and equipment included</span><span>72-hour re-clean guarantee</span><span>No lock-in, skip or pause anytime</span></div>
+  </div>
+  <div class="hv reveal">
+    <div class="photo"><img id="hph" src="https://d2ol7oe51mr4n9.cloudfront.net/user_3H301t0xiNbigfM8Pw2kMDdGfDE/3ce2a493-d5f9-488f-9099-9848cd7e086f.webp" alt="Sunlit spotless Miami kitchen after a Palmetto clean"></div>
+    <div class="chip c2"><span class="live"></span><div><b>Next opening: tomorrow, 9:00am</b><small>Brickell · Coral Gables · Miami Beach</small></div></div>
+    <div class="chip c1"><span class="dot">2h</span><div><b>2 cleaners · 2 bed / 2 bath</b><small>Regular clean, every 2 weeks · $152</small></div></div>
+    <div class="fl bottle" data-par="0.18" data-rot="8"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3H301t0xiNbigfM8Pw2kMDdGfDE/30da0d35-ea8d-4afb-a030-5d9155f3eea9.webp" alt=""></div>
+  </div>
+</div></header>
+
+<div class="stats"><div class="wrap sg">
+  <div><span class="num" data-to="2340">0</span><small>homes cleaned in the last 12 months</small></div>
+  <div><span class="num" data-to="97" data-suf="%">0</span><small>of first-time clients book again</small></div>
+  <div><span class="num" data-to="14">0</span><small>cleaners, all vetted, trained and insured</small></div>
+  <div><span class="num" data-to="9" data-suf=" yrs">0</span><small>cleaning Miami homes, family-run</small></div>
+</div></div>
+
+<section class="pad" id="price"><div class="wrap" style="position:relative">
+      <div class="fl sponge" data-par="-0.12" data-rot="-10"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3H301t0xiNbigfM8Pw2kMDdGfDE/f00d972a-1e12-4832-ac57-7b4861361830.webp" alt=""></div>
+
+  <div class="sh reveal"><div><p class="eyebrow">Price and book</p><h2>Your exact price, then pick a time.</h2></div><p>No "starting from", no call-back for a quote. What you see is what you pay, and it updates as you go.</p></div>
+  <div class="qg">
+    <div class="qf reveal">
+      <div class="steps"><button class="on" data-go="0">1. Your home</button><button data-go="1">2. Date and time</button><button data-go="2">3. Details</button></div>
+
+      <div class="pane on" id="p0">
+        <div class="lbl">Type of clean</div>
+        <div class="opts" id="type">
+          <button class="opt on" data-v="reg"><b>Regular</b><small>Keeps it fresh</small></button>
+          <button class="opt" data-v="deep"><b>Deep</b><small>Baseboards to grout</small></button>
+          <button class="opt" data-v="move"><b>Move-out</b><small>Deposit-ready</small></button>
+        </div>
+        <div class="lbl">Size of home</div>
+        <div class="cnt">
+          <div class="ctr">Bedrooms<div><button data-c="bed" data-d="-1" aria-label="Fewer bedrooms">−</button><span id="bed">2</span><button data-c="bed" data-d="1" aria-label="More bedrooms">+</button></div></div>
+          <div class="ctr">Bathrooms<div><button data-c="bath" data-d="-1" aria-label="Fewer bathrooms">−</button><span id="bath">2</span><button data-c="bath" data-d="1" aria-label="More bathrooms">+</button></div></div>
+        </div>
+        <div id="freqw"><div class="lbl">How often? <em>Regular cleans only</em></div>
+        <div class="opts" id="freq">
+          <button class="opt" data-v="0.8"><b>Weekly</b><small>Save 20%</small></button>
+          <button class="opt on" data-v="0.85"><b>Every 2 weeks</b><small>Save 15%</small></button>
+          <button class="opt" data-v="0.9"><b>Monthly</b><small>Save 10%</small></button>
+          <button class="opt" data-v="1"><b>Just once</b><small>Full price</small></button>
+        </div></div>
+        <div class="lbl">Add-ons <em>Optional</em></div>
+        <div class="adds" id="adds">
+          <button class="add" data-p="35" data-n="Inside oven">Inside oven +$35</button>
+          <button class="add" data-p="30" data-n="Inside fridge">Inside fridge +$30</button>
+          <button class="add" data-p="45" data-n="Interior windows">Interior windows +$45</button>
+          <button class="add" data-p="25" data-n="Laundry and folding">Laundry and folding +$25</button>
+          <button class="add" data-p="20" data-n="Pet hair treatment">Pet hair +$20</button>
+        </div>
+        <div class="nxt"><span></span><button class="btn b-ink" data-go="1">Pick a time →</button></div>
+      </div>
+
+      <div class="pane" id="p1">
+        <div class="lbl">Choose a day <em id="mon"></em></div>
+        <div class="days" id="days"></div>
+        <div class="lbl">Arrival window</div>
+        <div class="slots" id="slots"></div>
+        <div class="nxt"><button class="back" data-go="0">← Back</button><button class="btn b-ink" data-go="2">Your details →</button></div>
+      </div>
+
+      <div class="pane" id="p2">
+        <form id="bk" class="fld" novalidate>
+          <input placeholder="Full name" required>
+          <input placeholder="Mobile" type="tel" required>
+          <input class="w" placeholder="Address, unit and gate code" required>
+          <input class="w" placeholder="Anything we should know? (pets, parking, focus areas)">
+        </form>
+        <div class="nxt"><button class="back" data-go="1">← Back</button><button class="btn b-y" id="conf">Confirm booking</button></div>
+      </div>
+
+      <div class="pane" id="p3"><div class="ok">
+        <div class="big"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0E1B33" stroke-width="2.6"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+        <h3>You're booked.</h3>
+        <p id="okt">We'll text you a confirmation now and your cleaners' names the day before. Nothing is charged until the clean is done.</p>
+      </div></div>
+    </div>
+
+    <aside class="pc reveal">
+      <p class="eyebrow" id="pl">Every 2 weeks · Regular clean</p>
+      <div class="price"><span class="num" id="pv">$152</span><s id="pw">$179</s></div>
+      <p class="per" id="pp">per visit, supplies included</p>
+      <div class="bd" id="bd"></div>
+      <div class="meta"><div><b id="hrs">2h 30m</b><small>on site</small></div><div><b id="crew">2</b><small>cleaners, same crew each time</small></div></div>
+      <a href="#price" class="btn b-y" data-go="1" id="pcta">Pick a time →</a>
+    </aside>
+  </div>
+</div></section>
+
+<section class="pad" id="packages" style="padding-top:20px"><div class="wrap" style="position:relative">
+  <div class="fl bucket" data-par="-0.15" data-rot="6"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3H301t0xiNbigfM8Pw2kMDdGfDE/33b723c4-b549-472c-b55f-324769ae9ef6.webp" alt=""></div>
+  <div class="sh reveal"><div><p class="eyebrow">Cleans</p><h2>Three cleans. <span class="mk">One standard.</span></h2></div></div>
+  <div class="pk">
+    <div class="pkc reveal"><h3>Regular clean</h3><p class="from">From <b>$129</b> / visit</p><ul><li>Kitchen counters, sink, stovetop and fronts</li><li>Bathrooms scrubbed and disinfected</li><li>Dusting, floors vacuumed and mopped</li><li>Beds made, trash out, mirrors polished</li></ul><a href="#price" class="btn b-line" data-pick="reg">Price my regular clean</a></div>
+    <div class="pkc hot reveal"><span class="tag">Most booked first visit</span><h3>Deep clean</h3><p class="from">From <b>$249</b></p><ul><li>Everything in a regular clean</li><li>Baseboards, doors, switches and vents</li><li>Grout, shower glass and limescale</li><li>Inside microwave and cabinet fronts</li></ul><a href="#price" class="btn b-y" data-pick="deep">Price my deep clean</a></div>
+    <div class="pkc reveal"><h3>Move-out clean</h3><p class="from">From <b>$329</b></p><ul><li>Inside every cabinet, closet and drawer</li><li>Inside oven, fridge and dishwasher</li><li>Walls spot-cleaned, blinds wiped</li><li>Landlord checklist, signed off with photos</li></ul><a href="#price" class="btn b-line" data-pick="move">Price my move-out clean</a></div>
+  </div>
+  <div class="gtee reveal"><div class="seal">72</div><div><b>The 72-hour re-clean guarantee</b><p>If something's missed, send a photo within 72 hours and we come back and fix it free. For move-outs, we stay on it until your deposit inspection passes.</p></div></div>
+</div></section>
+
+<section class="pad" id="compare" style="padding-top:30px"><div class="wrap">
+  <div class="sh reveal"><div><p class="eyebrow">Regular clients</p><h2>What you get that the cheap quote doesn't.</h2></div><p>Most cleaning complaints come from the same four shortcuts. Here's what we do instead.</p></div>
+  <div class="cmp">
+    <div class="cmpi reveal"><span class="n">01</span><div><h4>The same two people, every time</h4><p>They learn your home, your preferences and where the dog hides. You get their names before every visit.</p><span class="vs">Cheap quote: whoever is free that day</span></div></div>
+    <div class="cmpi reveal"><span class="n">02</span><div><h4>Employees, not gig workers</h4><p>Background-checked, trained in-house for two weeks, paid hourly and fully insured. If something breaks, it's covered.</p><span class="vs">Cheap quote: unvetted subcontractors</span></div></div>
+    <div class="cmpi reveal"><span class="n">03</span><div><h4>A checklist you can see</h4><p>Every room has a 40-point checklist. You get it back after each visit with photos of the finished rooms.</p><span class="vs">Cheap quote: "we'll do our best"</span></div></div>
+    <div class="cmpi reveal"><span class="n">04</span><div><h4>The price is the price</h4><p>No surprise "extra dirty" fees at the door. Your quote is locked when you book.</p><span class="vs">Cheap quote: price changes on arrival</span></div></div>
+  </div>
+</div></section>
+
+<section class="pad" style="padding-top:30px"><div class="wrap" style="position:relative">
+  <div class="sh reveal"><div><p class="eyebrow">How it works</p><h2>Booked in a minute. Clean by lunch.</h2></div></div>
+  <div class="how">
+    <div class="hw reveal"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E1B33" stroke-width="2.2"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h4"/></svg></span><h4>Get your price</h4><p>Tell us your bedrooms, bathrooms and type of clean. Your exact price shows instantly.</p></div>
+    <div class="hw reveal"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E1B33" stroke-width="2.2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><h4>Pick a time</h4><p>See real openings for the next week, including same-week slots, and book in one tap.</p></div>
+    <div class="hw reveal"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E1B33" stroke-width="2.2"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg></span><h4>Come home to clean</h4><p>Your crew arrives in the window, sends photos when done, and you pay after the clean.</p></div>
+    <div class="fl cloths" data-par="0.12" data-rot="-6"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3H301t0xiNbigfM8Pw2kMDdGfDE/e6bb80fe-62b5-49e0-b272-4035b36f0700.webp" alt=""></div>
+  </div>
+</div></section>
+
+<section class="pad" style="padding-top:20px">
+  <div class="wrap sh reveal"><div><p class="eyebrow">Reviews</p><h2>1,200+ five-star reviews. <span class="mk">Here are a few.</span></h2></div></div>
+  <div class="rv"><div class="rt" id="rt"></div></div>
+</section>
+
+<section class="pad" id="areas" style="padding-top:20px"><div class="wrap">
+  <div class="sh reveal"><div><p class="eyebrow">Where we clean</p><h2>All over Miami-Dade.</h2></div><p>Check your ZIP to see the next opening near you.</p></div>
+  <div class="areas reveal"><span>Brickell</span><span>Downtown</span><span>Edgewater</span><span>Wynwood</span><span>Coral Gables</span><span>Coconut Grove</span><span>South Miami</span><span>Pinecrest</span><span>Kendall</span><span>Doral</span><span>Miami Beach</span><span>Bal Harbour</span><span>Aventura</span><span>Key Biscayne</span></div>
+  <div class="zip reveal"><input id="zin" inputmode="numeric" maxlength="5" placeholder="Enter your ZIP code"><button class="btn b-ink" id="zgo">Check</button></div>
+  <div class="zr" id="zr"></div>
+</div></section>
+
+<section class="pad" id="faq" style="padding-top:20px"><div class="wrap">
+  <div class="sh reveal" style="justify-content:center;text-align:center"><div><p class="eyebrow" style="justify-content:center">FAQ</p><h2>Good questions.</h2></div></div>
+  <div class="fq reveal" id="fq"></div>
+</div></section>
+
+<footer class="end" id="end">
+  <div class="wrap">
+    <div class="eg"><h2>Your price is <em>30 seconds</em> away.</h2><div class="cta"><a href="#price" class="btn b-y">See my price</a><a href="#price" class="btn" style="border:1.5px solid rgba(255,255,255,.3)">(305) 555-0148</a></div></div>
+    <div class="ft">
+      <div><a href="#" class="logo"><i><svg viewBox="0 0 24 24" fill="none" stroke="#0E1B33" stroke-width="2.2" stroke-linecap="round" width="18" height="18"><path d="M12 21V10"/><path d="M12 10c-1-3-4-5-8-5 1 3 4 5 8 5z"/><path d="M12 10c1-3 4-5 8-5-1 3-4 5-8 5z"/></svg></i>palmetto</a><p>Family-run home cleaning across Miami-Dade since 2017.<br>Mon to Sat, 7am to 6pm.</p></div>
+      <div><h5>Homes</h5><a href="#price">Regular cleans</a><a href="#price">Deep cleans</a><a href="#price">Move-out cleans</a><a href="#price">Airbnb turnovers</a></div>
+      <div><h5>Company</h5><a href="#compare">Why Palmetto</a><a href="#areas">Service areas</a><a href="#faq">FAQ</a><a href="#packages">Our guarantee</a></div>
+      <div><h5>Contact</h5><a href="#price">(305) 555-0148</a><a href="#price">hello@palmettoclean.co</a><a href="#areas">Brickell, Miami FL</a></div>
+    </div>
+    <div class="cr"><span>© 2026 Palmetto Cleaning Co. A fictional brand.</span><span>Concept site designed by <a href="https://madebysiteline.com" target="_blank" rel="noopener">Siteline</a></span></div>
+  </div>
+</footer>
+
+<div class="mb" id="mb"><a href="#price" class="btn b-ink">(305) 555-0148</a><a href="#price" class="btn b-y">Get my price</a></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const nav=$('#nav'),mb=$('#mb');
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),{threshold:.12});
+$$('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)});
+/* count up */
+const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;co.unobserve(e.target);const el=e.target,to=+el.dataset.to,suf=el.dataset.suf||'',t0=performance.now();
+ const f=t=>{const p=Math.min(1,(t-t0)/1600),v=Math.round(to*(1-Math.pow(1-p,3)));el.textContent=v.toLocaleString()+suf;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}),{threshold:.5});
+$$('[data-to]').forEach(e=>co.observe(e));
+/* parallax floaters */
+const fls=$$('.fl'),hph=$('#hph');let mx=0,my=0;
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+function loop(){const vh=innerHeight;
+ fls.forEach((f,i)=>{const r=f.parentElement.getBoundingClientRect(),c=(r.top+r.height/2-vh/2);const k=+f.dataset.par,rot=+f.dataset.rot;
+  const t=performance.now()/1000;f.style.transform=`translate3d(${mx*18*(i%2?-1:1)}px,${c*k+Math.sin(t*1.2+i)*8+my*14}px,0) rotate(${rot+c*0.012*(i%2?-1:1)+Math.sin(t+i)*2}deg)`});
+ const hr=hph.getBoundingClientRect();hph.style.transform=`scale(1.08) translateY(${(hr.top)*-0.06}px)`;
+ requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+addEventListener('scroll',()=>{nav.classList.toggle('s',scrollY>20);const end=$('#end').getBoundingClientRect().top<innerHeight;mb.classList.toggle('show',scrollY>500&&!end)},{passive:true});
+/* quote */
+const S={type:'reg',bed:2,bath:2,freq:.85,adds:[],day:null,slot:null};
+const base={reg:{b:79,bed:22,bath:28,h:.9},deep:{b:169,bed:36,bath:48,h:1.7},move:{b:219,bed:44,bath:56,h:2.1}};
+const names={reg:'Regular clean',deep:'Deep clean',move:'Move-out clean'};
+const fq={'0.8':'Weekly','0.85':'Every 2 weeks','0.9':'Monthly','1':'One-time'};
+const money=n=>'$'+Math.round(n).toLocaleString();
+function calc(){const b=base[S.type];const core=b.b+b.bed*S.bed+b.bath*S.bath;const add=S.adds.reduce((a,x)=>a+x.p,0);
+ const f=S.type==='reg'?S.freq:1;const full=core+add,tot=core*f+add,save=full-tot;
+ $('#pv').textContent=money(tot);$('#pw').textContent=save>0?money(full):'';
+ $('#pl').textContent=(S.type==='reg'?fq[S.freq]:'One-time')+' · '+names[S.type];
+ $('#pp').textContent=S.type==='reg'&&S.freq<1?'per visit, supplies included':'one visit, supplies included';
+ let rows=`<div><span>${names[S.type]}, ${S.bed} bed / ${S.bath} bath</span><b>${money(core)}</b></div>`;
+ S.adds.forEach(a=>rows+=`<div><span>${a.n}</span><b>+${money(a.p)}</b></div>`);
+ if(save>0)rows+=`<div class="sv"><span>${fq[S.freq]} saving</span><b>−${money(save)}</b></div>`;
+ $('#bd').innerHTML=rows;
+ const mins=Math.round((b.h*60+S.bed*25+S.bath*30+S.adds.length*20)/15)*15;const crew=mins>240?3:2;const on=Math.round(mins/crew*1.6/15)*15;
+ $('#hrs').textContent=Math.floor(on/60)+'h'+(on%60?' '+on%60+'m':'');$('#crew').textContent=crew;
+ $('#freqw').style.display=S.type==='reg'?'':'none';}
+function single(id,key,num){$$('#'+id+' .opt').forEach(b=>b.onclick=()=>{$$('#'+id+' .opt').forEach(x=>x.classList.remove('on'));b.classList.add('on');S[key]=num?+b.dataset.v:b.dataset.v;calc()})}
+single('type','type');single('freq','freq',1);
+$$('[data-c]').forEach(b=>b.onclick=()=>{const k=b.dataset.c;S[k]=Math.max(1,Math.min(6,S[k]+ +b.dataset.d));$('#'+k).textContent=S[k];calc()});
+$$('#adds .add').forEach(b=>b.onclick=()=>{b.classList.toggle('on');S.adds=$$('#adds .add.on').map(x=>({p:+x.dataset.p,n:x.dataset.n}));calc()});
+$$('[data-pick]').forEach(a=>a.addEventListener('click',()=>{const v=a.dataset.pick;$$('#type .opt').forEach(o=>o.classList.toggle('on',o.dataset.v===v));S.type=v;calc();go(0)}));
+/* days and slots */
+const dn=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],mn=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const today=new Date();const dd=$('#days');
+for(let i=1;i<=7;i++){const d=new Date(today);d.setDate(d.getDate()+i);const b=document.createElement('button');b.className='day'+(d.getDay()===0?' full':'');b.innerHTML=`${dn[d.getDay()]}<b>${d.getDate()}</b>`;b.dataset.l=`${dn[d.getDay()]}, ${mn[d.getMonth()]} ${d.getDate()}`;b.dataset.i=i;dd.appendChild(b)}
+$('#mon').textContent=mn[today.getMonth()]+' '+today.getFullYear();
+const slotT=['8:00am','9:00am','10:30am','12:00pm','1:30pm','3:00pm','4:30pm','6:00pm'];
+function slots(seed){$('#slots').innerHTML=slotT.map((t,j)=>`<button class="slot${(seed*7+j*3)%5===0?' gone':''}">${t}</button>`).join('');
+ $$('#slots .slot').forEach(s=>s.onclick=()=>{$$('#slots .slot').forEach(x=>x.classList.remove('on'));s.classList.add('on');S.slot=s.textContent})}
+$$('#days .day').forEach(b=>b.onclick=()=>{$$('#days .day').forEach(x=>x.classList.remove('on'));b.classList.add('on');S.day=b.dataset.l;S.slot=null;slots(+b.dataset.i)});
+const first=$('#days .day:not(.full)');first.classList.add('on');S.day=first.dataset.l;slots(+first.dataset.i);
+/* steps */
+let cur=0;const pcta=$('#pcta');
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2600)}
+function go(n){if(n===2&&!S.slot){toast('Pick an arrival window first');n=1}
+ cur=n;$$('.pane').forEach((p,i)=>p.classList.toggle('on',i===n));$$('.steps button').forEach((b,i)=>{b.classList.toggle('on',i===n);b.classList.toggle('done',i<n)});
+ pcta.textContent=n===0?'Pick a time →':n===1?'Your details →':'Confirm booking';pcta.dataset.go=n===0?1:n===1?2:'c'}
+$$('[data-go]').forEach(b=>b.addEventListener('click',e=>{const g=b.dataset.go;if(g==='c'){e.preventDefault();confirmB();return}
+ if(b.closest('.pc')){e.preventDefault();$('#price').scrollIntoView({behavior:'smooth'})}go(+g)}));
+function confirmB(){const ins=$$('#bk input[required]');const bad=ins.filter(i=>!i.value.trim());if(bad.length){bad[0].focus();toast('Add your name, mobile and address');return}
+ $$('.pane').forEach(p=>p.classList.remove('on'));$('#p3').classList.add('on');$$('.steps button').forEach(b=>{b.classList.remove('on');b.classList.add('done')});
+ $('#okt').textContent=`${names[S.type]} on ${S.day}, arriving ${S.slot}. We'll text you a confirmation now and your cleaners' names the day before. Nothing is charged until the clean is done.`;
+ pcta.textContent='Booked ✓';pcta.dataset.go='x'}
+$('#conf').onclick=confirmB;
+calc();
+/* reviews */
+const R=[["Same two ladies every other Friday for a year now. They know exactly how I like the kitchen. Worth every dollar.","Daniela R.","Brickell"],["Move-out clean got my full deposit back. The landlord literally said it looked better than when I moved in.","Marcus T.","Coral Gables"],["Booked at 11pm, price was right there, no phone tag. They showed up at 9 sharp the next morning.","Priya S.","Edgewater"],["They missed the inside of the microwave, I sent a photo and they came back the same afternoon. That's the whole reason I stay.","Jordan K.","Miami Beach"],["Two dogs, one cat, white couch. They're the only ones who've ever gotten the fur out properly.","Alexa M.","Pinecrest"],["The photo checklist after each clean is genius. I check it from the office and know it's done.","Chris W.","Downtown"],["Deep clean before my parents visited. Grout looks brand new. Booking monthly now.","Sofia L.","Kendall"]];
+const card=r=>`<div class="rc"><span class="stars">★★★★★</span><p>${r[0]}</p><div class="who"><i>${r[1][0]}</i><div><b>${r[1]}</b>${r[2]}</div></div></div>`;
+$('#rt').innerHTML=(R.map(card).join('')).repeat(2);
+/* zip */
+const Z={'33131':'Brickell','33130':'Brickell','33129':'Brickell','33132':'Downtown','33137':'Edgewater','33127':'Wynwood','33134':'Coral Gables','33146':'Coral Gables','33133':'Coconut Grove','33143':'South Miami','33156':'Pinecrest','33176':'Kendall','33178':'Doral','33166':'Doral','33139':'Miami Beach','33140':'Miami Beach','33141':'Miami Beach','33154':'Bal Harbour','33180':'Aventura','33149':'Key Biscayne'};
+function zc(){const v=$('#zin').value.trim(),r=$('#zr');if(!/^\d{5}$/.test(v)){r.style.color='#B4472F';r.textContent='Enter a 5-digit ZIP code';return}
+ if(Z[v]){r.style.color='#127a45';r.textContent=`Yes, we clean in ${Z[v]}. Next opening: tomorrow, 9:00am.`}else if(v.startsWith('331')||v.startsWith('330')){r.style.color='#0E1B33';r.textContent="We're in your area on Tuesdays and Thursdays. Get your price to see openings."}else{r.style.color='#B4472F';r.textContent="We don't cover that ZIP yet, but we're expanding. Leave your number and we'll text you."}}
+$('#zgo').onclick=zc;$('#zin').addEventListener('keydown',e=>{if(e.key==='Enter')zc()});
+/* faq */
+const F=[["Do I need to be home?","No. Most clients leave a key, a lockbox or a door code. Your crew texts when they arrive and when they leave, with photos."],["What's included in the price?","Labor, all supplies and equipment, and travel within Miami-Dade. The price you see when you book is what you pay."],["Is the move-out clean guaranteed?","Yes. We follow the standard landlord checklist and if your inspection flags anything we cleaned, we come back and fix it free."],["Do you clean with pets in the house?","Of course. Tell us about them when you book and we'll bring pet-safe products and lint rollers for the furniture."],["How do I pay?","Your card is saved at booking but only charged after the clean is done. Tips are optional and go 100% to your crew."],["Can I skip or cancel?","Skip, pause or reschedule anytime from your text link. Cancel more than 24 hours ahead and there's no fee."]];
+$('#fq').innerHTML=F.map(f=>`<div class="fi"><button>${f[0]}<i>+</i></button><div class="fa"><p>${f[1]}</p></div></div>`).join('');
+$$('.fi button').forEach(b=>b.onclick=()=>{const it=b.parentElement,a=it.querySelector('.fa'),open=it.classList.contains('on');
+ $$('.fi').forEach(x=>{x.classList.remove('on');x.querySelector('.fa').style.maxHeight=0});
+ if(!open){it.classList.add('on');a.style.maxHeight=a.scrollHeight+'px'}});
+/* bubbles */
+const end=$('#end');for(let i=0;i<14;i++){const b=document.createElement('span');b.className='bub';const s=8+Math.random()*34;b.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*100}%;bottom:-${s+20}px;animation-duration:${9+Math.random()*12}s;animation-delay:-${Math.random()*14}s`;end.appendChild(b)}
+</script>
+</body>
+</html>

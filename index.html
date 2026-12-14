@@ -1508,7 +1508,7 @@ if (!mobile && matchMedia('(hover: hover)').matches) {
   const go = i => { i = Math.max(0, Math.min(cards.length - 1, i)); tr.scrollTo({left: cards[i].offsetLeft - pad(), behavior: 'smooth'}); };
   const cur = () => { let b = 0, d = 1e9; cards.forEach((c, i) => { const x = Math.abs(c.offsetLeft - pad() - tr.scrollLeft); if (x < d) { d = x; b = i; } }); return b; };
   const sync = () => { const i = cur(), end = tr.scrollLeft >= tr.scrollWidth - tr.clientWidth - 4; const k = end ? cards.length - 1 : i;
-    tabs.forEach((t, j) => t.classList.toggle('on', j === k)); ct.textContent = '0' + (k + 1) + ' / 0' + cards.length; prev.disabled = tr.scrollLeft < 4; next.disabled = end; };
+    tabs.forEach((t, j) => t.classList.toggle('on', j === k)); ct.textContent = String(k + 1).padStart(2, '0') + ' / ' + String(cards.length).padStart(2, '0'); prev.disabled = tr.scrollLeft < 4; next.disabled = end; };
   tabs.forEach((t, i) => t.addEventListener('click', () => go(i)));
   prev.addEventListener('click', () => go(cur() - 1)); next.addEventListener('click', () => go(cur() + 1));
   tr.addEventListener('scroll', () => requestAnimationFrame(sync), {passive: true}); addEventListener('resize', sync); sync();

@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Halcyon Motor Club | Exotic car rentals in Miami, built your way</title>
+<meta name="description" content="Concept site by Siteline. Walk the showroom in 3D, spin any car, change the paint, wheels, calipers, tint and stance, then book a drive in Miami.">
+<link rel="icon" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,800;1,900&display=swap" rel="stylesheet">
+<style>
+:root{--red:#E3261C;--red2:#FF4A3D;--bg:#0A0A0C;--bg2:#121216;--ink:#F3F1EC;--mute:#8C8C94;--line:rgba(255,255,255,.1);--lt:#F1F0EC;--lt2:#FFFFFF;--dk:#0E0E11;--dm:#6E6E76;--dl:rgba(14,14,17,.1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 15px/1.55 'Inter Tight',system-ui,sans-serif;color:var(--ink);background:var(--bg);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+.wrap{width:min(1280px,92vw);margin:0 auto}
+.num{font-variant-numeric:tabular-nums}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:14px;line-height:1;padding:13px 20px;border-radius:999px;transition:transform .2s,background .2s,box-shadow .2s,color .2s;white-space:nowrap}
+.btn:hover{transform:translateY(-1px)}
+.b-red{background:var(--red);color:#fff;box-shadow:0 10px 24px -12px rgba(227,38,28,.9)}
+.b-red:hover{background:var(--red2)}
+.b-wh{background:#fff;color:var(--dk)}
+.b-dk{background:var(--dk);color:#fff}
+.b-ln{border:1px solid rgba(255,255,255,.28);color:#fff}
+.b-ln:hover{background:rgba(255,255,255,.08)}
+.sm{padding:10px 15px;font-size:13px}
+
+/* ---------- stage ---------- */
+#gl{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;display:block;z-index:0;touch-action:pan-y;outline:none}
+body.detail #gl{touch-action:none}
+
+/* ---------- loader ---------- */
+#loader{position:fixed;inset:0;z-index:100;background:#07070A;display:grid;place-items:center;transition:opacity .8s,visibility .8s}
+#loader.done{opacity:0;visibility:hidden}
+.ld{width:min(420px,80vw);text-align:center}
+.ld .wm{font-size:clamp(40px,7vw,64px)}
+.ld p{color:var(--mute);font-size:13px;margin:18px 0 26px;letter-spacing:.02em}
+.bar{display:flex;align-items:center;gap:14px}
+.bar i{flex:1;height:3px;background:rgba(255,255,255,.1);border-radius:3px;overflow:hidden}
+.bar i b{display:block;height:100%;width:0;background:var(--red);transition:width .3s}
+.bar span{font-weight:700;font-size:14px;width:44px;text-align:right}
+.ld .cars{display:flex;justify-content:center;gap:10px;margin-top:26px;color:#3a3a42;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+
+/* ---------- nav ---------- */
+.wm{font-weight:900;font-style:italic;letter-spacing:-.05em;line-height:1;display:inline-flex;align-items:baseline}
+.wm em{color:var(--red);font-style:italic}
+nav{position:fixed;top:0;left:0;right:0;z-index:40;transition:background .35s,color .35s,box-shadow .35s}
+.nv{display:flex;align-items:center;justify-content:space-between;height:70px;gap:20px}
+nav .wm{font-size:26px}
+.nl{display:flex;gap:4px;font-size:14px;font-weight:500}
+.nl a{padding:8px 13px;border-radius:999px;color:rgba(255,255,255,.7);transition:background .2s,color .2s}
+.nl a:hover,.nl a.on{color:#fff;background:rgba(255,255,255,.08)}
+.nr{display:flex;gap:10px;align-items:center}
+.nr .ph{font-size:13px;color:rgba(255,255,255,.7);font-weight:500}
+nav.s{background:rgba(10,10,12,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+body.detail nav{background:rgba(241,240,236,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--dk);box-shadow:0 1px 0 var(--dl)}
+body.detail .nl a{color:#55555c}
+body.detail .nl a:hover,body.detail .nl a.on{color:var(--dk);background:rgba(0,0,0,.05)}
+body.detail .nr .ph{color:#55555c}
+@media(max-width:980px){.nl,.nr .ph{display:none}}
+
+/* ---------- hero / showroom ---------- */
+.hero{position:relative;height:100vh;height:100dvh;min-height:620px;pointer-events:none;z-index:2}
+.hero>*{pointer-events:auto}
+.ht{position:absolute;left:4vw;top:112px;max-width:520px}
+.eb{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);display:flex;align-items:center;gap:10px}
+.eb:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px rgba(227,38,28,.2)}
+.ht h1{font-size:clamp(34px,4.4vw,64px);font-weight:800;letter-spacing:-.045em;line-height:.98;margin-top:16px}
+.ht h1 span{color:var(--mute)}
+.card{position:absolute;left:4vw;bottom:5vh;width:360px;background:rgba(14,14,18,.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:20px;padding:20px 20px 18px;transition:opacity .35s,transform .35s}
+.card.sw{opacity:0;transform:translateY(8px)}
+.ct{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);font-weight:500}
+.ct b{color:var(--red);font-weight:700}
+.card h2{font-size:30px;font-weight:800;letter-spacing:-.04em;line-height:1;margin:10px 0 8px}
+.card p{font-size:13px;color:#A9A9B1;line-height:1.45;min-height:38px}
+.st{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:8px;margin:16px 0;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.st b{display:block;font-size:18px;font-weight:700;letter-spacing:-.03em}
+.st small{font-size:11px;color:var(--mute)}
+.ca{display:flex;gap:8px;flex-wrap:wrap}
+.bays{position:absolute;right:4vw;bottom:5vh;display:flex;align-items:center;gap:6px;background:rgba(14,14,18,.7);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px;padding:6px}
+.bays button{height:38px;min-width:38px;border-radius:999px;font-weight:700;font-size:13px;color:rgba(255,255,255,.55);transition:all .2s;padding:0 10px}
+.bays button.on{background:#fff;color:var(--dk)}
+.bays button:hover:not(.on){color:#fff}
+.bays .ar{font-size:16px;color:#fff;background:rgba(255,255,255,.08)}
+.hint{position:absolute;left:50%;bottom:calc(5vh + 14px);transform:translateX(-50%);font-size:12px;color:var(--mute);display:flex;gap:8px;align-items:center;pointer-events:none}
+.hint kbd{border:1px solid var(--line);border-radius:6px;padding:2px 6px;font:600 11px 'Inter Tight';color:#bbb}
+@media(max-width:1100px){.hint{display:none}}
+@media(max-width:760px){
+ .ht{top:92px;left:5vw;right:5vw}
+ .ht h1{font-size:34px}
+ .card{left:4vw;right:4vw;width:auto;bottom:82px;padding:16px}
+ .card h2{font-size:24px}
+ .card p{display:none}
+ .card .ct>span:last-child{display:none}
+ .ca a.b-ln{display:none}
+ .card{bottom:72px}
+ .st{margin:12px 0;padding:10px 0}
+ .st b{font-size:16px}
+ .bays{right:auto;left:50%;transform:translateX(-50%);bottom:18px}
+ .bays button{height:34px;min-width:34px;font-size:12px}
+}
+
+/* ---------- sections ---------- */
+main{position:relative;z-index:3;background:var(--bg)}
+section.sec{padding:120px 0;border-top:1px solid var(--line)}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:48px;flex-wrap:wrap}
+.sh h2{font-size:clamp(34px,4.4vw,60px);font-weight:800;letter-spacing:-.045em;line-height:1;margin-top:14px;max-width:760px}
+.sh h2 span{color:var(--mute)}
+.sh p{max-width:380px;color:#A9A9B1}
+.line{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.lc{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px;transition:border-color .2s,transform .2s;cursor:pointer;text-align:left}
+.lc:hover{border-color:rgba(255,255,255,.3);transform:translateY(-3px)}
+.lc .n{display:flex;justify-content:space-between;color:var(--mute);font-size:12px;font-weight:600}
+.lc .sw{height:120px;border-radius:12px;position:relative;overflow:hidden}
+.lc .sw img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lc h3{font-size:19px;font-weight:700;letter-spacing:-.03em;line-height:1.1}
+.lc .p{display:flex;justify-content:space-between;font-size:13px;color:#A9A9B1;margin-top:auto}
+.lc .p b{color:#fff}
+@media(max-width:1100px){.line{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.line{grid-template-columns:1fr}}
+.drv{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.dc{border:1px solid var(--line);border-radius:18px;padding:26px 22px;background:linear-gradient(180deg,#141418,#0E0E11);display:flex;flex-direction:column;min-height:300px}
+.dc small{color:var(--red);font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.dc h3{font-size:26px;font-weight:800;letter-spacing:-.04em;margin:10px 0 10px}
+.dc p{color:#A9A9B1;font-size:14px}
+.dc ul{list-style:none;margin:18px 0;font-size:13px;color:#C8C8CF;display:grid;gap:7px}
+.dc li:before{content:"— ";color:var(--mute)}
+.dc .f{margin-top:auto;display:flex;justify-content:space-between;align-items:end;border-top:1px solid var(--line);padding-top:16px;font-size:12px;color:var(--mute)}
+.dc .f b{display:block;color:#fff;font-size:22px;font-weight:700;letter-spacing:-.03em}
+@media(max-width:1000px){.drv{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.drv{grid-template-columns:1fr}}
+.night{position:relative;overflow:hidden;border-radius:28px;padding:80px 60px;background:radial-gradient(120% 90% at 85% 10%,rgba(227,38,28,.55),transparent 55%),radial-gradient(80% 80% at 10% 110%,rgba(80,40,200,.35),transparent 60%),#0D0B10;border:1px solid var(--line)}
+.night h2{font-size:clamp(40px,6vw,92px);font-weight:900;font-style:italic;letter-spacing:-.05em;line-height:.92;margin:16px 0 20px}
+.night p{max-width:520px;color:#D0CED6;font-size:17px}
+.ng{display:flex;gap:40px;margin:36px 0;flex-wrap:wrap}
+.ng b{display:block;font-size:34px;font-weight:800;letter-spacing:-.04em}
+.ng small{color:#B6B3BE;font-size:13px}
+.streaks{position:absolute;inset:0;pointer-events:none;opacity:.55}
+.streaks i{position:absolute;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#ff5040,transparent);animation:st 3.8s linear infinite}
+@keyframes st{from{transform:translateX(-40vw)}to{transform:translateX(120vw)}}
+@media(max-width:700px){.night{padding:56px 26px}}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stp{border-top:2px solid #fff;padding-top:22px}
+.stp b{font-size:13px;color:var(--mute);font-weight:600}
+.stp h3{font-size:26px;font-weight:800;letter-spacing:-.04em;margin:8px 0 10px}
+.stp p{color:#A9A9B1}
+@media(max-width:800px){.steps{grid-template-columns:1fr;gap:34px}}
+.faq{max-width:860px}
+.faq details{border-bottom:1px solid var(--line);padding:22px 0}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;font-size:19px;font-weight:600;letter-spacing:-.02em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";font-weight:400;font-size:24px;line-height:1;color:var(--mute);transition:transform .25s}
+.faq details[open] summary:after{transform:rotate(45deg)}
+.faq p{color:#A9A9B1;margin-top:12px;max-width:700px}
+footer{border-top:1px solid var(--line);padding:90px 0 40px}
+.fb{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;align-items:end}
+.fb h2{font-size:clamp(44px,8vw,128px);font-weight:900;font-style:italic;letter-spacing:-.06em;line-height:.85}
+.fb h2 em{color:var(--red)}
+.fc{display:grid;gap:6px;font-size:15px;color:#C8C8CF}
+.fc a:hover{color:#fff}
+.fm{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:70px;font-size:12px;color:var(--mute)}
+.fm a{text-decoration:underline}
+
+/* ---------- detail / configurator ---------- */
+.det{display:none}
+body.detail .det{display:block}
+body.detail .hero,body.detail main{display:none}
+body.detail{background:var(--lt);overflow:hidden;color:var(--dk)}
+.back{position:fixed;left:24px;top:88px;z-index:20}
+.views{position:fixed;left:24px;bottom:24px;z-index:20}
+.vb{display:inline-flex;gap:2px;background:#fff;border-radius:999px;padding:4px;box-shadow:0 8px 24px -12px rgba(0,0,0,.25)}
+.vb button{padding:9px 14px;border-radius:999px;font-size:13px;font-weight:600;color:#55555c}
+.vb button.on{background:var(--dk);color:#fff}
+.views p{font-size:12px;color:#77777e;margin-top:10px;padding-left:6px}
+.pick{position:fixed;left:50%;top:90px;transform:translateX(-50%) translateY(-8px);z-index:20;background:var(--dk);color:#fff;font-size:13px;font-weight:600;padding:9px 14px;border-radius:999px;opacity:0;transition:all .25s;pointer-events:none}
+.pick.on{opacity:1;transform:translateX(-50%)}
+.panel{position:fixed;right:0;top:70px;bottom:0;width:420px;z-index:20;background:#fff;border-left:1px solid var(--dl);overflow-y:auto;overscroll-behavior:contain;padding:26px 24px 120px;scrollbar-width:thin}
+.panel .ct{color:var(--dm)}
+.panel h2{font-size:32px;font-weight:800;letter-spacing:-.045em;line-height:1;margin:8px 0}
+.panel>p{color:var(--dm);font-size:14px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0}
+.chips span{font-size:12px;font-weight:600;border:1px solid var(--dl);border-radius:8px;padding:6px 9px;color:#3a3a40}
+.sel{width:100%;border:1px solid var(--dl);border-radius:12px;padding:12px 40px 12px 14px;font-weight:600;font-size:14px;appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230E0E11' stroke-width='2.4'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 14px center/16px no-repeat;cursor:pointer;color:var(--dk)}
+.lab{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--dm);margin:26px 0 10px;display:flex;justify-content:space-between}
+.buy{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bx{border:1px solid var(--dl);border-radius:14px;padding:14px}
+.bx small{font-size:12px;color:var(--dm);display:block}
+.bx b{display:block;font-size:24px;font-weight:800;letter-spacing:-.04em;margin:4px 0 2px}
+.bx span{font-size:11px;color:var(--dm);display:block;margin-bottom:12px}
+.bx.hl{border-color:var(--red);background:#FFF6F5}
+.dg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dg button{border:1px solid var(--dl);border-radius:12px;padding:12px;text-align:left;transition:all .2s}
+.dg button small{font-size:11px;color:var(--dm);display:block}
+.dg button span{font-size:14px;font-weight:600;display:block}
+.dg button b{font-size:17px;font-weight:800;letter-spacing:-.03em;display:block;margin-top:6px}
+.dg button.on{border-color:var(--red);background:#FFF6F5;box-shadow:inset 0 0 0 1px var(--red)}
+.tabs{display:flex;gap:4px;background:#F1F0EC;border-radius:999px;padding:4px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:1;padding:9px 12px;border-radius:999px;font-size:13px;font-weight:600;color:#55555c;white-space:nowrap}
+.tabs button.on{background:#fff;color:var(--dk);box-shadow:0 2px 8px -2px rgba(0,0,0,.15)}
+.tabs button.fl{animation:fl .7s}
+@keyframes fl{30%{background:var(--red);color:#fff}}
+.opt{margin-top:16px;min-height:150px}
+.og{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.sws{aspect-ratio:1;border-radius:12px;border:1px solid var(--dl);position:relative;transition:transform .15s}
+.sws:hover{transform:scale(1.06)}
+.sws.on:after{content:"";position:absolute;inset:-4px;border-radius:15px;border:2px solid var(--dk)}
+.sws.cu{display:grid;place-items:center;background:conic-gradient(red,yellow,lime,cyan,blue,magenta,red);overflow:hidden}
+.sws.cu input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.sws.cu span{background:#fff;border-radius:50%;width:22px;height:22px;display:grid;place-items:center;font-weight:800;font-size:15px;pointer-events:none}
+.on-name{display:flex;justify-content:space-between;margin-top:12px;font-size:13px}
+.on-name b{font-weight:700}
+.on-name span{color:var(--dm)}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}
+.seg.c3{grid-template-columns:repeat(3,1fr)}
+.seg button{border:1px solid var(--dl);border-radius:10px;padding:10px 6px;font-size:13px;font-weight:600;transition:all .2s}
+.seg button small{display:block;font-size:11px;font-weight:500;color:var(--dm);margin-top:2px}
+.seg button.on{background:var(--dk);color:#fff;border-color:var(--dk)}
+.seg button.on small{color:#bbb}
+.sub{font-size:12px;font-weight:600;color:#3a3a40;margin-top:18px}
+.tot{position:fixed;right:0;bottom:0;width:420px;z-index:21;background:#fff;border-top:1px solid var(--dl);border-left:1px solid var(--dl);padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.tot small{font-size:12px;color:var(--dm);display:block}
+.tot b{font-size:24px;font-weight:800;letter-spacing:-.04em}
+.tot .tb{display:flex;gap:6px}
+.rs{font-size:12px;color:var(--dm);text-decoration:underline;margin-top:14px;display:inline-block}
+@media(max-width:820px){
+ .back{top:82px;left:14px}
+ .back .btn{padding:9px 13px;font-size:12px}
+ .views{left:0;right:0;bottom:auto;top:calc(52dvh - 56px);display:flex;flex-direction:column;align-items:center}
+ .views p{display:none}
+ .vb button{padding:8px 10px;font-size:12px}
+ .panel{top:52dvh;width:100%;border-left:0;border-top:1px solid var(--dl);border-radius:22px 22px 0 0;padding:22px 18px 110px;box-shadow:0 -20px 40px -24px rgba(0,0,0,.25)}
+ .panel h2{font-size:26px}
+ .tot{width:100%;border-left:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+ .tot b{font-size:20px}
+ .pick{top:130px}
+}
+
+/* ---------- modal ---------- */
+.mod{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:rgba(5,5,8,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:all .25s;padding:16px}
+.mod.on{opacity:1;visibility:visible}
+.mb{width:min(460px,100%);background:#fff;color:var(--dk);border-radius:22px;padding:26px;transform:translateY(10px);transition:transform .25s;max-height:92dvh;overflow:auto}
+.mod.on .mb{transform:none}
+.mh{display:flex;justify-content:space-between;align-items:start;gap:10px}
+.mh h3{font-size:24px;font-weight:800;letter-spacing:-.04em;line-height:1.05}
+.mh button{width:34px;height:34px;border-radius:50%;background:#F1F0EC;font-size:18px;flex:none}
+.mb .sum{background:#F6F5F2;border-radius:14px;padding:14px;margin:16px 0;font-size:13px;display:grid;gap:6px}
+.mb .sum div{display:flex;justify-content:space-between;gap:10px}
+.mb .sum div span{color:var(--dm)}
+.mb .sum .t{border-top:1px solid var(--dl);padding-top:8px;margin-top:4px;font-weight:700;font-size:15px}
+.fl2{display:grid;gap:10px}
+.fl2 label{font-size:12px;font-weight:600;color:#3a3a40;display:grid;gap:5px}
+.fl2 input,.fl2 select{border:1px solid var(--dl);border-radius:10px;padding:12px;font-size:15px;color:var(--dk);background:#fff;width:100%}
+.fl2 .r2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mb .ok{text-align:center;padding:16px 0 4px}
+.mb .ok i{width:60px;height:60px;border-radius:50%;background:var(--red);display:grid;place-items:center;margin:0 auto 16px;color:#fff;font-size:28px;font-style:normal}
+.mb .ok p{color:var(--dm);font-size:14px;margin-top:8px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,200%);opacity:0;background:var(--dk);color:#fff;padding:12px 18px;border-radius:999px;font-size:13px;font-weight:600;z-index:95;transition:all .35s}
+.toast.on{transform:translate(-50%,0);opacity:1}
+.sl{position:fixed;left:50%;top:76px;transform:translateX(-50%);z-index:30;font-size:11px;color:var(--mute);background:rgba(0,0,0,.4);padding:4px 10px;border-radius:999px;display:none}
+</style>
+</head>
+<body>
+
+<script>
+/* =========================================================
+   SITE CONFIG — change anything here to rebrand the whole site
+   ========================================================= */
+window.SITE = {
+  brand: ['Halcyon', '.'],          // wordmark text + red accent
+  city: 'Miami',
+  phone: '(305) 555-0148',
+  email: 'drive@halcyonmotor.club',
+  address: '2200 Biscayne Blvd, Miami, FL',
+  floorOpen: 'Open 9am to midnight, 7 days',
+  deposit: 2500,
+  drives: [
+    { id:'half', label:'Half day', name:'Coast run',  mult:.6,  hrs:'4 hours',  route:'Rickenbacker Causeway out to Key Biscayne and back along the water.' },
+    { id:'full', label:'Full day', name:'Keys run',   mult:1,   hrs:'10 hours', route:'Down the Overseas Highway to Islamorada, lunch on the water, back by sunset.' },
+    { id:'wknd', label:'Three days', name:'The weekend', mult:2.6, hrs:'Fri to Sun', route:'Yours from Friday noon to Sunday night. Key West, Palm Beach, or nowhere at all.' },
+    { id:'track',label:'Track day', name:'Homestead', mult:2.1, hrs:'6 laps x 4', route:'Lapping sessions at Homestead-Miami with an instructor riding along.' }
+  ],
+  paints: [
+    ['Rosso Corsa','#C1121F'],['Giallo Modena','#F2B705'],['Bianco Avus','#EDEDE8'],['Nero Daytona','#121214'],
+    ['Blu Tour','#1C3F94'],['Verde Mantis','#5DBB2F'],['Arancio','#F06C1E'],['Grigio Silverstone','#7D8187'],
+    ['Viola Hong Kong','#5B2A86'],['Azzurro','#7FB2D9'],['Rosa Pastel','#E8A9B6']
+  ],
+  finishes: [ ['Gloss',0,'Factory'], ['Metallic',900,'Flake'], ['Satin',2800,'Wrap'], ['Matte',3200,'Wrap'] ],
+  wheels:   [ ['Silver','#C9CCD1'],['Gloss black','#151517'],['Gunmetal','#4A4E55'],['Satin bronze','#8C6A3F'],['Gold','#C8A24A'],['White','#F2F2EE'],['Red','#B3121B'],['Blue','#1E4DB7'],['Copper','#B0623A'],['Carbon','#2A2A2E'],['Champagne','#D8C7A2'] ],
+  calipers: [ ['Rosso','#D0141D'],['Giallo','#F2C200'],['Black','#141416'],['Silver','#B9BCC2'],['Blue','#1E58C8'],['Green','#3F9C35'],['Orange','#F06C1E'],['White','#EFEFEA'],['Purple','#6A35A8'],['Gold','#C8A24A'],['Pink','#E07AA0'] ],
+  tints: [ ['Clear',0,0.18],['35%',350,0.45],['20%',350,0.68],['Limo',450,0.9] ],
+  stance:[ ['Stock',0,0,'Factory height'],['Lowered',1800,0.025,'−30mm springs'],['Slammed',3400,0.045,'Air ride, −50mm'] ],
+  prices: { wheels:1200, calipers:650, customPaint:2400, accent:1400 },
+  fleet: [
+    { model:'ferrari', name:'2012 Ferrari 458 Spider', short:'458 Spider', year:2012, kw:418, zero:'3.4', top:'320', seats:2,
+      blurb:'Naturally aspirated 4.5 V8, retractable hardtop, 9,000 rpm. The loudest car on the floor.',
+      day:1450, buy:219000, build:{ paint:'#C1121F', finish:'Gloss', accent:null, wheels:'#C9CCD1', calipers:'#F2C200', tint:'35%', stance:'Stock' } },
+    { model:'ferrari', name:'2013 Ferrari 458 Spider', short:'458 Bianco', year:2013, kw:418, zero:'3.4', top:'320', seats:2,
+      blurb:'Bianco Avus over tan leather with gold forged wheels. Delivered new to Palm Beach, 6,200 miles.',
+      day:1550, buy:238000, build:{ paint:'#EDEDE8', finish:'Gloss', accent:null, wheels:'#C8A24A', calipers:'#141416', tint:'20%', stance:'Lowered' } },
+    { model:'concept', name:'Halcyon GT-01', short:'GT-01', year:2025, kw:560, zero:'2.6', top:'330', seats:2,
+      blurb:'Our one of one. Built in-house on a carbon tub, two-tone body, the car we bring to every Night drive.',
+      day:3900, buy:1450000, build:{ paint:'#C1121F', finish:'Metallic', accent:'#141416', wheels:'#151517', calipers:'#D0141D', tint:'20%', stance:'Stock' } },
+    { model:'ferrari', name:'2014 Ferrari 458 Spider', short:'458 Nero', year:2014, kw:418, zero:'3.4', top:'320', seats:2,
+      blurb:'Nero Daytona in satin, bronze wheels, slammed on air. The night spec, and the one people film.',
+      day:1650, buy:249000, build:{ paint:'#121214', finish:'Satin', accent:null, wheels:'#8C6A3F', calipers:'#D0141D', tint:'Limo', stance:'Slammed' } },
+    { model:'concept', name:'Halcyon GT-01 Pearl', short:'GT-01 Pearl', year:2025, kw:560, zero:'2.6', top:'330', seats:2,
+      blurb:'The second chassis, in pearl over graphite. Track day ready with a roll cage and race seats.',
+      day:4200, buy:1590000, build:{ paint:'#EDEDE8', finish:'Gloss', accent:'#4A4E55', wheels:'#C9CCD1', calipers:'#1E58C8', tint:'35%', stance:'Lowered' } }
+  ]
+};
+</script>
+
+<div id="loader">
+  <div class="ld">
+    <div class="wm" id="ldwm"></div>
+    <p id="ldmsg">Opening the garage</p>
+    <div class="bar"><i><b id="ldb"></b></i><span class="num" id="ldp">0%</span></div>
+    <div class="cars"><span>458 Spider</span>·<span>GT-01</span>·<span>458 Nero</span></div>
+  </div>
+</div>
+
+<canvas id="gl" tabindex="-1" aria-label="3D showroom"></canvas>
+
+<nav id="nav">
+  <div class="wrap nv">
+    <a href="#" class="wm js-wm" data-go="top"></a>
+    <div class="nl">
+      <a href="#" data-go="top" class="on">Showroom</a>
+      <a href="#line">Cars</a>
+      <a href="#drives">Drives</a>
+      <a href="#night">Night drive</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="nr"><a class="ph js-phone"></a><button class="btn b-red sm js-book">Book a drive</button></div>
+  </div>
+</nav>
+
+<!-- ============ SHOWROOM HERO ============ -->
+<header class="hero" id="top">
+  <div class="ht">
+    <div class="eb"><span class="js-count">5</span>&nbsp;cars on the floor tonight</div>
+    <h1>Pick it. Build it.<br><span>Drive it in <span class="js-city">Miami</span>.</span></h1>
+  </div>
+
+  <div class="card" id="card">
+    <div class="ct"><span><b id="cN">01</b> / <span id="cT">05</span></span><span>In the showroom</span></div>
+    <h2 id="cName">2012 Ferrari 458</h2>
+    <p id="cBlurb"></p>
+    <div class="st">
+      <div><b class="num" id="cDay">$1,450</b><small>Per day</small></div>
+      <div><b class="num" id="cBuy">$219,000</b><small>To buy</small></div>
+      <div><b class="num" id="cKw">418 kW</b><small>Power</small></div>
+      <div><b class="num" id="cZero">3.4 s</b><small>0 to 100</small></div>
+    </div>
+    <div class="ca">
+      <button class="btn b-red sm" id="cView">View this car</button>
+      <button class="btn b-wh sm js-book">Book a drive</button>
+      <a class="btn b-ln sm" href="#line">See the line</a>
+    </div>
+  </div>
+
+  <div class="hint"><kbd>←</kbd><kbd>→</kbd> walk the floor · click a car</div>
+  <div class="bays" id="bays"></div>
+</header>
+
+<!-- ============ PAGE ============ -->
+<main>
+  <section class="sec" id="line">
+    <div class="wrap">
+      <div class="sh">
+        <div><div class="eb">The line</div><h2>Five cars. <span>Every one built to order, before you pick it up.</span></h2></div>
+        <p>Open any car in 3D, change the paint, wheels, calipers, tint and ride height, and we prep it exactly like that for your drive.</p>
+      </div>
+      <div class="line" id="lineGrid"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="drives">
+    <div class="wrap">
+      <div class="sh">
+        <div><div class="eb">Drives</div><h2>Four ways out. <span>Fuel, insurance and a full detail included.</span></h2></div>
+        <p>Prices below are for the 458 Spider. Every car page shows its own price for each drive.</p>
+      </div>
+      <div class="drv" id="drvGrid"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="night">
+    <div class="wrap">
+      <div class="night">
+        <div class="streaks" id="streaks"></div>
+        <div class="eb" style="color:#fff">Members · last Friday of the month</div>
+        <h2>Night drive.</h2>
+        <p>Twelve cars, one route, after midnight. Brickell to the Rickenbacker, across Key Biscayne and back to the garage for espresso. Bring a friend, we bring the car.</p>
+        <div class="ng">
+          <div><b>12</b><small>cars per drive</small></div>
+          <div><b>38 mi</b><small>planned route</small></div>
+          <div><b>12:30am</b><small>wheels up</small></div>
+        </div>
+        <button class="btn b-wh js-night">Save me a seat</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sh"><div><div class="eb">How it works</div><h2>From the floor to the causeway <span>in about 20 minutes.</span></h2></div></div>
+      <div class="steps">
+        <div class="stp"><b>01</b><h3>Pick it</h3><p>Walk the showroom from your couch. Every car on the floor is a car you can drive this week.</p></div>
+        <div class="stp"><b>02</b><h3>Build it</h3><p>Change the color, wheels, calipers, tint and stance. We wrap, swap and set it up before you arrive.</p></div>
+        <div class="stp"><b>03</b><h3>Drive it</h3><p>Show a license, leave a <span class="js-dep">$2,500</span> hold, and the keys are yours. Delivery anywhere in Miami-Dade.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sh"><div><div class="eb">Questions</div><h2>Before you book.</h2></div></div>
+      <div class="faq">
+        <details open><summary>How old do I have to be?</summary><p>25 with a clean license for the 458s, 30 for the GT-01s. International licenses are fine with a passport.</p></details>
+        <details><summary>Is the build I make on the site real?</summary><p>Yes. Paint changes are done as a full wrap, wheels and calipers are swapped from our own stock, and stance is set on the lift. Book at least 72 hours out so we have time to build it.</p></details>
+        <details><summary>What is included in the price?</summary><p>Insurance, fuel for the planned route, a full detail before and after, and delivery inside Miami-Dade. Tolls and tickets are on you.</p></details>
+        <details><summary>Can I buy the car I rented?</summary><p>Every car on the floor is for sale. If you buy within 30 days of a drive, the rental comes off the price.</p></details>
+        <details><summary>What if it rains?</summary><p>Move your drive to any open date for free, up to the morning of.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <div class="wrap">
+      <div class="fb">
+        <h2 class="js-wmbig"></h2>
+        <div class="fc">
+          <a class="js-phone"></a>
+          <a class="js-email"></a>
+          <span class="js-addr"></span>
+          <span class="js-hours" style="color:var(--mute)"></span>
+          <div style="margin-top:14px"><button class="btn b-red js-book">Book a drive</button></div>
+        </div>
+      </div>
+      <div class="fm">
+        <span>Concept site by <a href="https://madebysiteline.com" target="_blank" rel="noopener">Siteline</a>. Halcyon Motor Club is a made-up brand.</span>
+        <span>3D models: Ferrari 458 by <a href="https://sketchfab.com/models/57bf6cc56931426e87494f554df1dab6" target="_blank" rel="noopener">vicent091036</a> (CC BY 4.0) · Concept car from the <a href="https://github.com/KhronosGroup/glTF-Sample-Assets" target="_blank" rel="noopener">Khronos glTF samples</a></span>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<!-- ============ DETAIL / CONFIGURATOR ============ -->
+<div class="det">
+  <div class="back"><button class="btn b-dk sm" id="back">← Back to the cars</button></div>
+  <div class="pick" id="pick">Paint selected</div>
+  <div class="views">
+    <div class="vb" id="vb">
+      <button data-v="tq" class="on">Three quarter</button><button data-v="front">Front</button><button data-v="side">Side</button><button data-v="rear">Rear</button><button data-v="top">Top</button>
+    </div>
+    <p>Drag to turn the car. Click a part to change it.</p>
+  </div>
+
+  <aside class="panel" id="panel">
+    <div class="ct"><span><b id="dN" style="color:var(--red)">01</b> / <span id="dT">05</span></span><span>In the showroom</span></div>
+    <h2 id="dName">2012 Ferrari 458 Spider</h2>
+    <p id="dBlurb"></p>
+    <div class="chips" id="dChips"></div>
+
+    <div class="lab">Switch car</div>
+    <select class="sel" id="dSel" aria-label="Switch car"></select>
+
+    <div class="buy" style="margin-top:12px">
+      <div class="bx"><small>Buy it</small><b class="num" id="dBuy">$219,000</b><span>Rental comes off the price</span><button class="btn b-dk sm" id="offer">Make an offer</button></div>
+      <div class="bx hl"><small>Rent it</small><b class="num" id="dDay">$1,450</b><span>Per day, insured, fueled</span><button class="btn b-red sm" id="rent">Book a drive</button></div>
+    </div>
+
+    <div class="lab">Drives</div>
+    <div class="dg" id="dDrives"></div>
+
+    <div class="lab"><span>Build it</span><span id="dChanged" style="letter-spacing:0;text-transform:none;font-weight:600"></span></div>
+    <div class="tabs" id="tabs">
+      <button data-t="paint" class="on">Paint</button><button data-t="wheels">Wheels</button><button data-t="calipers">Calipers</button><button data-t="glass">Tint</button><button data-t="stance">Stance</button>
+    </div>
+    <div class="opt" id="opt"></div>
+    <button class="rs" id="reset">Reset to how it sits on the floor</button>
+    <button class="rs" id="share" style="margin-left:14px">Copy a link to this build</button>
+  </aside>
+
+  <div class="tot">
+    <div><small id="totL">Your drive, as built</small><b class="num" id="tot">$1,450</b></div>
+    <div class="tb"><button class="btn b-red" id="totBook">Book this build</button></div>
+  </div>
+</div>
+
+<!-- ============ MODAL ============ -->
+<div class="mod" id="mod"><div class="mb" id="mb"></div></div>
+<div class="toast" id="toast"></div>
+
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const S = window.SITE, F = S.fleet, N = F.length;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const money = n => '$' + Math.round(n).toLocaleString('en-US');
+const pad = n => String(n).padStart(2,'0');
+const isMob = () => innerWidth <= 820;
+
+/* ---------- brand fill ---------- */
+const wmHTML = `${S.brand[0]}<em>${S.brand[1]}</em>`;
+$('#ldwm').innerHTML = wmHTML; $$('.js-wm').forEach(e=>e.innerHTML=wmHTML);
+$('.js-wmbig').innerHTML = `Drive<br>${S.brand[0]}<em>${S.brand[1]}</em>`;
+$$('.js-phone').forEach(e=>{e.textContent=S.phone;e.href='tel:'+S.phone.replace(/\D/g,'')});
+$$('.js-email').forEach(e=>{e.textContent=S.email;e.href='mailto:'+S.email});
+$$('.js-addr').forEach(e=>e.textContent=S.address);
+$$('.js-hours').forEach(e=>e.textContent=S.floorOpen);
+$$('.js-city').forEach(e=>e.textContent=S.city);
+$$('.js-count').forEach(e=>e.textContent=N);
+$$('.js-dep').forEach(e=>e.textContent=money(S.deposit));
+
+/* ---------- state ---------- */
+const clone = o => JSON.parse(JSON.stringify(o));
+F.forEach(c => c.cur = clone(c.build));
+let bay = 0, mode = 'show', drive = 'full', tab = 'paint';
+const byName = (arr, n) => arr.find(a => a[0] === n);
+const nameOf = (arr, hex) => (arr.find(a => a[1].toLowerCase() === (hex||'').toLowerCase()) || ['Custom'])[0];
+
+function buildCost(c){
+  const b=c.cur, o=c.build; let t=0;
+  if(b.paint.toLowerCase()!==o.paint.toLowerCase()) t += S.prices.customPaint;
+  t += Math.max(0, byName(S.finishes,b.finish)[1] - byName(S.finishes,o.finish)[1]);
+  if(c.cur.accent && b.accent.toLowerCase()!==o.accent.toLowerCase()) t += S.prices.accent;
+  if(b.wheels.toLowerCase()!==o.wheels.toLowerCase()) t += S.prices.wheels;
+  if(b.calipers.toLowerCase()!==o.calipers.toLowerCase()) t += S.prices.calipers;
+  if(b.tint!==o.tint) t += byName(S.tints,b.tint)[1];
+  if(b.stance!==o.stance) t += byName(S.stance,b.stance)[1];
+  return t;
+}
+function changes(c){ const b=c.cur,o=c.build; return ['paint','finish','accent','wheels','calipers','tint','stance'].filter(k=>String(b[k]).toLowerCase()!==String(o[k]).toLowerCase()).length; }
+const drivePrice = (c,d) => Math.round(c.day * byId(d).mult / 10) * 10;
+const byId = id => S.drives.find(d=>d.id===id);
+
+/* =========================================================
+   THREE
+   ========================================================= */
+const canvas = $('#gl');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias:true, powerPreference:'high-performance' });
+renderer.setPixelRatio(Math.min(devicePixelRatio, isMob()?1.6:1.8));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
+const scene = new THREE.Scene();
+const DARK = new THREE.Color('#0B0B0E'), LIGHT = new THREE.Color('#EFEEEA');
+scene.background = DARK.clone();
+scene.fog = new THREE.Fog(DARK.clone(), 14, 34);
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.9;
+
+const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
+const controls = new OrbitControls(camera, canvas);
+controls.enabled = false; controls.enableDamping = true; controls.dampingFactor = .08;
+controls.enablePan = false; controls.minDistance = 4; controls.maxDistance = 16; controls.maxPolarAngle = 1.52; controls.rotateSpeed = .7;
+
+const SP = 4.2;                // bay spacing
+const bayX = i => i * SP;
+
+/* floor */
+const floorMat = new THREE.MeshStandardMaterial({ color:'#0B0B0E', roughness:.9, metalness:0, envMapIntensity:.05 });
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(200, 80), floorMat);
+floor.rotation.x = -Math.PI/2; floor.position.set(bayX(N-1)/2, 0, 0); scene.add(floor);
+const deco = new THREE.Group(); scene.add(deco);
+const lineMat = new THREE.MeshBasicMaterial({ color:'#ffffff', transparent:true, opacity:.14 });
+for(let i=0;i<=N;i++){
+  const l = new THREE.Mesh(new THREE.PlaneGeometry(.035, 6.4), lineMat);
+  l.rotation.x = -Math.PI/2; l.position.set(bayX(i)-SP/2, .002, .2); deco.add(l);
+}
+const fl = new THREE.Mesh(new THREE.PlaneGeometry(SP*N, .035), lineMat);
+fl.rotation.x=-Math.PI/2; fl.position.set(bayX(N-1)/2,.002,3.4); deco.add(fl);
+function numTex(t){
+  const c=document.createElement('canvas'); c.width=512; c.height=256; const x=c.getContext('2d');
+  x.font='italic 900 200px "Inter Tight", system-ui, sans-serif'; x.textAlign='center'; x.textBaseline='middle';
+  x.lineWidth=6; x.strokeStyle='rgba(255,255,255,.55)'; x.strokeText(t,256,134);
+  const tx=new THREE.CanvasTexture(c); tx.colorSpace=THREE.SRGBColorSpace; tx.anisotropy=8; return tx;
+}
+const numMeshes=[];
+function makeNums(){
+  numMeshes.forEach(m=>{deco.remove(m);m.material.map.dispose();});numMeshes.length=0;
+  for(let i=0;i<N;i++){
+    const m=new THREE.Mesh(new THREE.PlaneGeometry(1.7,.85),new THREE.MeshBasicMaterial({map:numTex(pad(i+1)),transparent:true,opacity:.8,depthWrite:false}));
+    m.rotation.x=-Math.PI/2; m.position.set(bayX(i)+.2,.003,2.75); deco.add(m); numMeshes.push(m);
+  }
+}
+makeNums(); document.fonts && document.fonts.ready.then(makeNums);
+
+/* overhead light strips (showroom only) */
+const stripMat = new THREE.MeshBasicMaterial({ color:'#ffffff' });
+for(let i=0;i<N;i++){
+  const s=new THREE.Mesh(new THREE.BoxGeometry(2.6,.03,.12),stripMat); s.position.set(bayX(i),4.6,.4); deco.add(s);
+}
+const key = new THREE.DirectionalLight('#ffffff', .7); key.position.set(4,8,6); scene.add(key);
+
+/* contact shadow texture */
+function shadowTex(){
+  const c=document.createElement('canvas'); c.width=c.height=256; const x=c.getContext('2d');
+  const g=x.createRadialGradient(128,128,10,128,128,128); g.addColorStop(0,'rgba(0,0,0,.85)'); g.addColorStop(.55,'rgba(0,0,0,.45)'); g.addColorStop(1,'rgba(0,0,0,0)');
+  x.fillStyle=g; x.fillRect(0,0,256,256); const t=new THREE.CanvasTexture(c); return t;
+}
+const softShadow = shadowTex();
+
+/* ---------- loading ---------- */
+const manager = new THREE.LoadingManager();
+let shown = 0, target = 0, loadedAll = false;
+manager.onProgress = (u, a, b) => { target = Math.max(target, a/b); };
+(function tickLoad(){ shown += (target - shown) * .12; const p=Math.min(100,Math.round(shown*100)); $('#ldb').style.width=p+'%'; $('#ldp').textContent=p+'%'; if(!loadedAll || p<100) requestAnimationFrame(tickLoad); })();
+const draco = new DRACOLoader(manager); draco.setDecoderPath('./vendor/draco/');
+const loader = new GLTFLoader(manager); loader.setDRACOLoader(draco);
+const aoTex = new THREE.TextureLoader(manager).load('./models/ferrari_ao.png');
+
+/* ---------- materials ---------- */
+function paintMat(){ return new THREE.MeshPhysicalMaterial({ color:'#c1121f', metalness:.25, roughness:.35, clearcoat:1, clearcoatRoughness:.03 }); }
+function setFinish(m, f){
+  const P={Gloss:[.25,.32,1,.03],Metallic:[.8,.38,1,.05],Satin:[.35,.55,.25,.4],Matte:[.1,.82,0,1]}[f]||[.25,.32,1,.03];
+  m.metalness=P[0]; m.roughness=P[1]; m.clearcoat=P[2]; m.clearcoatRoughness=P[3];
+}
+const wheelMat = () => new THREE.MeshPhysicalMaterial({ color:'#ccc', metalness:.95, roughness:.28, clearcoat:.6 });
+const calMat = () => new THREE.MeshPhysicalMaterial({ color:'#d0141d', metalness:.1, roughness:.35, clearcoat:1 });
+const glassMat = () => new THREE.MeshPhysicalMaterial({ color:'#0a0a0c', metalness:.4, roughness:.03, transparent:true, opacity:.45, depthWrite:false, clearcoat:1 });
+
+const PARTS = { paint:'Paint', accent:'Paint', wheels:'Wheels', calipers:'Calipers', glass:'Tint' };
+
+function prepare(src, kind){
+  // normalize: centered, on the floor, front facing +z, 4.5m long
+  const root = new THREE.Group();
+  const model = src.clone(true);
+  if(kind==='ferrari') model.rotation.y = Math.PI;
+  root.add(model);
+  model.updateMatrixWorld(true);
+  let box = new THREE.Box3().setFromObject(model); const size = box.getSize(new THREE.Vector3());
+  const sc = 4.5 / Math.max(size.x, size.z); model.scale.multiplyScalar(sc);
+  model.updateMatrixWorld(true); box = new THREE.Box3().setFromObject(model);
+  const ctr = box.getCenter(new THREE.Vector3());
+  model.position.x -= ctr.x; model.position.z -= ctr.z; model.position.y -= box.min.y;
+  const holder = new THREE.Group(); holder.add(root);
+
+  const mats = { paint:paintMat(), accent:paintMat(), wheels:wheelMat(), calipers:calMat(), glass:glassMat() };
+  for(const k in mats) mats[k].userData.part = k;
+  const wheels = [], brakes = [];
+  model.traverse(o=>{
+    if(/^(wheel_(fl|fr|rl|rr)|Wheel(Front|Rear)(L|R))$/.test(o.name)) wheels.push(o);
+    if(!o.isMesh) return;
+    o.material = o.material.clone();
+    const mn = o.material.name || '', n = o.name;
+    let part = null;
+    if(kind==='ferrari'){
+      if(n==='body') part='paint';
+      else if(/^rim_/.test(n)) part='wheels';
+      else if(/^brake(_\d+)?$/.test(n)) brakes.push(o);
+      else if(n==='glass') part='glass';
+      else if(n==='trim') { o.material = new THREE.MeshStandardMaterial({color:'#0c0c0d',metalness:.3,roughness:.5}); }
+    } else {
+      if(/^Paint 1/.test(mn)) part='paint';
+      else if(/^Paint 2/.test(mn)) part='accent';
+      else if(mn==='Rim1') part='wheels';
+      else if(mn==='Brake') part='calipers';
+      else if(/Glass|Windshield|Window/i.test(mn) || /Windshield$|Window$|Rearwindow|WindowsRear/.test(n)) part='glass';
+      if(n==='License Plate' || /Emblem/.test(n)) o.visible=false;
+      if(mn==='Tireside'){ o.material = new THREE.MeshStandardMaterial({ color:'#161618', roughness:.85, metalness:0 }); }
+    }
+    if(part) o.material = mats[part];
+  });
+  // the 458 has its calipers baked into the brake disc, so add a real caliper on each disc
+  if(kind==='ferrari'){
+    model.updateMatrixWorld(true);
+    const rims = []; model.traverse(o=>{ if(o.isMesh && /^rim_/.test(o.name)) rims.push(o); });
+    brakes.forEach(br=>{
+      const bb = new THREE.Box3().setFromObject(br), c = bb.getCenter(new THREE.Vector3()), sz = bb.getSize(new THREE.Vector3());
+      const R = Math.max(sz.y, sz.z)/2;
+      const rim = rims.map(r=>({r, c:new THREE.Box3().setFromObject(r).getCenter(new THREE.Vector3())})).sort((a,b)=>a.c.distanceTo(c)-b.c.distanceTo(c))[0];
+      const out = rim ? Math.sign(rim.c.x - c.x) : Math.sign(c.x);
+      const g = new THREE.Group(); g.position.set(c.x + out*.025, c.y, c.z); g.rotation.y = Math.PI/2;
+      const cal = new THREE.Mesh(new THREE.TorusGeometry(R*.8, R*.18, 10, 24, 1.15), mats.calipers);
+      cal.rotation.z = Math.PI/2 - .575 + (c.z > 0 ? .5 : -.5); cal.scale.z = .7;
+      g.add(cal); root.add(g); root.updateMatrixWorld(true);
+      br.parent.attach(g);
+    });
+  }
+  // shadow
+  const sh = new THREE.Mesh(new THREE.PlaneGeometry(kind==='ferrari'?2.75:3.2, kind==='ferrari'?5.4:5.6),
+    new THREE.MeshBasicMaterial({ map: kind==='ferrari'?aoTex:softShadow, transparent:true, opacity:kind==='ferrari'?.9:.75, depthWrite:false, blending:THREE.MultiplyBlending, premultipliedAlpha:true, toneMapped:false }));
+  if(kind==='ferrari'){ sh.material.blending=THREE.MultiplyBlending; }
+  sh.rotation.x = -Math.PI/2; sh.position.y = .004; sh.renderOrder = 1; holder.add(sh);
+  // wheel base positions for stance
+  model.updateMatrixWorld(true);
+  const wb = wheels.map(w=>({ w, y:w.position.y, s:new THREE.Vector3().setFromMatrixScale(w.parent.matrixWorld).y }));
+  return { holder, root:model, mats, wb, stance:0, stanceT:0, kind, shadow:sh };
+}
+
+const cars = [];
+let models = {};
+Promise.all([loader.loadAsync('./models/ferrari.glb'), loader.loadAsync('./models/concept.glb')]).then(([fe, co])=>{
+  models = { ferrari:fe.scene, concept:co.scene };
+  F.forEach((c,i)=>{
+    const car = prepare(models[c.model], c.model);
+    car.holder.position.set(bayX(i), 0, 0);
+    car.holder.rotation.y = showAngle(i);
+    scene.add(car.holder); cars.push(car);
+    applyBuild(i, true);
+  });
+  readHash();
+  renderer.compile(scene, camera);
+  loadedAll = true; target = 1;
+  setTimeout(()=>{ $('#loader').classList.add('done'); intro=0; }, 650);
+  makeThumbs();
+}).catch(e=>{ console.error(e); $('#ldmsg').textContent='Could not open the garage. Refresh to try again.'; });
+
+const showAngle = i => -.38;
+
+function applyBuild(i, instant){
+  const c=F[i], car=cars[i]; if(!car) return;
+  const b=c.cur, m=car.mats;
+  const set=(mat,hex)=>{ mat.userData.to = new THREE.Color(hex); if(instant) mat.color.copy(mat.userData.to); };
+  set(m.paint, b.paint); setFinish(m.paint, b.finish);
+  set(m.accent, b.accent || b.paint); setFinish(m.accent, b.finish);
+  set(m.wheels, b.wheels); set(m.calipers, b.calipers);
+  const t = byName(S.tints, b.tint); m.glass.opacity = t[2];
+  car.stanceT = byName(S.stance, b.stance)[2]; if(instant) car.stance = car.stanceT;
+}
+
+/* ---------- camera rig ---------- */
+const camPos = new THREE.Vector3(), camTgt = new THREE.Vector3(), curTgt = new THREE.Vector3();
+let intro = 1, mx = 0, my = 0;
+function showCam(i){
+  const x = bayX(i), m = isMob();
+  camPos.set(x + (m?2.6:3.9), m?2.6:1.95, m?11.5:7.4);
+  camTgt.set(x + (m?0:-.9), m?.15:.55, 0);
+}
+showCam(0);
+camera.position.copy(camPos).add(new THREE.Vector3(-6, 3, 8)); curTgt.copy(camTgt);
+
+const VIEWS = { tq:[5.4,1.7,5.9], front:[0,1.2,8.2], side:[8.4,1.05,0], rear:[0,1.4,-8.2], top:[0.01,10.5,0.01] };
+let anim = null;
+function flyTo(pos, tgt, dur=1100){
+  anim = { p0:camera.position.clone(), t0:controls.target.clone(), p1:pos, t1:tgt, s:performance.now(), d:dur };
+}
+function view(v){
+  const x = bayX(bay), o = VIEWS[v], f = isMob() ? 1.7 : 1;
+  flyTo(new THREE.Vector3(x+o[0]*f, v==='top'?o[1]*f:o[1]*(isMob()?1.25:1), o[2]*f), new THREE.Vector3(x, .6, 0));
+  $$('#vb button').forEach(b=>b.classList.toggle('on', b.dataset.v===v));
+}
+
+/* view offset so the car centers in the free area beside/above the panel */
+function resize(){
+  const w=innerWidth, h=innerHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w/h;
+  if(mode==='detail'){
+    if(isMob()){ const ph = h*.48; camera.setViewOffset(w, h, 0, ph/2 - 10, w, h); camera.fov = 40; }
+    else { camera.setViewOffset(w, h, 210, -10, w, h); camera.fov = 30; }
+  } else { camera.clearViewOffset(); camera.fov = isMob()?42:34; }
+  camera.updateProjectionMatrix();
+  if(mode==='show') showCam(bay);
+}
+addEventListener('resize', resize); resize();
+
+/* ---------- loop ---------- */
+const clock = new THREE.Clock();
+let heroVisible = true, bgT = 0;
+new IntersectionObserver(e=>{ heroVisible = e[0].isIntersecting; }, { threshold:0 }).observe($('#top'));
+function ease(t){ return t<.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2; }
+function loop(){
+  requestAnimationFrame(loop);
+  if(mode==='show' && !heroVisible && loadedAll) return;
+  const dt = Math.min(clock.getDelta(), .05), k = 1 - Math.pow(.0016, dt);
+  // background / theme blend
+  const want = mode==='detail' ? 1 : 0; bgT += (want - bgT) * k * .9;
+  scene.background.copy(DARK).lerp(LIGHT, bgT); scene.fog.color.copy(scene.background);
+  scene.fog.near = 14 + bgT*40; scene.fog.far = 34 + bgT*60;
+  floorMat.color.set('#0B0B0E').lerp(new THREE.Color('#E6E4DF'), bgT);
+  floorMat.envMapIntensity = .05 + bgT*.95;
+  lineMat.opacity = .14 * (1-bgT); numMeshes.forEach(m=>m.material.opacity=.8*(1-bgT)); stripMat.color.setScalar(1-bgT*.0);
+  deco.visible = bgT < .98;
+  cars.forEach((car,i)=>{
+    const m = car.mats;
+    for(const kk of ['paint','accent','wheels','calipers']) if(m[kk].userData.to) m[kk].color.lerp(m[kk].userData.to, k*.8);
+    car.stance += (car.stanceT - car.stance) * k * .7;
+    car.root.position.y = car.baseY ??= car.root.position.y;
+    car.root.position.y = car.baseY - car.stance;
+    car.wb.forEach(o=>{ o.w.position.y = o.y + car.stance / o.s; });
+    // rotation
+    const ra = mode==='detail' ? (i===bay ? 0 : showAngle(i)) : showAngle(i);
+    car.holder.rotation.y += (ra - car.holder.rotation.y) * k * .6;
+    const vis = mode!=='detail' || i===bay || bgT < .5;
+    car.holder.visible = vis;
+  });
+  if(mode==='show'){
+    intro = Math.min(1, intro + dt*.5);
+    const p = camPos.clone().add(new THREE.Vector3(mx*.5, -my*.25, 0));
+    camera.position.lerp(p, k*(intro<1?.35:.5));
+    curTgt.lerp(camTgt, k*.5);
+    camera.lookAt(curTgt);
+  } else {
+    if(anim){
+      const t = Math.min(1, (performance.now()-anim.s)/anim.d), e = ease(t);
+      camera.position.lerpVectors(anim.p0, anim.p1, e); controls.target.lerpVectors(anim.t0, anim.t1, e);
+      if(t>=1) anim=null;
+    }
+    controls.update();
+  }
+  renderer.render(scene, camera);
+}
+loop();
+
+/* ---------- showroom UI ---------- */
+const bays = $('#bays');
+bays.innerHTML = `<button class="ar" data-d="-1" aria-label="Previous car">←</button>` + F.map((c,i)=>`<button data-i="${i}">${pad(i+1)}</button>`).join('') + `<button class="ar" data-d="1" aria-label="Next car">→</button>`;
+bays.addEventListener('click', e=>{ const b=e.target.closest('button'); if(!b) return; if(b.dataset.d) go(bay + +b.dataset.d); else go(+b.dataset.i); });
+function fillCard(){
+  const c=F[bay];
+  $('#cN').textContent=pad(bay+1); $('#cT').textContent=pad(N);
+  $('#cName').textContent=c.name; $('#cBlurb').textContent=c.blurb;
+  $('#cDay').textContent=money(c.day); $('#cBuy').textContent = c.buy>=1e6 ? '$'+(c.buy/1e6).toFixed(2).replace(/0$/,'')+'M' : money(c.buy);
+  $('#cKw').textContent=c.kw+' kW'; $('#cZero').textContent=c.zero+' s';
+  $$('#bays [data-i]').forEach(b=>b.classList.toggle('on', +b.dataset.i===bay));
+}
+function go(i){
+  i = (i+N)%N; if(i===bay && mode==='show') return;
+  const card=$('#card'); card.classList.add('sw');
+  bay = i; showCam(i);
+  setTimeout(()=>{ fillCard(); card.classList.remove('sw'); }, 200);
+  if(mode==='detail'){ fillDetail(); view('tq'); writeHash(); }
+}
+fillCard();
+addEventListener('keydown', e=>{
+  if($('#mod').classList.contains('on')) { if(e.key==='Escape') closeMod(); return; }
+  if(e.target.closest('input,select,textarea')) return;
+  if(e.key==='ArrowRight') go(bay+1);
+  if(e.key==='ArrowLeft') go(bay-1);
+  if(e.key==='Escape' && mode==='detail') exitDetail();
+});
+addEventListener('pointermove', e=>{ mx = (e.clientX/innerWidth - .5); my = (e.clientY/innerHeight - .5); });
+$('#cView').onclick = ()=> enterDetail(bay);
+
+/* nav scroll state */
+addEventListener('scroll', ()=>{ $('#nav').classList.toggle('s', scrollY > 40); }, { passive:true });
+$$('[data-go="top"]').forEach(a=>a.addEventListener('click', e=>{ e.preventDefault(); if(mode==='detail') exitDetail(); scrollTo({top:0,behavior:'smooth'}); }));
+
+/* ---------- picking ---------- */
+const ray = new THREE.Raycaster(), pv = new THREE.Vector2();
+let down = null;
+canvas.addEventListener('pointerdown', e=>{ down = {x:e.clientX, y:e.clientY, t:performance.now()}; });
+canvas.addEventListener('pointerup', e=>{
+  if(!down) return; const moved = Math.hypot(e.clientX-down.x, e.clientY-down.y); down=null;
+  if(moved > 6) return;
+  const hit = pickAt(e);
+  if(mode==='show'){
+    if(hit){ const i = cars.findIndex(c=>c.holder===hit.holder); if(i===bay) enterDetail(i); else go(i); }
+  } else if(hit && hit.holder===cars[bay].holder && hit.part){
+    const t = hit.part==='accent' ? 'paint' : hit.part==='glass' ? 'glass' : hit.part;
+    setTab(t, true); flash(PARTS[hit.part] + ' selected');
+    if(isMob()) $('#panel').scrollTo({ top: $('#tabs').offsetTop - 20, behavior:'smooth' });
+    else $('#tabs').scrollIntoView({ behavior:'smooth', block:'center' });
+  }
+});
+canvas.addEventListener('pointermove', e=>{
+  if(e.buttons) return;
+  const hit = pickAt(e);
+  canvas.style.cursor = hit && (mode==='show' || hit.part) ? 'pointer' : (mode==='detail' ? 'grab' : 'default');
+});
+function pickAt(e){
+  if(!cars.length) return null;
+  pv.set(e.clientX/innerWidth*2-1, -(e.clientY/innerHeight)*2+1);
+  ray.setFromCamera(pv, camera);
+  const list = mode==='detail' ? [cars[bay].holder] : cars.map(c=>c.holder);
+  const hits = ray.intersectObjects(list, true).filter(h=>h.object.visible && h.object!==cars.find(c=>c.holder===climb(h.object))?.shadow);
+  if(!hits.length) return null;
+  const h = hits[0]; return { holder: climb(h.object), part: h.object.material.userData.part || null };
+}
+function climb(o){ while(o.parent && o.parent!==scene) o=o.parent; return o; }
+let pickT; function flash(t){ const p=$('#pick'); p.textContent=t; p.classList.add('on'); clearTimeout(pickT); pickT=setTimeout(()=>p.classList.remove('on'),1400); }
+
+/* ---------- detail mode ---------- */
+function enterDetail(i){
+  if(!cars.length) return;
+  bay = i; mode = 'detail'; document.body.classList.add('detail');
+  scrollTo(0,0); controls.enabled = true;
+  controls.target.copy(curTgt);
+  resize(); fillDetail(); view('tq'); writeHash();
+}
+function exitDetail(){
+  mode='show'; document.body.classList.remove('detail'); controls.enabled=false; anim=null;
+  curTgt.copy(controls.target); resize(); showCam(bay); fillCard();
+  history.replaceState(null,'',location.pathname);
+}
+$('#back').onclick = exitDetail;
+$('#dSel').innerHTML = F.map((c,i)=>`<option value="${i}">${pad(i+1)} · ${c.name}</option>`).join('');
+$('#dSel').onchange = e => go(+e.target.value);
+$('#vb').addEventListener('click', e=>{ const b=e.target.closest('button'); if(b) view(b.dataset.v); });
+$('#tabs').addEventListener('click', e=>{ const b=e.target.closest('button'); if(b) setTab(b.dataset.t); });
+$('#dDrives').addEventListener('click', e=>{ const b=e.target.closest('button'); if(!b) return; drive=b.dataset.d; fillDetail(); });
+
+function fillDetail(){
+  const c=F[bay];
+  $('#dN').textContent=pad(bay+1); $('#dT').textContent=pad(N);
+  $('#dName').textContent=c.name; $('#dBlurb').textContent=c.blurb;
+  $('#dChips').innerHTML=[c.year, c.kw+' kW', c.zero+' s 0 to 100', c.top+' km/h', c.seats+' seats'].map(x=>`<span>${x}</span>`).join('');
+  $('#dSel').value=bay;
+  $('#dBuy').textContent=money(c.buy); $('#dDay').textContent=money(c.day);
+  $('#dDrives').innerHTML=S.drives.map(d=>`<button data-d="${d.id}" class="${d.id===drive?'on':''}"><small>${d.label}</small><span>${d.name}</span><b class="num">${money(drivePrice(c,d.id))}</b></button>`).join('');
+  setTab(tab); updateTotal();
+}
+function setTab(t, fl){
+  tab=t; $$('#tabs button').forEach(b=>{ b.classList.toggle('on', b.dataset.t===t); if(fl && b.dataset.t===t){ b.classList.remove('fl'); void b.offsetWidth; b.classList.add('fl'); } });
+  renderOpt();
+}
+function sw(list, cur, key){
+  return `<div class="og">${list.map(([n,h])=>`<button class="sws ${h.toLowerCase()===String(cur).toLowerCase()?'on':''}" style="background:${h}" title="${n}" data-k="${key}" data-v="${h}" aria-label="${n}"></button>`).join('')}
+  <label class="sws cu ${list.some(a=>a[1].toLowerCase()===String(cur).toLowerCase())?'':'on'}" title="Any color"><input type="color" data-k="${key}" value="${cur}"><span>+</span></label></div>`;
+}
+function seg(list, cur, key, fmt){
+  return `<div class="seg ${list.length===3?'c3':''}">${list.map(a=>`<button data-k="${key}" data-v="${a[0]}" class="${a[0]===cur?'on':''}">${a[0]}<small>${fmt(a)}</small></button>`).join('')}</div>`;
+}
+const plus = n => n ? '+'+money(n) : 'Included';
+function renderOpt(){
+  const c=F[bay], b=c.cur, o=c.build; let h='';
+  const nm = (lab, list, v, base, cost) => `<div class="on-name"><b>${lab}: ${nameOf(list,v)}</b><span>${v.toLowerCase()===base.toLowerCase()?'As it sits':plus(cost)}</span></div>`;
+  if(tab==='paint'){
+    h += sw(S.paints, b.paint, 'paint') + nm('Color', S.paints, b.paint, o.paint, S.prices.customPaint);
+    h += `<div class="sub">Finish</div>` + seg(S.finishes, b.finish, 'finish', a=>a[1]?'+'+money(a[1]):a[2]);
+    if(o.accent){ h += `<div class="sub">Second tone</div><div style="margin-top:10px">${sw(S.paints, b.accent, 'accent')}</div>` + nm('Accent', S.paints, b.accent, o.accent, S.prices.accent); }
+  }
+  if(tab==='wheels') h += sw(S.wheels, b.wheels, 'wheels') + nm('Wheels', S.wheels, b.wheels, o.wheels, S.prices.wheels);
+  if(tab==='calipers') h += sw(S.calipers, b.calipers, 'calipers') + nm('Calipers', S.calipers, b.calipers, o.calipers, S.prices.calipers);
+  if(tab==='glass') h += `<p style="font-size:13px;color:var(--dm)">Ceramic film on the side and rear glass. Windshield stays legal.</p>` + seg(S.tints, b.tint, 'tint', a=>a[1]?'+'+money(a[1]):'Factory');
+  if(tab==='stance') h += `<p style="font-size:13px;color:var(--dm)">Set on our lift the morning of your drive. Watch the car drop.</p>` + seg(S.stance, b.stance, 'stance', a=>a[1]?'+'+money(a[1]):a[3]);
+  $('#opt').innerHTML = h;
+}
+$('#opt').addEventListener('click', e=>{
+  const b=e.target.closest('button[data-k]'); if(!b) return;
+  F[bay].cur[b.dataset.k] = b.dataset.v; applyBuild(bay); renderOpt(); updateTotal(); writeHash();
+  if(b.dataset.k==='stance') view('side');
+});
+$('#opt').addEventListener('input', e=>{
+  const i=e.target.closest('input[type=color]'); if(!i) return;
+  F[bay].cur[i.dataset.k] = i.value; applyBuild(bay); updateTotal();
+});
+$('#opt').addEventListener('change', e=>{ if(e.target.matches('input[type=color]')){ renderOpt(); writeHash(); } });
+$('#reset').onclick = ()=>{ F[bay].cur = clone(F[bay].build); applyBuild(bay); renderOpt(); updateTotal(); writeHash(); toast('Back to how it sits on the floor'); };
+$('#share').onclick = async ()=>{ writeHash(); try{ await navigator.clipboard.writeText(location.href); toast('Link copied. Send it to whoever is paying.'); } catch(e){ toast('Copy the address bar to share this build'); } };
+
+function updateTotal(){
+  const c=F[bay], bc=buildCost(c), n=changes(c);
+  $('#tot').textContent = money(drivePrice(c,drive) + bc);
+  $('#totL').textContent = `${byId(drive).name}${bc?' + build '+money(bc):', as it sits'}`;
+  $('#dChanged').textContent = n ? `${n} change${n>1?'s':''} · ${money(bc)}` : '';
+  const lc = document.querySelector(`.lc[data-i="${bay}"] .p b`); if(lc) lc.textContent = money(c.day);
+}
+
+/* ---------- share links ---------- */
+function writeHash(){
+  if(mode!=='detail') return;
+  const b = F[bay].cur, s = [b.paint,b.finish,b.accent||'',b.wheels,b.calipers,b.tint,b.stance].map(x=>encodeURIComponent(String(x).replace('#',''))).join('.');
+  history.replaceState(null,'',`#car-${bay+1}/${s}`);
+}
+addEventListener('hashchange', ()=>{ if(/^#car-/.test(location.hash) && mode==='show') readHash(); });
+function readHash(){
+  const m = location.hash.match(/^#car-(\d+)(?:\/(.+))?$/); if(!m) return;
+  const i = Math.min(N-1, Math.max(0, +m[1]-1));
+  if(m[2]){
+    const p = m[2].split('.').map(decodeURIComponent), hx = v => /^[0-9a-f]{6}$/i.test(v) ? '#'+v : null;
+    const b = F[i].cur;
+    if(hx(p[0])) b.paint=hx(p[0]); if(byName(S.finishes,p[1])) b.finish=p[1]; if(b.accent && hx(p[2])) b.accent=hx(p[2]);
+    if(hx(p[3])) b.wheels=hx(p[3]); if(hx(p[4])) b.calipers=hx(p[4]); if(byName(S.tints,p[5])) b.tint=p[5]; if(byName(S.stance,p[6])) b.stance=p[6];
+    applyBuild(i, true);
+  }
+  bay = i; showCam(i); fillCard();
+  setTimeout(()=>enterDetail(i), 900);
+}
+
+/* ---------- the line (cards with rendered thumbnails) ---------- */
+$('#lineGrid').innerHTML = F.map((c,i)=>`<button class="lc" data-i="${i}">
+  <div class="n"><span>${pad(i+1)}</span><span>${c.year}</span></div>
+  <div class="sw" style="background:linear-gradient(135deg,${c.build.paint},#0b0b0e)"><img alt="${c.name}" hidden></div>
+  <h3>${c.name}</h3>
+  <div class="p"><span><b>${money(c.day)}</b> / day</span><span>${c.kw} kW</span></div></button>`).join('');
+$('#lineGrid').addEventListener('click', e=>{ const b=e.target.closest('.lc'); if(!b) return; enterDetail(+b.dataset.i); });
+function makeThumbs(){
+  // render each car once into a small offscreen target for the cards
+  const w=480, h=270, rt=new THREE.WebGLRenderTarget(w*2,h*2,{samples:4}); rt.texture.colorSpace=THREE.SRGBColorSpace;
+  const cam=new THREE.PerspectiveCamera(30,w/h,.1,100), px=new Uint8Array(w*2*h*2*4);
+  const cv=document.createElement('canvas'); cv.width=w*2; cv.height=h*2; const cx=cv.getContext('2d'); const id=cx.createImageData(w*2,h*2);
+  const prevBg = scene.background.clone(); scene.background.set('#16161b'); deco.visible=false;
+  cars.forEach(c=>c.holder.visible=false);
+  F.forEach((c,i)=>{
+    const car=cars[i]; car.holder.visible=true; const rot=car.holder.rotation.y; car.holder.rotation.y=-.5;
+    cam.position.set(bayX(i)+3.1,1.35,4.1); cam.lookAt(bayX(i),.5,0);
+    renderer.setRenderTarget(rt); renderer.render(scene,cam); renderer.readRenderTargetPixels(rt,0,0,w*2,h*2,px);
+    for(let y=0;y<h*2;y++){ id.data.set(px.subarray((h*2-1-y)*w*2*4,(h*2-y)*w*2*4), y*w*2*4); }
+    cx.putImageData(id,0,0);
+    const img=document.querySelector(`.lc[data-i="${i}"] img`); img.src=cv.toDataURL('image/jpeg',.82); img.hidden=false;
+    car.holder.rotation.y=rot; car.holder.visible=false;
+  });
+  renderer.setRenderTarget(null); rt.dispose(); scene.background.copy(prevBg); deco.visible=true; cars.forEach(c=>c.holder.visible=true);
+}
+
+/* ---------- drives section ---------- */
+const base = F[0];
+$('#drvGrid').innerHTML = S.drives.map(d=>`<div class="dc"><small>${d.label}</small><h3>${d.name}</h3><p>${d.route}</p>
+  <ul><li>${d.hrs}</li><li>Insurance and fuel included</li><li>Delivered and detailed</li></ul>
+  <div class="f"><div>From<b class="num">${money(drivePrice(base,d.id))}</b></div><button class="btn b-ln sm" data-d="${d.id}">Book</button></div></div>`).join('');
+$('#drvGrid').addEventListener('click', e=>{ const b=e.target.closest('button[data-d]'); if(b){ drive=b.dataset.d; book(); } });
+
+/* streaks */
+$('#streaks').innerHTML = Array.from({length:10},(_,i)=>`<i style="top:${8+i*9}%;width:${20+Math.random()*30}vw;animation-delay:${-Math.random()*4}s;animation-duration:${2.4+Math.random()*3}s"></i>`).join('');
+
+/* ---------- booking modal ---------- */
+const mod=$('#mod'), mb=$('#mb');
+function openMod(html){ mb.innerHTML=html; mod.classList.add('on'); mb.querySelector('[data-x]').onclick=closeMod; }
+function closeMod(){ mod.classList.remove('on'); }
+mod.addEventListener('click', e=>{ if(e.target===mod) closeMod(); });
+const tomorrow = () => { const d=new Date(Date.now()+3*864e5); return d.toISOString().slice(0,10); };
+function book(kind='drive'){
+  const c=F[bay], bc=buildCost(c), d=byId(drive), dp=drivePrice(c,drive);
+  const fit = kind==='fitting', off = kind==='offer';
+  openMod(`<div class="mh"><h3>${off?'Make an offer':fit?'Book a fitting':'Book a drive'}</h3><button data-x aria-label="Close">×</button></div>
+  <div class="sum">
+    <div><span>Car</span><b>${c.name}</b></div>
+    ${off?`<div><span>Asking</span><b>${money(c.buy)}</b></div>`:`
+    <div><span>Drive</span><b>${d.label} · ${d.name}</b></div>
+    <div><span>Drive price</span><b>${money(dp)}</b></div>
+    <div><span>Build (${changes(c)} change${changes(c)===1?'':'s'})</span><b>${bc?money(bc):'As it sits'}</b></div>
+    <div class="t"><span>Total</span><b>${money(dp+bc)}</b></div>`}
+  </div>
+  <form class="fl2" id="bf">
+    ${off?`<label>Your offer<input required inputmode="numeric" placeholder="${money(Math.round(c.buy*.94/1000)*1000)}"></label>`:`
+    <div class="r2"><label>Date<input type="date" required value="${tomorrow()}" min="${tomorrow()}"></label>
+    <label>Drive<select id="bd">${S.drives.map(x=>`<option value="${x.id}" ${x.id===drive?'selected':''}>${x.name}</option>`).join('')}</select></label></div>`}
+    <label>Name<input required autocomplete="name" placeholder="First and last"></label>
+    <label>Phone<input required type="tel" autocomplete="tel" placeholder="(305) 000-0000"></label>
+    <button class="btn b-red" style="margin-top:6px;padding:15px">${off?'Send my offer':'Hold this car'}</button>
+    <small style="color:var(--dm);font-size:12px;text-align:center">${off?'A sales lead calls you back within the hour.':'No charge today. We confirm by text in 10 minutes.'}</small>
+  </form>`);
+  const bd=$('#bd'); if(bd) bd.onchange=()=>{ drive=bd.value; if(mode==='detail') fillDetail(); book(kind); };
+  $('#bf').onsubmit = e=>{ e.preventDefault(); const nm=e.target.querySelector('[autocomplete=name]').value.split(' ')[0];
+    openMod(`<div class="mh"><span></span><button data-x aria-label="Close">×</button></div><div class="ok"><i>✓</i><h3>${off?'Offer sent':'It is on hold'}, ${nm}.</h3><p>${off?`We will call you about the ${c.short} within the hour.`:`The ${c.short} is held for you. We text you a confirmation within 10 minutes, then start the build.`}</p><button class="btn b-dk" style="margin-top:20px" data-x2>Done</button></div>`);
+    mb.querySelector('[data-x2]').onclick=closeMod; };
+}
+$$('.js-book').forEach(b=>b.addEventListener('click', ()=>book()));
+$('#rent').onclick = ()=>book(); $('#totBook').onclick=()=>book(); $('#offer').onclick=()=>book('offer');
+$$('.js-night').forEach(b=>b.addEventListener('click', ()=>{
+  openMod(`<div class="mh"><h3>Night drive, last Friday</h3><button data-x aria-label="Close">×</button></div>
+  <p style="color:var(--dm);font-size:14px;margin:10px 0 16px">Seats are first come. Tell us who you are and which car you want, we hold the seat for 24 hours.</p>
+  <form class="fl2" id="nf"><label>Name<input required placeholder="First and last"></label><label>Phone<input type="tel" required placeholder="(305) 000-0000"></label>
+  <label>Car<select>${F.map(c=>`<option>${c.name}</option>`).join('')}</select></label><button class="btn b-red" style="padding:15px">Save my seat</button></form>`);
+  $('#nf').onsubmit=e=>{ e.preventDefault(); openMod(`<div class="mh"><span></span><button data-x>×</button></div><div class="ok"><i>✓</i><h3>Seat saved.</h3><p>We send the route and meeting point the Tuesday before.</p></div>`); };
+}));
+
+let tt; function toast(t){ const el=$('#toast'); el.textContent=t; el.classList.add('on'); clearTimeout(tt); tt=setTimeout(()=>el.classList.remove('on'),2200); }
+</script>
+</body>
+</html>

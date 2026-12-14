@@ -7,7 +7,7 @@
 <meta name="description" content="Verbena is a flower studio in Little River, Miami. Same-day delivery across the city, weekly subscriptions and event florals.">
 <meta property="og:title" content="Verbena · Flower studio, Miami">
 <meta property="og:description" content="Order by 2 pm for same-day delivery across Miami.">
-<meta property="og:image" content="https://d2ol7oe51mr4n9.cloudfront.net/user_3H301t0xiNbigfM8Pw2kMDdGfDE/af2ff3e7-80bb-4bc9-9e17-ee51a14ad3c2.webp">
+<meta property="og:image" content="https://d2ol7oe51mr4n9.cloudfront.net/user_3H301t0xiNbigfM8Pw2kMDdGfDE/477e88af-ee19-45c0-ae5f-6dc0eb010895.webp">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/bodoni-moda@5/index.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/bodoni-moda@5/wght-italic.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/dm-sans@5/index.css">
@@ -42,12 +42,13 @@ section{padding:clamp(72px,10vw,140px) 0}
 
 .strip{background:var(--moss);color:var(--bg);font-size:13px;text-align:center;padding:9px 16px;font-variant-numeric:tabular-nums}
 .strip b{font-weight:500;color:var(--blush)}
-nav{position:fixed;top:38px;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:18px var(--pad);color:#fff;transition:background .4s,color .4s,top .4s,padding .4s}
+nav{position:fixed;top:38px;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:18px var(--pad);color:var(--ink);transition:background .4s,color .4s,top .4s,padding .4s}
 nav.solid{top:0;background:rgba(244,239,232,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--ink);border-bottom:1px solid var(--line);padding:14px var(--pad)}
 .logo{font-family:var(--serif);font-size:30px;font-weight:500;letter-spacing:.02em}
 .logo i{font-weight:400}
 nav .links{display:flex;gap:30px;font-size:14px}
 nav .cta{height:42px;padding:0 20px;border-radius:999px;border:1px solid currentColor;font-size:14px;display:flex;align-items:center}
+nav .cta{background:var(--moss);color:var(--bg);border-color:var(--moss)}
 nav.solid .cta{background:var(--moss);color:var(--bg);border-color:var(--moss)}
 @media(max-width:860px){nav .links{display:none}}
 
@@ -63,6 +64,40 @@ nav.solid .cta{background:var(--moss);color:var(--bg);border-color:var(--moss)}
 .cd .t{font-family:var(--serif);font-size:44px;line-height:1;letter-spacing:.01em}
 .cd small{display:block;font-size:13px;opacity:.8;margin-top:6px}
 @media(max-width:860px){.hero .hin{grid-template-columns:1fr}}
+
+/* scroll chapters */
+.chap{position:relative;height:340vh;background:#F2EDE6}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.stage video,.stage .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stage .poster{transition:opacity .4s}.stage video{opacity:0;transition:opacity .4s}
+.stage.ready video{opacity:1}.stage.ready .poster{opacity:0}
+.num{position:absolute;left:var(--pad);bottom:clamp(24px,5vh,56px);font-family:var(--serif);font-size:clamp(40px,5vw,72px);line-height:1;z-index:2}
+.copy{position:absolute;right:var(--pad);top:50%;transform:translateY(-50%);width:min(340px,34vw);z-index:2}
+.copy h2{font-size:clamp(42px,5vw,80px)}
+.copy p{margin-top:16px;font-size:15px;color:var(--mute);max-width:300px}
+.copy .eyebrow{margin-bottom:14px}
+.left .copy{right:auto;left:var(--pad)}.left .num{left:auto;right:var(--pad)}
+.fade{opacity:0;transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}.fade.on{opacity:1}
+.htitle{position:absolute;left:var(--pad);top:48%;transform:translateY(-50%);z-index:2;max-width:40vw}
+.htitle h1{font-size:clamp(54px,8vw,140px)}
+.htitle p{margin-top:20px;max-width:330px;color:var(--mute)}
+.cd2{display:inline-flex;flex-direction:column;margin-top:22px;border:1px solid var(--line);border-radius:16px;padding:12px 16px;background:rgba(251,248,243,.7);backdrop-filter:blur(8px);font-variant-numeric:tabular-nums}
+.cd2 .t{font-family:var(--serif);font-size:30px;line-height:1}
+.cd2 small{font-size:12px;color:var(--mute);margin-top:4px}
+.rail{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:14px;transition:opacity .4s}
+.rail.off{opacity:0;pointer-events:none}
+.rail a{display:flex;align-items:center;gap:10px;justify-content:flex-end;font-size:11px;color:var(--mute);letter-spacing:.12em}
+.rail a span{opacity:0;transition:opacity .3s}.rail a:hover span,.rail a.on span{opacity:1}
+.rail a i{width:6px;height:6px;border-radius:50%;background:rgba(30,42,34,.25);transition:.3s}
+.rail a.on i{background:var(--moss);height:20px;border-radius:3px}
+.pbar{position:fixed;left:0;top:0;height:2px;background:var(--coral);z-index:60;width:0}
+@media(max-width:860px){
+ .rail{display:none}
+ .stage video,.stage .poster{top:96px;left:50%;right:auto;bottom:auto;width:150vw;height:calc(150vw * .5625);transform:translateX(-50%);-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent);mask-image:linear-gradient(180deg,#000 82%,transparent)}
+ .copy,.left .copy,.htitle{left:var(--pad);right:var(--pad);top:auto;bottom:max(28px,4svh);transform:none;width:auto;max-width:none}
+ .copy h2{font-size:42px}.htitle h1{font-size:52px}.copy p,.htitle p{max-width:none;font-size:14px;margin-top:10px}
+ .num,.left .num{left:auto;right:var(--pad);top:104px;bottom:auto;font-size:24px;color:var(--mute)}
+}
 
 .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
 .head h2{font-size:clamp(42px,6.2vw,92px)}
@@ -158,6 +193,7 @@ footer{padding:28px var(--pad) 40px;display:flex;justify-content:space-between;g
 .toast{opacity:0;position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--moss);color:var(--bg);padding:14px 22px;border-radius:999px;font-size:14px;z-index:100;transition:transform .45s cubic-bezier(.2,.8,.2,1);max-width:92vw;text-align:center}
 .toast.on{transform:translate(-50%,0);opacity:1}
 .mbar{display:none}
+body:not(.past) .mbar{display:none!important}
 @media(max-width:860px){.mbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:60}.mbar .btn{flex:1;box-shadow:0 10px 30px -10px rgba(0,0,0,.4)}body{padding-bottom:76px}}
 </style>
 </head>
@@ -169,20 +205,54 @@ footer{padding:28px var(--pad) 40px;display:flex;justify-content:space-between;g
   <a href="#shop" class="cta">Send flowers</a>
 </nav>
 
-<header class="hero">
-  <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3H301t0xiNbigfM8Pw2kMDdGfDE/bd860506-8e8e-4617-80cf-5cb1721f8361.webp" alt="Verbena flower studio with buckets of roses, anthurium and palm fronds in afternoon light">
-  <div class="hin">
-    <div class="reveal">
-      <p class="eyebrow" style="color:rgba(255,255,255,.75);margin-bottom:16px">Flower studio &middot; Little River, Miami</p>
+<div class="pbar" id="pbar"></div>
+<div class="rail" id="rail"><a href="#c1" class="on"><span>01 Bloom</span><i></i></a><a href="#c2"><span>02 Build</span><i></i></a><a href="#c3"><span>03 Deliver</span><i></i></a></div>
+
+<div class="chap" id="c1" data-video="https://d2ol7oe51mr4n9.cloudfront.net/user_3H301t0xiNbigfM8Pw2kMDdGfDE/55319f45-d02b-4545-8430-a3ece631ac5b.mp4">
+  <div class="stage">
+    <img class="poster" src="https://d2ol7oe51mr4n9.cloudfront.net/user_3H301t0xiNbigfM8Pw2kMDdGfDE/b2c669e3-8da8-43cc-98d2-26dbfe1a0577.webp" alt="A single blush rose bud floating with drifting petals">
+    <video muted playsinline preload="auto"></video>
+    <div class="htitle fade on" data-show="0,.42">
+      <p class="eyebrow" style="margin-bottom:16px">Flower studio &middot; Little River, Miami</p>
       <h1 class="serif">Flowers that<br>say it <span class="it">for you.</span></h1>
+      <p>Grown for the season, built by hand every morning and at their door the same afternoon. Scroll to watch one open.</p>
     </div>
-    <div class="reveal">
-      <p>Hand-tied in our studio every morning and at their door the same afternoon. No wire-service filler, no sad carnations.</p>
-      <div class="ctas"><a href="#shop" class="btn btn-light">Shop by occasion &rarr;</a></div>
-      <div class="cd" style="margin-top:18px"><div class="t" id="cdH">--:--:--</div><small id="cdL">left for same-day delivery</small></div>
+    <div class="copy fade" data-show=".55,1.01">
+      <p class="eyebrow">01 &middot; Bloom</p>
+      <h2 class="serif">Cut at<br><span class="it">first light.</span></h2>
+      <p>Our roses come in at 6 am and open in the studio, never in a warehouse cooler.</p>
     </div>
+    <div class="num fade" data-show=".3,1.01">01</div>
   </div>
-</header>
+</div>
+
+<div class="chap left" id="c2" data-video="https://d2ol7oe51mr4n9.cloudfront.net/user_3H301t0xiNbigfM8Pw2kMDdGfDE/d0306c84-e98b-4ba8-9394-460981dd01cc.mp4">
+  <div class="stage">
+    <img class="poster" src="https://d2ol7oe51mr4n9.cloudfront.net/user_3H301t0xiNbigfM8Pw2kMDdGfDE/bb3c48ca-2e89-4f47-8db1-3582252254b7.webp" alt="Flower stems floating apart before being tied into a bouquet">
+    <video muted playsinline preload="auto"></video>
+    <div class="copy fade" data-show=".12,1.01">
+      <p class="eyebrow">02 &middot; Build</p>
+      <h2 class="serif">Tied by hand,<br><span class="it">stem by stem.</span></h2>
+      <p>Every bouquet is designed for the person getting it. No wire-service filler and no sad carnations.</p>
+    </div>
+    <div class="num">02</div>
+  </div>
+</div>
+
+<div class="chap" id="c3" data-video="https://d2ol7oe51mr4n9.cloudfront.net/user_3H301t0xiNbigfM8Pw2kMDdGfDE/ba0c4d5b-ac0a-465b-859c-e94910dc6df2.mp4" style="height:280vh">
+  <div class="stage">
+    <img class="poster" src="https://d2ol7oe51mr4n9.cloudfront.net/user_3H301t0xiNbigfM8Pw2kMDdGfDE/f8690a08-c69a-49cc-80fe-4bf16db184b3.webp" alt="Finished bouquet in a sage vase floating above a stone pedestal">
+    <video muted playsinline preload="auto"></video>
+    <div class="copy fade" data-show=".12,1.01">
+      <p class="eyebrow">03 &middot; Deliver</p>
+      <h2 class="serif">At their door<br><span class="it">this afternoon.</span></h2>
+      <p>Order by 2 pm for same-day delivery across Miami. We text you a photo before it leaves.</p>
+      <div class="cd2"><span class="t" id="cdH">--:--:--</span><small id="cdL">left for same-day delivery</small></div>
+      <div style="margin-top:18px"><a href="#shop" class="btn btn-moss">Shop by occasion &rarr;</a></div>
+    </div>
+    <div class="num">03</div>
+  </div>
+</div>
 
 <section id="shop">
   <div class="wrap">
@@ -272,7 +342,17 @@ $('#occ').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
 function cut(){const n=new Date(),c=new Date(n);c.setHours(14,0,0,0);const day=n.getDay();let same=n<c&&day!==0;let ms=c-n;if(!same){const t=new Date(n);t.setDate(t.getDate()+(day===6?2:1));t.setHours(14,0,0,0);ms=t-n}const h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4),s=Math.floor(ms%6e4/1e3),f=v=>String(v).padStart(2,'0'),str=`${f(h)}:${f(m)}:${f(s)}`;$('#cdS').textContent=str;$('#cdH').textContent=str;if(!same){const nd=day===6?'Monday':'tomorrow';$('#strip').innerHTML=`Order now for delivery <b id="cdS">${nd}</b> afternoon. Same-day resumes at 9 am.`;$('#cdH').textContent=nd==='Monday'?'Mon, 12\u20136 pm':'Tomorrow';$('#cdL').textContent='next delivery window. Order now to lock it in.'}return same}
 let SAME=cut();setInterval(()=>{SAME=cut()},1000);
 // nav
-const nav=$('#nav');addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>innerHeight*.6),{passive:true});
+const nav=$('#nav');
+const chaps=$$('.chap').map(el=>{const v=el.querySelector('video'),st=el.querySelector('.stage');v.src=el.dataset.video;const c={el,v,st,cur:0,target:0,dur:0};v.addEventListener('loadedmetadata',()=>{c.dur=v.duration;v.currentTime=.001});v.addEventListener('seeked',()=>st.classList.add('ready'),{once:true});return c});
+let unl=false;const unlock=()=>{if(unl)return;unl=true;chaps.forEach(c=>{const p=c.v.play();if(p)p.then(()=>c.v.pause()).catch(()=>{})})};addEventListener('touchstart',unlock,{passive:true,once:true});addEventListener('pointerdown',unlock,{once:true});
+const prog=el=>{const r=el.getBoundingClientRect(),h=el.offsetHeight-innerHeight;return Math.min(1,Math.max(0,-r.top/h))};
+function onScroll(){const d=document.documentElement;$('#pbar').style.width=(scrollY/(d.scrollHeight-innerHeight)*100)+'%';
+ chaps.forEach(c=>{const p=prog(c.el);c.target=p;c.el.querySelectorAll('[data-show]').forEach(t=>{const[a,b]=t.dataset.show.split(',').map(Number);t.classList.toggle('on',p>=a&&p<b)})});
+ let act=0;if($('#c3').getBoundingClientRect().top<innerHeight*.5)act=2;else if($('#c2').getBoundingClientRect().top<innerHeight*.5)act=1;$$('#rail a').forEach((a,i)=>a.classList.toggle('on',i===act));
+ const sh=$('#shop').getBoundingClientRect().top;$('#rail').classList.toggle('off',sh<innerHeight*.6);nav.classList.toggle('solid',sh<90||scrollY>40);document.body.classList.toggle('past',sh<innerHeight);}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+(function tick(){chaps.forEach(c=>{if(!c.dur)return;c.cur+=(c.target-c.cur)*.14;const t=Math.min(c.dur-.05,c.cur*c.dur);if(Math.abs(c.v.currentTime-t)>.012&&!c.v.seeking)c.v.currentTime=t});requestAnimationFrame(tick)})();
+$('#rail').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();scrollTo({top:$(a.getAttribute('href')).offsetTop,behavior:'smooth'})});
 // modal
 let cur=null,add=0,dayIdx=0;
 function days(){const n=new Date(),out=[];for(let i=0;out.length<3;i++){const d=new Date(n);d.setDate(n.getDate()+i);if(d.getDay()===0)continue;if(i===0&&!SAME)continue;out.push(i===0?'Today':i===1?'Tomorrow':d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}))}return out}

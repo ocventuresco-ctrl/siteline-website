@@ -214,7 +214,7 @@ const cv=$('#petals'),cx=cv.getContext('2d');let W,H,dpr=Math.min(2,devicePixelR
 function size(){W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}size();addEventListener('resize',size);
 function mk(y){return{x:Math.random()*W,y:y??-20-Math.random()*H*.3,s:8+Math.random()*14,vy:.5+Math.random()*1.1,vx:-.3+Math.random()*.9,r:Math.random()*6.28,vr:-.03+Math.random()*.06,f:Math.random()*6.28,vf:.02+Math.random()*.05,c:petalColors[Math.random()*petalColors.length|0],z:.5+Math.random()*.8}}
 for(let i=0;i<(innerWidth<700?22:42);i++)P.push(mk(Math.random()*H));
-function burst(){for(let i=0;i<(innerWidth<700?14:26);i++){const p=mk(-10-Math.random()*200);P.push(p)}P.forEach(p=>{if(Math.random()<.6)p.c=petalColors[Math.random()*petalColors.length|0]})}
+function burst(){for(let i=0;i<(innerWidth<700?14:26);i++){const p=mk(-10-Math.random()*200);P.push(p)}P.forEach(p=>{p.c=petalColors[Math.random()*petalColors.length|0]})}
 function petal(p){cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.scale(Math.cos(p.f)*p.z,p.z);cx.fillStyle=p.c;cx.globalAlpha=.9;cx.beginPath();cx.moveTo(0,-p.s);cx.bezierCurveTo(p.s*.9,-p.s*.6,p.s*.7,p.s*.7,0,p.s);cx.bezierCurveTo(-p.s*.7,p.s*.7,-p.s*.9,-p.s*.6,0,-p.s);cx.fill();cx.globalAlpha=.25;cx.fillStyle='#fff';cx.beginPath();cx.ellipse(-p.s*.15,-p.s*.2,p.s*.18,p.s*.5,0,0,6.28);cx.fill();cx.restore()}
 (function loop(){cx.clearRect(0,0,W,H);for(let i=P.length-1;i>=0;i--){const p=P[i];p.y+=p.vy*p.z;p.x+=p.vx+Math.sin(p.f)*.4;p.r+=p.vr;p.f+=p.vf;if(p.y>H+30){if(P.length>(innerWidth<700?30:56))P.splice(i,1);else Object.assign(p,mk())}else petal(p)}requestAnimationFrame(loop)})();
 // add to bag

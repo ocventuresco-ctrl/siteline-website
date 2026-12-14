@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maison Vauré · Eaux de parfum, Miami</title>
+<meta name="description" content="Maison Vauré makes small-batch eaux de parfum in Miami. Find your scent in three questions or start with the discovery set.">
+<meta property="og:title" content="Maison Vauré · Eaux de parfum">
+<meta property="og:description" content="Liquid gold, poured slowly. Find your scent in three questions.">
+<meta property="og:image" content="https://d2ol7oe51mr4n9.cloudfront.net/user_3H301t0xiNbigfM8Pw2kMDdGfDE/91ebd6fc-d7cc-443c-8580-b357436053c7.webp">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/playfair-display@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/playfair-display@5/wght-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/dm-sans@5/index.css">
+<style>
+:root{--bg:#EFE6DC;--card:#F7F1EA;--ink:#221B14;--mute:#7C6F62;--line:rgba(34,27,20,.12);--gold:#B8893A;--gold2:#D8B06A;
+--serif:'Playfair Display Variable','Playfair Display',ui-serif,serif;--sans:'DM Sans Variable','DM Sans',system-ui,sans-serif;--pad:clamp(20px,4vw,64px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}img{display:block;max-width:100%}
+.serif{font-family:var(--serif);font-weight:400;line-height:1;letter-spacing:-.015em}
+.it{font-style:italic}
+.eyebrow{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--mute)}
+nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:20px var(--pad);transition:background .4s}
+nav.solid{background:rgba(239,230,220,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.logo{font-family:var(--serif);font-size:22px;letter-spacing:.18em;text-transform:uppercase}
+.logo small{font-family:var(--sans);font-size:9px;letter-spacing:.3em;display:block;color:var(--mute);margin-bottom:2px}
+nav .links{display:flex;gap:28px;font-size:13px;color:var(--mute)}nav .links a:hover{color:var(--ink)}
+.pill{height:40px;padding:0 18px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:13px;display:inline-flex;align-items:center;gap:8px;transition:background .3s}
+.pill:hover{background:var(--gold)}
+.pill .n{background:var(--gold);border-radius:9px;min-width:18px;height:18px;font-size:11px;display:grid;place-items:center;padding:0 5px}
+@media(max-width:820px){nav .links{display:none}}
+
+.chap{position:relative;height:340vh;background:#EDD8C9}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.stage video,.stage .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+@media(min-width:821px){.stage video,.stage .poster{top:64px;height:calc(100% - 64px)}}
+.stage .poster{transition:opacity .4s}.stage video{opacity:0;transition:opacity .4s}
+.stage.ready video{opacity:1}.stage.ready .poster{opacity:0}
+.num{position:absolute;left:var(--pad);bottom:clamp(24px,5vh,56px);font-family:var(--serif);font-style:italic;font-size:clamp(40px,5vw,72px);line-height:1;z-index:2;color:var(--gold)}
+.copy{position:absolute;right:var(--pad);top:50%;transform:translateY(-50%);width:min(330px,30vw);z-index:2}
+.copy h2{font-size:clamp(40px,4.8vw,78px)}
+.copy h2 .it{color:var(--gold)}
+.copy p{margin-top:16px;font-size:15px;color:var(--mute)}
+.copy .eyebrow{margin-bottom:14px}
+.left .copy{right:auto;left:var(--pad)}.left .num{left:auto;right:var(--pad)}
+.fade{opacity:0;transition:opacity .7s}.fade.on{opacity:1}
+.htitle{position:absolute;left:var(--pad);top:50%;transform:translateY(-50%);z-index:2;max-width:34vw}
+.htitle h1{font-size:clamp(52px,7.4vw,128px)}
+.htitle h1 .it{color:var(--gold)}
+.htitle p{margin-top:20px;max-width:320px;color:var(--mute)}
+.rail{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:14px;transition:opacity .4s}
+.rail.off{opacity:0;pointer-events:none}
+.rail a{display:flex;align-items:center;gap:10px;justify-content:flex-end;font-size:11px;color:var(--mute);letter-spacing:.12em}
+.rail a span{opacity:0;transition:opacity .3s}.rail a:hover span,.rail a.on span{opacity:1}
+.rail a i{width:6px;height:6px;border-radius:50%;background:rgba(34,27,20,.25);transition:.3s}
+.rail a.on i{background:var(--gold);height:20px;border-radius:3px}
+.pbar{position:fixed;left:0;top:0;height:2px;background:var(--gold);z-index:60;width:0}
+@media(max-width:820px){
+ .rail{display:none}
+ .stage video,.stage .poster{top:84px;left:50%;right:auto;bottom:auto;width:132vw;height:calc(132vw * .5625);transform:translateX(-50%);object-fit:cover}
+ .copy,.left .copy,.htitle{left:var(--pad);right:var(--pad);top:auto;bottom:max(28px,4svh);transform:none;width:auto;max-width:none}
+ .copy h2{font-size:40px}.htitle h1{font-size:50px}.copy p,.htitle p{max-width:none;font-size:14px;margin-top:10px}
+ .num,.left .num{left:auto;right:var(--pad);top:90px;bottom:auto;font-size:26px}
+}
+
+section.block{padding:clamp(80px,12vw,160px) var(--pad);max-width:1440px;margin:0 auto}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:48px}
+.head h2{font-size:clamp(46px,6.6vw,104px)}.head h2 .it{color:var(--gold)}
+.head p{max-width:360px;color:var(--mute)}
+.shop{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.fr{display:flex;flex-direction:column;gap:12px}
+.fr .ph{border-radius:20px;overflow:hidden;aspect-ratio:4/5;position:relative;background:#E8DED2}
+.fr .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.fr:hover .ph img{transform:scale(1.04)}
+.fr .lbl{position:absolute;left:35%;width:28%;top:38%;height:16%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.fr:hover .lbl{transform:scale(1.04)}
+.fr .lbl b{font-family:var(--serif);font-weight:400;font-size:clamp(9px,.95vw,14px);letter-spacing:.2em;text-transform:uppercase}
+.fr .lbl small{font-family:var(--serif);font-style:italic;font-size:clamp(8px,.8vw,12px);margin-top:2px;color:var(--mute)}
+@media(max-width:900px){.fr .lbl b{font-size:3.2vw}.fr .lbl small{font-size:2.6vw}}
+.fr .tag{position:absolute;left:12px;top:12px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;background:var(--card);border-radius:999px;padding:5px 11px}
+.fr h3{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1}
+.fr .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.notes{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:13px}
+.notes dt{color:var(--mute);font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding-top:2px}
+.sizes{display:flex;gap:6px}
+.sizes button{flex:1;height:38px;border-radius:999px;border:1px solid var(--line);font-size:13px}
+.sizes button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.add{height:48px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:14px;transition:background .3s}.add:hover{background:var(--gold)}
+@media(max-width:900px){.shop{grid-template-columns:1fr}}
+
+.quiz{background:var(--ink);color:var(--bg);border-radius:clamp(24px,3vw,40px);padding:clamp(28px,5vw,72px);display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,5vw,80px)}
+.quiz .eyebrow{color:rgba(239,230,220,.55)}
+.quiz h2{font-size:clamp(42px,5.4vw,84px);margin:14px 0 16px}.quiz h2 .it{color:var(--gold2)}
+.quiz .intro p{color:rgba(239,230,220,.7);max-width:340px}
+.qstep{display:none}.qstep.on{display:block;animation:qin .5s cubic-bezier(.2,.7,.2,1)}
+@keyframes qin{from{opacity:0;transform:translateY(12px)}}
+.qstep h3{font-family:var(--serif);font-weight:400;font-size:clamp(26px,2.6vw,38px);margin-bottom:18px}
+.qopts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.qopts button{text-align:left;border:1px solid rgba(239,230,220,.2);border-radius:16px;padding:16px 18px;transition:.25s;font-size:15px}
+.qopts button small{display:block;font-size:12px;color:rgba(239,230,220,.55);margin-top:2px}
+.qopts button:hover{border-color:var(--gold2);background:rgba(216,176,106,.08)}
+.qprog{display:flex;gap:6px;margin-bottom:22px}.qprog i{flex:1;height:2px;background:rgba(239,230,220,.15)}.qprog i.on{background:var(--gold2)}
+.res{display:none;grid-template-columns:140px 1fr;gap:22px;align-items:center}.res.on{display:grid;animation:qin .5s}
+.res img{border-radius:16px;aspect-ratio:4/5;object-fit:cover}
+.res h3{font-family:var(--serif);font-weight:400;font-size:40px;line-height:1;color:var(--gold2)}
+.res p{color:rgba(239,230,220,.7);margin:10px 0 18px}
+.res .pill{background:var(--gold);color:var(--ink)}
+.again{font-size:13px;color:rgba(239,230,220,.6);margin-left:14px;text-decoration:underline}
+@media(max-width:900px){.quiz{grid-template-columns:1fr}.qopts{grid-template-columns:1fr}.res{grid-template-columns:100px 1fr}}
+
+.disc{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,80px);align-items:center;border-top:1px solid var(--line);padding-top:56px}
+.disc h2{font-size:clamp(42px,5.6vw,88px)}.disc h2 .it{color:var(--gold)}
+.disc p{color:var(--mute);max-width:420px;margin:18px 0 26px}
+.vials{display:flex;gap:18px;justify-content:center;align-items:flex-end;height:240px}
+.vial{width:46px;border-radius:10px 10px 14px 14px;position:relative;border:1px solid rgba(34,27,20,.15);background:rgba(255,255,255,.35);overflow:hidden;box-shadow:inset 0 0 0 4px rgba(255,255,255,.25)}
+.vial::before{content:"";position:absolute;left:-1px;right:-1px;top:-22px;height:22px;background:linear-gradient(#D8B06A,#9C7330);border-radius:6px 6px 0 0}
+.vial i{position:absolute;left:0;right:0;bottom:0;height:72%}
+.vial span{position:absolute;bottom:-26px;left:50%;transform:translateX(-50%);font-size:11px;color:var(--mute);white-space:nowrap}
+@media(max-width:900px){.disc{grid-template-columns:1fr}}
+
+.big{font-family:var(--serif);font-size:clamp(80px,17vw,280px);line-height:.85;text-align:center;letter-spacing:.04em;color:#E2D6C8;padding-top:60px;user-select:none;text-transform:uppercase}
+footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:24px var(--pad) 36px;border-top:1px solid var(--line);font-size:12px;color:var(--mute)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);opacity:0;background:var(--ink);color:var(--bg);padding:14px 22px;border-radius:999px;font-size:14px;z-index:100;transition:.45s cubic-bezier(.2,.8,.2,1);max-width:92vw;text-align:center}
+.toast.on{transform:translate(-50%,0);opacity:1}
+</style>
+</head>
+<body>
+<div class="pbar" id="pbar"></div>
+<nav id="nav">
+  <a href="#" class="logo"><small>Maison</small>Vauré</a>
+  <div class="links"><a href="#c1">The craft</a><a href="#shop">Fragrances</a><a href="#quiz">Find your scent</a><a href="#disc">Discovery set</a></div>
+  <a href="#shop" class="pill">Bag <span class="n" id="bagN">0</span></a>
+</nav>
+<div class="rail" id="rail"><a href="#c1" class="on"><span>01 Pour</span><i></i></a><a href="#c2"><span>02 Notes</span><i></i></a><a href="#c3"><span>03 Wear</span><i></i></a></div>
+
+<div class="chap" id="c1" data-video="https://d2ol7oe51mr4n9.cloudfront.net/user_3H301t0xiNbigfM8Pw2kMDdGfDE/f9449549-46ab-416a-b8d9-d5be251198da.mp4">
+  <div class="stage">
+    <img class="poster" src="https://d2ol7oe51mr4n9.cloudfront.net/user_3H301t0xiNbigfM8Pw2kMDdGfDE/375fb44f-0b49-4167-9f33-ba68204dc3c5.webp" alt="A ribbon of liquid gold perfume swirling in the air">
+    <video muted playsinline preload="auto"></video>
+    <div class="htitle fade on" data-show="0,.4">
+      <p class="eyebrow" style="margin-bottom:18px">Eaux de parfum &middot; Miami</p>
+      <h1 class="serif">Liquid gold,<br><span class="it">poured slowly.</span></h1>
+      <p>Small-batch fragrances, aged for eight weeks before they ever touch a bottle. Scroll to watch one take shape.</p>
+    </div>
+    <div class="copy fade" data-show=".58,1.01">
+      <p class="eyebrow">01 &middot; Pour</p>
+      <h2 class="serif">Made in batches<br>of <span class="it">two hundred.</span></h2>
+      <p>Every bottle is filled, capped and numbered by hand in our studio in the Design District.</p>
+    </div>
+    <div class="num fade" data-show=".3,1.01">01</div>
+  </div>
+</div>
+
+<div class="chap left" id="c2" data-video="https://d2ol7oe51mr4n9.cloudfront.net/user_3H301t0xiNbigfM8Pw2kMDdGfDE/b4218046-a085-4e41-a833-92f82d3c5eae.mp4">
+  <div class="stage">
+    <img class="poster" src="https://d2ol7oe51mr4n9.cloudfront.net/user_3H301t0xiNbigfM8Pw2kMDdGfDE/26f3484e-7323-4e44-8f84-a79bfa37f5d9.webp" alt="A faceted perfume bottle surrounded by floating bergamot, jasmine, vanilla and amber">
+    <video muted playsinline preload="auto"></video>
+    <div class="copy fade" data-show=".12,1.01">
+      <p class="eyebrow">02 &middot; Notes</p>
+      <h2 class="serif">Real ingredients,<br><span class="it">nothing hidden.</span></h2>
+      <p>Calabrian bergamot, Egyptian jasmine, Madagascan vanilla and amber resin. Every note is listed on the bottle.</p>
+    </div>
+    <div class="num">02</div>
+  </div>
+</div>
+
+<div class="chap" id="c3" data-video="https://d2ol7oe51mr4n9.cloudfront.net/user_3H301t0xiNbigfM8Pw2kMDdGfDE/b5a67839-7b33-4e31-ba01-8a789bb8296a.mp4" style="height:280vh">
+  <div class="stage">
+    <img class="poster" src="https://d2ol7oe51mr4n9.cloudfront.net/user_3H301t0xiNbigfM8Pw2kMDdGfDE/17f083af-8b25-43ae-95a4-084fa8d8f8cd.webp" alt="Perfume bottle on a travertine pedestal releasing a fine golden mist">
+    <video muted playsinline preload="auto"></video>
+    <div class="copy fade" data-show=".12,1.01">
+      <p class="eyebrow">03 &middot; Wear</p>
+      <h2 class="serif">Lasts past<br><span class="it">midnight.</span></h2>
+      <p>25% oil concentration, so two sprays carry you from a morning meeting to a late dinner.</p>
+      <a href="#quiz" class="pill" style="margin-top:22px;height:46px;padding:0 22px">Find your scent &rarr;</a>
+    </div>
+    <div class="num">03</div>
+  </div>
+</div>
+
+<section class="block" id="shop">
+  <div class="head"><div><p class="eyebrow" style="margin-bottom:14px">The collection</p><h2 class="serif">Three scents.<br><span class="it">One signature.</span></h2></div><p>Each one opens bright, warms on the skin and settles into something that smells like you.</p></div>
+  <div class="shop" id="frs"></div>
+</section>
+
+<section class="block" id="quiz" style="padding-top:0">
+  <div class="quiz">
+    <div class="intro"><p class="eyebrow">Find your scent</p><h2 class="serif">Three questions.<br><span class="it">One match.</span></h2><p>Tell us how you want to feel and we'll point you to the bottle. Takes about ten seconds.</p></div>
+    <div id="qwrap">
+      <div class="qprog"><i class="on"></i><i></i><i></i></div>
+      <div class="qstep on" data-q="0"><h3>When do you wear it most?</h3><div class="qopts"><button data-v="a">Daytime<small>Office, brunch, errands</small></button><button data-v="n">After dark<small>Dinners, dates, nights out</small></button><button data-v="j">Every day<small>One scent, always</small></button><button data-v="a">Vacation<small>Somewhere warm</small></button></div></div>
+      <div class="qstep" data-q="1"><h3>Pick a place.</h3><div class="qopts"><button data-v="a">Citrus grove<small>Sun, zest, open air</small></button><button data-v="j">Night garden<small>Blooms, soft and close</small></button><button data-v="n">Old library<small>Leather, wood, candlelight</small></button><button data-v="j">Fresh linen<small>Clean, skin, calm</small></button></div></div>
+      <div class="qstep" data-q="2"><h3>How should people react?</h3><div class="qopts"><button data-v="a">"You smell like summer"</button><button data-v="j">"You always smell so good"</button><button data-v="n">"What are you wearing?"</button><button data-v="n">They lean in closer</button></div></div>
+      <div class="res" id="res"><img id="rImg" alt=""><div><p class="eyebrow" style="color:rgba(239,230,220,.55)">Your match</p><h3 id="rName"></h3><p id="rWhy"></p><button class="pill" id="rAdd">Add to bag</button><button class="again" id="again">Start over</button></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="disc" style="padding-top:0">
+  <div class="disc">
+    <div>
+      <p class="eyebrow">Discovery set</p>
+      <h2 class="serif" style="margin-top:14px">Try all three<br><span class="it">for $28.</span></h2>
+      <p>Three 2 ml vials, enough for about a week of each. The $28 comes off your first full bottle, so the set is free when you find the one.</p>
+      <button class="pill" id="discGo" style="height:50px;padding:0 24px;font-size:15px">Get the discovery set &rarr;</button>
+    </div>
+    <div class="vials"><div class="vial" style="height:150px"><i style="background:linear-gradient(#E6B45A,#C98A2E)"></i><span>Ambre Soleil</span></div><div class="vial" style="height:170px"><i style="background:linear-gradient(#F3CFC6,#E2A89B)"></i><span>Jasmin Nu</span></div><div class="vial" style="height:150px"><i style="background:linear-gradient(#5A3A22,#2A1A0E)"></i><span>Vanille Noire</span></div></div>
+  </div>
+  <div class="big" aria-hidden="true">Vauré</div>
+</section>
+<footer><span>&copy; 2026 Maison Vauré. A concept site by <a href="/" style="text-decoration:underline">Siteline</a>.</span><span>Orders on this site are a demo.</span></footer>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+// scroll-scrubbed chapters
+const chaps=$$('.chap').map(el=>{const v=el.querySelector('video'),st=el.querySelector('.stage');v.src=el.dataset.video;const c={el,v,st,cur:0,target:0,dur:0};v.addEventListener('loadedmetadata',()=>{c.dur=v.duration;v.currentTime=.001});v.addEventListener('seeked',()=>st.classList.add('ready'),{once:true});return c});
+let unl=false;const unlock=()=>{if(unl)return;unl=true;chaps.forEach(c=>{const p=c.v.play();if(p)p.then(()=>c.v.pause()).catch(()=>{})})};addEventListener('touchstart',unlock,{passive:true,once:true});addEventListener('pointerdown',unlock,{once:true});
+const prog=el=>{const r=el.getBoundingClientRect(),h=el.offsetHeight-innerHeight;return Math.min(1,Math.max(0,-r.top/h))};
+function onScroll(){const d=document.documentElement;$('#pbar').style.width=(scrollY/(d.scrollHeight-innerHeight)*100)+'%';
+ chaps.forEach(c=>{const p=prog(c.el);c.target=p;c.el.querySelectorAll('[data-show]').forEach(t=>{const[a,b]=t.dataset.show.split(',').map(Number);t.classList.toggle('on',p>=a&&p<b)})});
+ let act=0;if($('#c3').getBoundingClientRect().top<innerHeight*.5)act=2;else if($('#c2').getBoundingClientRect().top<innerHeight*.5)act=1;$$('#rail a').forEach((a,i)=>a.classList.toggle('on',i===act));
+ const sh=$('#shop').getBoundingClientRect().top;$('#rail').classList.toggle('off',sh<innerHeight*.6);$('#nav').classList.toggle('solid',scrollY>30);}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+(function tick(){chaps.forEach(c=>{if(!c.dur)return;c.cur+=(c.target-c.cur)*.14;const t=Math.min(c.dur-.05,c.cur*c.dur);if(Math.abs(c.v.currentTime-t)>.012&&!c.v.seeking)c.v.currentTime=t});requestAnimationFrame(tick)})();
+$('#rail').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();scrollTo({top:$(a.getAttribute('href')).offsetTop,behavior:'smooth'})});
+// shop
+const FR={a:{n:'Ambre Soleil',sub:'Bright & warm',img:'https://d2ol7oe51mr4n9.cloudfront.net/user_3H301t0xiNbigfM8Pw2kMDdGfDE/125042f2-eec5-4290-9404-aa87e12ce010.webp',tag:'Bestseller',top:'Bergamot, mandarin',heart:'Orange blossom, neroli',base:'Amber, white musk',why:'Sunlit and easy. Citrus up top, warm amber underneath. The one people compliment at brunch.'},
+ j:{n:'Jasmin Nu',sub:'Soft & floral',img:'https://d2ol7oe51mr4n9.cloudfront.net/user_3H301t0xiNbigfM8Pw2kMDdGfDE/4a5ca9aa-ee13-4d49-a73d-f3e92a4835f0.webp',tag:'New',top:'Pear, pink pepper',heart:'Jasmine sambac, peony',base:'Cashmere wood, musk',why:'Clean skin and night-blooming jasmine. Close, soft, and you will wear it every single day.'},
+ n:{n:'Vanille Noire',sub:'Deep & smoky',img:'https://d2ol7oe51mr4n9.cloudfront.net/user_3H301t0xiNbigfM8Pw2kMDdGfDE/4093f21c-69ae-4e12-b235-95ee3bb0d4db.webp',tag:'For evening',top:'Black pepper, saffron',heart:'Leather, tobacco leaf',base:'Madagascan vanilla, oud',why:'Dark vanilla and smoke. The one that makes people ask what you are wearing.'}};
+const SZ=[['30 ml',95],['50 ml',135],['100 ml',195]];let bag=0;
+$('#frs').innerHTML=Object.entries(FR).map(([k,f])=>`<div class="fr" data-k="${k}"><div class="ph"><img src="${f.img}" alt="${f.n} perfume bottle" loading="lazy"><span class="lbl"><b>Vauré</b><small>${f.n}</small></span><span class="tag">${f.tag}</span></div><div class="row"><h3>${f.n}</h3><span class="pr">$${SZ[1][1]}</span></div><small style="color:var(--mute);margin-top:-6px">${f.sub} &middot; Eau de parfum</small><dl class="notes"><dt>Top</dt><dd>${f.top}</dd><dt>Heart</dt><dd>${f.heart}</dd><dt>Base</dt><dd>${f.base}</dd></dl><div class="sizes">${SZ.map((s,i)=>`<button class="${i===1?'on':''}" data-i="${i}">${s[0]}</button>`).join('')}</div><button class="add">Add to bag &middot; $${SZ[1][1]}</button></div>`).join('');
+$('#frs').addEventListener('click',e=>{const card=e.target.closest('.fr');if(!card)return;const sb=e.target.closest('.sizes button');
+ if(sb){card.querySelectorAll('.sizes button').forEach(x=>x.classList.toggle('on',x===sb));const p=SZ[sb.dataset.i][1];card.querySelector('.pr').textContent='$'+p;card.querySelector('.add').textContent='Add to bag · $'+p;return}
+ if(e.target.closest('.add')){bag++;$('#bagN').textContent=bag;toast(FR[card.dataset.k].n+', '+card.querySelector('.sizes .on').textContent+', added to your bag. (Demo)')}});
+// quiz
+let ans=[],step=0;
+$('#qwrap').addEventListener('click',e=>{const b=e.target.closest('.qopts button');if(!b)return;ans.push(b.dataset.v);step++;$$('.qprog i').forEach((x,i)=>x.classList.toggle('on',i<=step));$$('.qstep').forEach(s=>s.classList.toggle('on',+s.dataset.q===step));
+ if(step===3){const c={};ans.forEach(a=>c[a]=(c[a]||0)+1);const k=Object.keys(c).sort((x,y)=>c[y]-c[x])[0];const f=FR[k];$('#rImg').src=f.img;$('#rImg').alt=f.n;$('#rName').textContent=f.n;$('#rWhy').textContent=f.why;$('#rAdd').dataset.k=k;$('#res').classList.add('on');$('.qprog').style.display='none'}});
+$('#again').onclick=()=>{ans=[];step=0;$('#res').classList.remove('on');$('.qprog').style.display='';$$('.qprog i').forEach((x,i)=>x.classList.toggle('on',i===0));$$('.qstep').forEach(s=>s.classList.toggle('on',s.dataset.q==='0'))};
+$('#rAdd').onclick=e=>{bag++;$('#bagN').textContent=bag;toast(FR[e.target.dataset.k].n+', 50 ml, added to your bag. (Demo)')};
+$('#discGo').onclick=()=>{bag++;$('#bagN').textContent=bag;toast('Discovery set added. $28 comes off your first bottle. (Demo)')};
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),3400)}
+</script>
+</body>
+</html>

@@ -66,9 +66,10 @@ nav.solid .cta{background:var(--moss);color:var(--bg);border-color:var(--moss)}
 @media(max-width:860px){.hero .hin{grid-template-columns:1fr}}
 
 /* scroll chapters */
-.chap{position:relative;height:340vh;background:#F2EDE6}
+.chap{position:relative;height:340vh;background:#F1E4DA}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-.stage video,.stage .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stage video,.stage .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+@media(min-width:861px){.stage video,.stage .poster{top:70px;height:calc(100% - 70px)}}
 .stage .poster{transition:opacity .4s}.stage video{opacity:0;transition:opacity .4s}
 .stage.ready video{opacity:1}.stage.ready .poster{opacity:0}
 .num{position:absolute;left:var(--pad);bottom:clamp(24px,5vh,56px);font-family:var(--serif);font-size:clamp(40px,5vw,72px);line-height:1;z-index:2}
@@ -93,10 +94,10 @@ nav.solid .cta{background:var(--moss);color:var(--bg);border-color:var(--moss)}
 .pbar{position:fixed;left:0;top:0;height:2px;background:var(--coral);z-index:60;width:0}
 @media(max-width:860px){
  .rail{display:none}
- .stage video,.stage .poster{top:96px;left:50%;right:auto;bottom:auto;width:150vw;height:calc(150vw * .5625);transform:translateX(-50%);-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent);mask-image:linear-gradient(180deg,#000 82%,transparent)}
+ .stage video,.stage .poster{top:124px;left:50%;right:auto;bottom:auto;width:132vw;height:calc(132vw * .5625);transform:translateX(-50%);object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
  .copy,.left .copy,.htitle{left:var(--pad);right:var(--pad);top:auto;bottom:max(28px,4svh);transform:none;width:auto;max-width:none}
  .copy h2{font-size:42px}.htitle h1{font-size:52px}.copy p,.htitle p{max-width:none;font-size:14px;margin-top:10px}
- .num,.left .num{left:auto;right:var(--pad);top:104px;bottom:auto;font-size:24px;color:var(--mute)}
+ .num,.left .num{left:auto;right:var(--pad);top:128px;bottom:auto;font-size:24px;color:var(--mute)}
 }
 
 .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:36px}

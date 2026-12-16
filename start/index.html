@@ -74,8 +74,8 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:13px;color
   <section class="hero">
     <p class="eb">You're in</p>
     <h1>Let's build<br>your <em>site.</em></h1>
-    <p>Tell us about your business. It takes about 5 minutes, and it's everything we need to design your site. Don't overthink it, we'll fill in the gaps on a quick call.</p>
-    <div class="steps"><span><b>1</b> Tell us about you</span><span><b>2</b> 15 min call</span><span><b>3</b> Live in 5 to 7 days</span></div>
+    <p>Tell us about your business. It takes about 5 minutes, and it's everything we need to design your site. Don't overthink it, we'll fill in the gaps by text or email.</p>
+    <div class="steps"><span><b>1</b> Tell us about you</span><span><b>2</b> See your site in 5 to 7 days</span><span><b>3</b> Approve it, then pay</span></div>
   </section>
 
   <form id="f" action="https://formsubmit.co/hello@madebysiteline.com" method="POST" enctype="multipart/form-data">
@@ -148,7 +148,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:13px;color
 
     <div class="card">
       <h2><i>5</i>Last bit</h2>
-      <label>Interested in any add-ons? <small>No commitment, we'll talk about them on the call.</small></label>
+      <label>Interested in any add-ons? <small>No commitment, we'll confirm before adding anything.</small></label>
       <div class="chips">
         <label class="chip"><input type="checkbox" name="Add-ons" value="Online booking"><span>Online booking</span></label>
         <label class="chip"><input type="checkbox" name="Add-ons" value="Google profile care"><span>Google profile care</span></label>
@@ -157,27 +157,31 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:13px;color
         <label class="chip"><input type="checkbox" name="Add-ons" value="Logo design"><span>Logo design</span></label>
         <label class="chip"><input type="checkbox" name="Add-ons" value="Online store or menu"><span>Online store or menu</span></label>
       </div>
-      <label>Best time for a 15 minute call<input type="text" name="Best time to call" placeholder="e.g. weekdays after 5pm"></label>
+      <label>Best way to reach you<select name="Contact by"><option>Text</option><option>Email</option><option>Either</option></select></label>
+      <input type="hidden" name="Plan" id="planF"><input type="hidden" name="Add-ons from plan page" id="addF">
       <label>Anything else we should know?<textarea name="Notes" style="min-height:70px"></textarea></label>
     </div>
 
     <div class="send">
       <button type="submit" id="go">Send my details</button>
-      <p>Please don't include passwords here. If we need a login for your domain, we'll ask for it safely on our call.</p>
+      <p>Please don't include passwords here. If we need a login for your domain, we'll walk you through it safely, no password sharing.</p>
     </div>
   </form>
 
   <div class="done">
     <i>✓</i>
     <h2>Got it. We're on it.</h2>
-    <p>We'll reach out within a few hours to set up your 15 minute call.<br>Your site goes live 5 to 7 days after that.</p>
+    <p>We'll text or email you within a few hours to confirm.<br>You'll see your finished site in 5 to 7 days, and you don't pay anything until you approve it.</p>
     <p style="margin-top:18px"><a href="/" style="text-decoration:underline">Back to Siteline</a></p>
   </div>
 
   <footer><span>© 2026 Siteline, a service of OC Ventures LLC</span><span><a href="/terms/">Terms</a></span></footer>
 </div>
 <script>
-if (new URLSearchParams(location.search).get('sent')) document.body.classList.add('sent');
+const QS=new URLSearchParams(location.search);
+if (QS.get('sent')) document.body.classList.add('sent');
+if (QS.get('plan')) document.getElementById('planF').value=QS.get('plan');
+if (QS.get('addons')) document.getElementById('addF').value=QS.get('addons');
 const MAX = 10 * 1024 * 1024;
 function total(){ let t=0; document.querySelectorAll('input[type=file]').forEach(i=>[...i.files].forEach(f=>t+=f.size)); return t; }
 document.querySelectorAll('.drop input').forEach(inp=>inp.addEventListener('change',()=>{

@@ -195,8 +195,9 @@ footer{border-top:1px solid var(--line);padding:30px 0 100px;font-size:13px;colo
         <div class="faq">
           <details open><summary>Why is it $0 to build?</summary><p>Most small businesses do not have $3,000 sitting around for a website. We spread the cost over time instead, and earn your business every month by keeping the site working.</p></details>
           <details><summary>How is this different from Wix or Squarespace?</summary><p>With those, you build it, fix it and figure out SEO yourself. Here a real designer builds it, writes it, updates it when you ask, and you never log into anything.</p></details>
-          <details><summary>What do you need from me?</summary><p>Your logo if you have one, a few photos, your services and hours. A 15 minute call covers the rest.</p></details>
+          <details><summary>What do you need from me?</summary><p>Your logo if you have one, a few photos, your services and hours. A short form covers it, about 5 minutes. No calls needed: we handle everything by text or email.</p></details>
           <details><summary>Can I add things later?</summary><p>Yes. Add or remove any add-on whenever you want. It shows up on your next monthly bill.</p></details>
+          <details><summary>When do I pay?</summary><p>Not until you've seen your finished site and you're happy with it. Approve it, we send you a secure payment link, and your site goes live. Nothing is charged before that.</p></details>
           <details><summary>How do I pay?</summary><p>Card, Apple Pay or Cash App Pay through Stripe's secure checkout, billed monthly or yearly. You get a receipt every time and can update your card from a secure link.</p></details>
         </div>
       </div>
@@ -207,7 +208,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 100px;font-size:13px;colo
       <h3 class="d" style="margin-top:8px">Here is what you pay.</h3>
       <div class="rows" id="rows"></div>
       <div class="big"><span id="perL">Every month</span><b id="tot">$149<small>/mo</small></b></div>
-      <div class="today"><span id="dueL">Due today</span><b id="due">$149</b></div>
+      <div class="today"><span id="dueL">Due today</span><b id="due">$0</b></div>
       <a class="pill hot" id="go" href="#">Start my site</a>
       <p class="fine" id="fine"></p>
     </aside>
@@ -292,19 +293,17 @@ function render(){
   $('#rows').innerHTML = r;
   $('#perL').textContent = y ? 'Every year' : 'Every month';
   $('#tot').innerHTML = `${money(rec)}<small>${sfx()}</small>`;
-  $('#due').textContent = money(per(PLAN.monthly));
-  $('#dueL').textContent = (m.length||o.length) ? 'Due today (add-ons billed after your call)' : 'Due today';
+  $('#due').textContent = '$0';
+  $('#dueL').textContent = 'Due today';
   $('#mbL').textContent = `Your plan, ${y?'yearly':'monthly'}`;
   $('#mbT').textContent = money(rec) + sfx();
   $('#buyout').textContent = money(PLAN.buyout);
 
   const lines = [`Plan: ${PLAN.name}, billed ${y?'yearly':'monthly'} (${money(rec)}${sfx()})`, ...m.map(a=>`+ ${a.name}`), ...o.map(a=>`+ ${a.name} (one-time)`)];
-  $('#go').href = PLAN.checkout[billing];
+  $('#go').href = '/start/?plan=' + (y?'yearly':'monthly') + (sel.size ? '&addons=' + encodeURIComponent([...m,...o].map(a=>a.name).join(', ')) : '');
   $('#go').textContent = y ? 'Start my site, billed yearly' : 'Start my site';
   const extras = m.length + o.length;
-  $('#fine').innerHTML = extras
-    ? `Checkout starts your ${PLAN.name.toLowerCase()} at ${money(per(PLAN.monthly))}${sfx()}. We add the ${extras} add-on${extras>1?'s':''} you picked to your plan after a quick call, so you only pay for ${extras>1?'them':'it'} once we confirm the details.`
-    : `Secure checkout by Stripe. No contract, cancel anytime. Prefer to talk first? <a href="mailto:${PLAN.email}?subject=Siteline%20Plan%20question" style="text-decoration:underline">Email us</a>.`;
+  $('#fine').innerHTML = `Pay nothing until you've seen your finished site. Fill out a 5 minute form, we build it, and you only pay ${money(per(PLAN.monthly))}${sfx()}${extras?' plus your add-ons':''} once you approve it. No calls, no contract.`;
 }
 render();
 

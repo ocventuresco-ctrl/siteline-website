@@ -66,6 +66,21 @@ section{padding:clamp(96px,14vw,180px) 0;position:relative}
 .cur-ring.hov{width:72px;height:72px;background:rgba(255,158,181,.08)}
 @media (hover:none),(max-width:900px){.cur,.cur-ring{display:none}}
 header{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
+.promo{display:flex;align-items:center;justify-content:center;gap:12px;height:38px;padding:0 16px;background:#0F1B2D;color:#D9E2EA;font-size:13.5px;transition:background .3s;white-space:nowrap;overflow:hidden}
+.promo:hover{background:#B8355E}
+.promo .pz{font:700 13px 'Bricolage Grotesque';background:#FF9EB5;color:#0F1B2D;padding:4px 10px;border-radius:999px}
+.promo .pt{text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(217,226,234,.4)}
+.promo .pa{transition:transform .3s}.promo:hover .pa{transform:translateX(4px)}
+@media(max-width:560px){.promo{font-size:12.5px;gap:8px}.promo .pt{overflow:hidden;text-overflow:ellipsis}}
+.links a.nfree{color:#B8355E;font-weight:600}
+.fsite{position:fixed;right:clamp(16px,2vw,28px);bottom:clamp(16px,2vw,28px);z-index:45;display:flex;align-items:center;gap:12px;background:#0F1B2D;color:#D9E2EA;padding:12px 12px 12px 16px;border-radius:18px;box-shadow:0 20px 40px -18px rgba(15,27,45,.6);transform:translateY(140%);opacity:0;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .4s,background .3s}
+.fsite.on{transform:none;opacity:1}
+.fsite:hover{background:#B8355E}
+.fsite .fd{width:10px;height:10px;border-radius:50%;background:#FF9EB5;box-shadow:0 0 0 0 rgba(255,158,181,.7);animation:fpulse 2s infinite}
+@keyframes fpulse{70%{box-shadow:0 0 0 10px rgba(255,158,181,0)}100%{box-shadow:0 0 0 0 rgba(255,158,181,0)}}
+.fsite b{display:block;font:700 15px 'Bricolage Grotesque'}
+.fsite small{display:block;font-size:12px;color:rgba(217,226,234,.7)}
+.fsite button{width:26px;height:26px;border-radius:50%;background:rgba(217,226,234,.12);color:#D9E2EA;font-size:16px;line-height:1;margin-left:4px}
 header.solid{background:rgba(217,226,234,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:76px}
 .logo{position:relative;display:inline-block;font-family:'Bricolage Grotesque';font-weight:700;font-size:24px;letter-spacing:-.035em;color:var(--ink);line-height:1;padding:0 1.5em .2em 0}
@@ -126,13 +141,14 @@ header.solid{background:rgba(217,226,234,.72);backdrop-filter:blur(14px);-webkit
 <div class="prog" id="prog" aria-hidden="true"></div>
 <div class="sidx" id="sidx" aria-hidden="true"><b id="sidxN">01</b><i></i><span class="hud" id="sidxL">Intro</span></div>
 <header id="hdr">
+  <a href="/plan/" class="promo"><span class="pz">Want a free website?</span><span class="pt">We build it for $0. Here's the catch</span><span class="pa">&#8594;</span></a>
   <div class="wrap nav">
     <a href="#top" class="logo" aria-label="Siteline home"><span class="lt">siteline</span><svg class="ln" aria-hidden="true"><path class="b0"/></svg><svg class="ln lpz" aria-hidden="true"><path class="t1"/><path class="t2"/><circle class="hd" r="2"/></svg></a>
-    <nav class="links" aria-label="Main"><a href="#work">Portfolio</a><a href="#what">Services</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
+    <nav class="links" aria-label="Main"><a href="#work">Portfolio</a><a href="#what">Services</a><a href="#pricing">Pricing</a><a href="/plan/" class="nfree">Free site</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
     <div style="display:flex;align-items:center;gap:20px"><span class="hud clock" id="clock" aria-label="Eastern time">EST --:--:--</span><a href="#book" class="pill solid hov">Book a call</a><button class="menubtn" id="mbtn" aria-label="Open menu" aria-expanded="false" aria-controls="mmenu"><i></i><i></i></button></div>
   </div>
 </header>
-<div class="mmenu" id="mmenu" aria-hidden="true"><nav aria-label="Mobile"><a href="#work">Portfolio</a><a href="#what">Services</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav><a href="#book" class="pill hot big">Book a free strategy call</a><p class="hud" id="mclock"></p></div>
+<div class="mmenu" id="mmenu" aria-hidden="true"><nav aria-label="Mobile"><a href="#work">Portfolio</a><a href="#what">Services</a><a href="#pricing">Pricing</a><a href="/plan/">Free site</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav><a href="#book" class="pill hot big">Book a free strategy call</a><p class="hud" id="mclock"></p></div>
 
 <main>
 <style>
@@ -1529,5 +1545,9 @@ if (!mobile && matchMedia('(hover: hover)').matches) {
   tr.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(cur() + 1); if (e.key === 'ArrowLeft') go(cur() - 1); });
 })();
 </script>
+<a href="/plan/" class="fsite" id="fsite"><span class="fd"></span><span><b>Want a free site?</b><small>$0 to build. See the catch.</small></span><button type="button" id="fsx" aria-label="Hide">&times;</button></a>
+<script>(function(){var f=document.getElementById('fsite'),x=document.getElementById('fsx'),k='fsHidden';try{if(sessionStorage.getItem(k))return f.remove()}catch(e){}
+x.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();f.classList.remove('on');try{sessionStorage.setItem(k,1)}catch(e){}});
+addEventListener('scroll',function(){f.classList.toggle('on',scrollY>innerHeight*0.9)},{passive:true});})();</script>
 </body>
 </html>

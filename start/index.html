@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Let's build your site | Siteline</title>
+<meta name="description" content="Tell us about your business so we can build your new website.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Let's build your site | Siteline">
+<meta property="og:image" content="https://madebysiteline.com/og-siteline.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#D9E2EA;--ink:#0F1B2D;--mute:#4E5D72;--line:rgba(15,27,45,.14);--accent:#B8355E;--pink:#FF9EB5}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:0 22px}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+.logo{font:800 22px 'Bricolage Grotesque';letter-spacing:-.04em;text-decoration:none}
+.logo span{color:var(--accent)}
+.eb{font:600 12px 'Bricolage Grotesque';letter-spacing:.28em;text-transform:uppercase;color:var(--accent)}
+.hero{padding:36px 0 26px}
+h1{font:800 clamp(40px,7vw,68px)/.98 'Bricolage Grotesque';letter-spacing:-.045em;margin:14px 0 16px}
+h1 em{font-style:normal;color:var(--accent)}
+.hero p{color:var(--mute);font-size:17px;max-width:560px}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.steps span{font-size:13px;font-weight:600;padding:8px 13px;border-radius:999px;background:rgba(255,255,255,.55);border:1px solid var(--line)}
+.steps span b{color:var(--accent)}
+form{margin:22px 0 80px;display:grid;gap:16px}
+.card{background:#fff;border-radius:24px;padding:26px;display:grid;gap:16px}
+.card h2{font:700 22px 'Bricolage Grotesque';letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+.card h2 i{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:13px}
+.card .sub{color:var(--mute);font-size:14px;margin-top:-8px}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:620px){.r2{grid-template-columns:1fr}.card{padding:20px}}
+label{display:grid;gap:6px;font-size:14px;font-weight:600}
+label small{font-weight:400;color:var(--mute)}
+input[type=text],input[type=email],input[type=tel],input[type=url],textarea,select{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:400 15px Inter,sans-serif;color:var(--ink);background:#F7F9FB;transition:border-color .2s,background .2s}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--ink);background:#fff}
+textarea{min-height:96px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.chip span{display:inline-block;padding:10px 14px;border-radius:999px;border:1px solid var(--line);font-size:14px;font-weight:500;background:#F7F9FB;transition:all .2s}
+.chip input:checked+span{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.drop{border:1.5px dashed rgba(15,27,45,.25);border-radius:16px;padding:18px;text-align:center;background:#F7F9FB;cursor:pointer;transition:border-color .2s,background .2s;display:block}
+.drop:hover{border-color:var(--accent);background:#fff}
+.drop input{display:none}
+.drop b{display:block;font:700 16px 'Bricolage Grotesque'}
+.drop small{color:var(--mute);font-size:13px}
+.drop .fl{margin-top:8px;font-size:13px;color:var(--accent);font-weight:600}
+.warn{color:#B42318;font-size:13px;font-weight:600}
+.send{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:6px}
+button{font:700 16px 'Bricolage Grotesque';border:0;border-radius:999px;padding:18px 34px;background:var(--pink);color:var(--ink);cursor:pointer;transition:background .25s,color .25s;width:100%;max-width:420px}
+button:hover{background:var(--ink);color:var(--bg)}
+button[disabled]{opacity:.6;cursor:wait}
+.send p{font-size:13px;color:var(--mute);text-align:center}
+.done{display:none;background:#fff;border-radius:24px;padding:40px 28px;text-align:center;margin:22px 0 80px}
+.done i{width:64px;height:64px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;margin:0 auto 18px;font-style:normal;font-size:30px}
+.done h2{font:800 34px 'Bricolage Grotesque';letter-spacing:-.04em}
+.done p{color:var(--mute);margin-top:10px}
+body.sent form{display:none}
+body.sent .done{display:block}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:13px;color:var(--mute);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><a href="/" class="logo">siteline<span>.</span></a><a href="mailto:hello@madebysiteline.com" style="font-size:14px">hello@madebysiteline.com</a></header>
+
+  <section class="hero">
+    <p class="eb">You're in</p>
+    <h1>Let's build<br>your <em>site.</em></h1>
+    <p>Tell us about your business. It takes about 5 minutes, and it's everything we need to design your site. Don't overthink it, we'll fill in the gaps on a quick call.</p>
+    <div class="steps"><span><b>1</b> Tell us about you</span><span><b>2</b> 15 min call</span><span><b>3</b> Live in 5 to 7 days</span></div>
+  </section>
+
+  <form id="f" action="https://formsubmit.co/hello@madebysiteline.com" method="POST" enctype="multipart/form-data">
+    <input type="hidden" name="_subject" id="subj" value="New Siteline client: site details">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="_next" value="https://madebysiteline.com/start/?sent=1">
+    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+
+    <div class="card">
+      <h2><i>1</i>About you</h2>
+      <div class="r2">
+        <label>Your name<input type="text" name="Name" required autocomplete="name"></label>
+        <label>Business name<input type="text" name="Business" id="biz" required autocomplete="organization"></label>
+      </div>
+      <div class="r2">
+        <label>Email<input type="email" name="email" required autocomplete="email"></label>
+        <label>Phone<input type="tel" name="Phone" required autocomplete="tel"></label>
+      </div>
+      <div class="r2">
+        <label>What kind of business is it?<input type="text" name="Business type" required placeholder="e.g. mobile detailing, med spa, roofing"></label>
+        <label>City or area you serve<input type="text" name="Service area" required placeholder="e.g. Miami-Dade and Broward"></label>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><i>2</i>Where you are online now</h2>
+      <p class="sub">Skip anything you don't have.</p>
+      <div class="r2">
+        <label>Current website<input type="text" name="Current website" placeholder="yourbusiness.com"></label>
+        <label>Instagram or Facebook<input type="text" name="Social" placeholder="@yourbusiness"></label>
+      </div>
+      <label>Google Business Profile link <small>(the link to your listing on Google Maps)</small><input type="text" name="Google profile"></label>
+      <label>Do you own a domain name?
+        <select name="Domain" required>
+          <option value="">Choose one</option>
+          <option>Yes, I own one (I'll send login info later, not here)</option>
+          <option>No, help me pick and set one up</option>
+          <option>Not sure</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="card">
+      <h2><i>3</i>What goes on the site</h2>
+      <label>What services or products do you offer? <small>List your main ones, with prices if you show them.</small><textarea name="Services" required></textarea></label>
+      <label>Business hours<textarea name="Hours" style="min-height:70px" placeholder="Mon to Fri 8am to 6pm, Sat 9am to 2pm"></textarea></label>
+      <label>What should customers do on your site? <small>Pick all that fit.</small></label>
+      <div class="chips">
+        <label class="chip"><input type="checkbox" name="Main goal" value="Call us"><span>Call us</span></label>
+        <label class="chip"><input type="checkbox" name="Main goal" value="Request a quote"><span>Request a quote</span></label>
+        <label class="chip"><input type="checkbox" name="Main goal" value="Book online"><span>Book online</span></label>
+        <label class="chip"><input type="checkbox" name="Main goal" value="Visit the location"><span>Visit the location</span></label>
+        <label class="chip"><input type="checkbox" name="Main goal" value="Buy or order"><span>Buy or order</span></label>
+      </div>
+      <label>What makes you different? <small>Years in business, awards, guarantees, anything customers love about you.</small><textarea name="What makes you different"></textarea></label>
+    </div>
+
+    <div class="card">
+      <h2><i>4</i>Look and feel</h2>
+      <label>Brand colors or style you like <small>Or tell us the vibe: clean, bold, luxury, friendly...</small><input type="text" name="Style"></label>
+      <label>Any websites you like the look of? <small>Competitors count.</small><input type="text" name="Sites they like"></label>
+      <div class="r2">
+        <label class="drop" id="d1"><input type="file" name="Logo" accept="image/*,.pdf,.svg,.ai,.eps"><b>Upload your logo</b><small>PNG, JPG, SVG or PDF</small><div class="fl"></div></label>
+        <label class="drop" id="d2"><input type="file" name="Photos" accept="image/*" multiple><b>Upload photos</b><small>Your work, team, storefront. Up to 5</small><div class="fl"></div></label>
+      </div>
+      <p class="sub" id="sizeNote" style="margin-top:-4px">Files go to us by email, so keep everything under 10 MB total. Got more? Reply to our welcome email with the rest.</p>
+      <p class="warn" id="warn" hidden></p>
+    </div>
+
+    <div class="card">
+      <h2><i>5</i>Last bit</h2>
+      <label>Interested in any add-ons? <small>No commitment, we'll talk about them on the call.</small></label>
+      <div class="chips">
+        <label class="chip"><input type="checkbox" name="Add-ons" value="Online booking"><span>Online booking</span></label>
+        <label class="chip"><input type="checkbox" name="Add-ons" value="Google profile care"><span>Google profile care</span></label>
+        <label class="chip"><input type="checkbox" name="Add-ons" value="Review requests"><span>Review requests</span></label>
+        <label class="chip"><input type="checkbox" name="Add-ons" value="Monthly SEO post"><span>Monthly SEO post</span></label>
+        <label class="chip"><input type="checkbox" name="Add-ons" value="Logo design"><span>Logo design</span></label>
+        <label class="chip"><input type="checkbox" name="Add-ons" value="Online store or menu"><span>Online store or menu</span></label>
+      </div>
+      <label>Best time for a 15 minute call<input type="text" name="Best time to call" placeholder="e.g. weekdays after 5pm"></label>
+      <label>Anything else we should know?<textarea name="Notes" style="min-height:70px"></textarea></label>
+    </div>
+
+    <div class="send">
+      <button type="submit" id="go">Send my details</button>
+      <p>Please don't include passwords here. If we need a login for your domain, we'll ask for it safely on our call.</p>
+    </div>
+  </form>
+
+  <div class="done">
+    <i>✓</i>
+    <h2>Got it. We're on it.</h2>
+    <p>We'll reach out within a few hours to set up your 15 minute call.<br>Your site goes live 5 to 7 days after that.</p>
+    <p style="margin-top:18px"><a href="/" style="text-decoration:underline">Back to Siteline</a></p>
+  </div>
+
+  <footer><span>© 2026 Siteline, a service of OC Ventures LLC</span><span><a href="/terms/">Terms</a></span></footer>
+</div>
+<script>
+if (new URLSearchParams(location.search).get('sent')) document.body.classList.add('sent');
+const MAX = 10 * 1024 * 1024;
+function total(){ let t=0; document.querySelectorAll('input[type=file]').forEach(i=>[...i.files].forEach(f=>t+=f.size)); return t; }
+document.querySelectorAll('.drop input').forEach(inp=>inp.addEventListener('change',()=>{
+  let files=[...inp.files];
+  if(inp.name==='Photos' && files.length>5){ const dt=new DataTransfer(); files.slice(0,5).forEach(f=>dt.items.add(f)); inp.files=dt.files; files=[...inp.files]; }
+  inp.parentElement.querySelector('.fl').textContent = files.length ? files.map(f=>f.name).join(', ') : '';
+  const t=total(), w=document.getElementById('warn');
+  w.hidden = t<=MAX; w.textContent = `That's ${(t/1048576).toFixed(1)} MB. Please keep files under 10 MB total, or send the rest by email.`;
+}));
+document.getElementById('f').addEventListener('submit',e=>{
+  if(total()>MAX){ e.preventDefault(); document.getElementById('warn').scrollIntoView({behavior:'smooth',block:'center'}); return; }
+  document.getElementById('subj').value = 'New Siteline client: ' + (document.getElementById('biz').value || 'site details');
+  ['Main goal','Add-ons'].forEach(n=>{
+    const boxes=[...document.querySelectorAll(`input[type=checkbox][name="${n}"]`)];
+    const h=document.createElement('input'); h.type='hidden'; h.name=n; h.value=boxes.filter(x=>x.checked).map(x=>x.value).join(', ')||'None';
+    boxes.forEach(x=>x.disabled=true); e.target.appendChild(h);
+  });
+  const b=document.getElementById('go'); b.disabled=true; b.textContent='Sending...';
+});
+</script>
+</body>
+</html>

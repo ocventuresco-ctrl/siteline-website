@@ -1,0 +1,39 @@
+{
+  "name": "Bayside Pressure Washing",
+  "short_name": "Bayside",
+  "seo_title": "Pressure Washing in Tampa, FL",
+  "seo_description": "Driveway, house and roof soft washing in Tampa. Fully insured, 5-star rated, free quotes in 24 hours.",
+  "phone": "(813) 555-0142",
+  "area": "Tampa, Brandon and Riverview",
+  "eyebrow": "Tampa pressure washing",
+  "headline": "Your home, back to looking brand new.",
+  "subhead": "Driveways, siding, roofs and pool decks cleaned safely with soft washing. Free quotes in 24 hours, and we don't leave until you're happy.",
+  "rating": "5.0", "review_count": "128", "years": "8+",
+  "services_title": "Everything outside, cleaned right",
+  "services": [
+    {"name": "Driveways and sidewalks", "desc": "Oil, rust and black mold lifted out of concrete and pavers.", "price": "From $149"},
+    {"name": "House soft washing", "desc": "Low pressure wash that cleans siding and stucco without damage.", "price": "From $249"},
+    {"name": "Roof cleaning", "desc": "Remove black streaks and algae and add years to your shingles.", "price": "From $399"},
+    {"name": "Pool decks and patios", "desc": "Slip-free, bright pavers and screens around your pool.", "price": "From $179"}
+  ],
+  "about": "We're a family-run crew from Tampa. Same team on every job, upfront pricing, and we treat your property like our own.",
+  "points": [
+    {"t": "Fully licensed and insured", "d": "You're covered on every job, big or small."},
+    {"t": "Upfront, flat pricing", "d": "The quote you get is the price you pay."},
+    {"t": "Happiness guarantee", "d": "Not thrilled? We come back and fix it free."}
+  ],
+  "reviews": [
+    {"name": "Maria G.", "text": "Our driveway looks like it was just poured. On time, friendly and the price was exactly what they quoted.", "source": "Google"},
+    {"name": "James T.", "text": "They soft washed our whole house and roof in one afternoon. Neighbors keep asking who we used.", "source": "Google"},
+    {"name": "Denise R.", "text": "Booked by text, got a quote the same day. Super easy and the pool deck is spotless.", "source": "Google"}
+  ],
+  "faq": [
+    {"q": "Will pressure washing damage my house?", "a": "No. We use low-pressure soft washing on siding, stucco and roofs, and only use high pressure on concrete."},
+    {"q": "Do I need to be home?", "a": "Nope. We just need access to an outdoor water spigot. We'll text you before and after photos."},
+    {"q": "How soon can you come out?", "a": "Most jobs are booked within 2 to 4 days of your quote."}
+  ],
+  "hours": [["Mon to Fri", "7am to 6pm"], ["Saturday", "8am to 2pm"], ["Sunday", "Closed"]],
+  "contact_title": "Get your free quote",
+  "cta_title": "Let's make it look new again",
+  "cta_text": "Send a few details and a photo if you have one. We'll text you a quote within 24 hours."
+}

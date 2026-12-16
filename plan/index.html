@@ -197,7 +197,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 100px;font-size:13px;colo
           <details><summary>How is this different from Wix or Squarespace?</summary><p>With those, you build it, fix it and figure out SEO yourself. Here a real designer builds it, writes it, updates it when you ask, and you never log into anything.</p></details>
           <details><summary>What do you need from me?</summary><p>Your logo if you have one, a few photos, your services and hours. A 15 minute call covers the rest.</p></details>
           <details><summary>Can I add things later?</summary><p>Yes. Add or remove any add-on whenever you want. It shows up on your next monthly bill.</p></details>
-          <details><summary>How do I pay?</summary><p>Card through Stripe, billed monthly or yearly. You get a receipt every time and can update your card from a secure link.</p></details>
+          <details><summary>How do I pay?</summary><p>Card, Apple Pay or Cash App Pay through Stripe's secure checkout, billed monthly or yearly. You get a receipt every time and can update your card from a secure link.</p></details>
         </div>
       </div>
     </div>
@@ -207,9 +207,9 @@ footer{border-top:1px solid var(--line);padding:30px 0 100px;font-size:13px;colo
       <h3 class="d" style="margin-top:8px">Here is what you pay.</h3>
       <div class="rows" id="rows"></div>
       <div class="big"><span id="perL">Every month</span><b id="tot">$149<small>/mo</small></b></div>
-      <div class="today"><span>Due today</span><b id="due">$149</b></div>
+      <div class="today"><span id="dueL">Due today</span><b id="due">$149</b></div>
       <a class="pill hot" id="go" href="#">Start my site</a>
-      <p class="fine">We reply within a few hours. You only pay once we have talked and you say go.</p>
+      <p class="fine" id="fine"></p>
     </aside>
   </div>
 
@@ -220,7 +220,8 @@ footer{border-top:1px solid var(--line);padding:30px 0 100px;font-size:13px;colo
 
 <script>
 /* ===== edit prices here ===== */
-const PLAN = { name:'Website plan', monthly:149, yearlyMonths:10, buyout:499, email:'hello@madebysiteline.com' };
+const PLAN = { name:'Website plan', monthly:149, yearlyMonths:10, buyout:499, email:'hello@madebysiteline.com',
+  checkout:{ m:'https://buy.stripe.com/00wcN424Z2ZK6uO1DP7g404', y:'https://buy.stripe.com/aFa7sK7pj57S06q4Q17g405' } };
 const ICON = {
   cal:'<path d="M4 7h16v13H4zM4 11h16M9 3v4M15 3v4"/>',
   pin:'<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
@@ -291,13 +292,19 @@ function render(){
   $('#rows').innerHTML = r;
   $('#perL').textContent = y ? 'Every year' : 'Every month';
   $('#tot').innerHTML = `${money(rec)}<small>${sfx()}</small>`;
-  $('#due').textContent = money(rec + once);
+  $('#due').textContent = money(per(PLAN.monthly));
+  $('#dueL').textContent = (m.length||o.length) ? 'Due today (add-ons billed after your call)' : 'Due today';
   $('#mbL').textContent = `Your plan, ${y?'yearly':'monthly'}`;
   $('#mbT').textContent = money(rec) + sfx();
   $('#buyout').textContent = money(PLAN.buyout);
 
   const lines = [`Plan: ${PLAN.name}, billed ${y?'yearly':'monthly'} (${money(rec)}${sfx()})`, ...m.map(a=>`+ ${a.name}`), ...o.map(a=>`+ ${a.name} (one-time)`)];
-  $('#go').href = `mailto:${PLAN.email}?subject=${encodeURIComponent('Start my site')}&body=${encodeURIComponent('Hi Siteline,\n\nI would like to get started.\n\n'+lines.join('\n')+'\n\nBusiness name:\nPhone:\nCurrent website (if any):\n')}`;
+  $('#go').href = PLAN.checkout[billing];
+  $('#go').textContent = y ? 'Start my site, billed yearly' : 'Start my site';
+  const extras = m.length + o.length;
+  $('#fine').innerHTML = extras
+    ? `Checkout starts your ${PLAN.name.toLowerCase()} at ${money(per(PLAN.monthly))}${sfx()}. We add the ${extras} add-on${extras>1?'s':''} you picked to your plan after a quick call, so you only pay for them once we confirm the details.`
+    : `Secure checkout by Stripe. No contract, cancel anytime. Prefer to talk first? <a href="mailto:${PLAN.email}?subject=Siteline%20Plan%20question" style="text-decoration:underline">Email us</a>.`;
 }
 render();
 

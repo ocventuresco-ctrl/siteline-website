@@ -303,7 +303,7 @@ function render(){
   $('#go').textContent = y ? 'Start my site, billed yearly' : 'Start my site';
   const extras = m.length + o.length;
   $('#fine').innerHTML = extras
-    ? `Checkout starts your ${PLAN.name.toLowerCase()} at ${money(per(PLAN.monthly))}${sfx()}. We add the ${extras} add-on${extras>1?'s':''} you picked to your plan after a quick call, so you only pay for them once we confirm the details.`
+    ? `Checkout starts your ${PLAN.name.toLowerCase()} at ${money(per(PLAN.monthly))}${sfx()}. We add the ${extras} add-on${extras>1?'s':''} you picked to your plan after a quick call, so you only pay for ${extras>1?'them':'it'} once we confirm the details.`
     : `Secure checkout by Stripe. No contract, cancel anytime. Prefer to talk first? <a href="mailto:${PLAN.email}?subject=Siteline%20Plan%20question" style="text-decoration:underline">Email us</a>.`;
 }
 render();

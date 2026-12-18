@@ -239,6 +239,33 @@ body.detail{background:var(--lt);overflow:hidden;color:var(--dk)}
  .pick{top:130px}
 }
 
+/* ---------- 3D extras ---------- */
+.tools{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.tools button{background:#fff;border-radius:999px;padding:8px 13px;font-size:12px;font-weight:600;color:#55555c;box-shadow:0 8px 24px -12px rgba(0,0,0,.25);display:inline-flex;align-items:center;gap:6px}
+.tools button.on{background:var(--red);color:#fff}
+.tools .envs{display:inline-flex;gap:2px;background:#fff;border-radius:999px;padding:3px;box-shadow:0 8px 24px -12px rgba(0,0,0,.25)}
+.tools .envs button{box-shadow:none;padding:6px 11px}
+.tools .envs button.on{background:var(--dk);color:#fff}
+#hs{position:fixed;inset:0;pointer-events:none;z-index:19;display:none}
+body.detail #hs{display:block}
+.hsd{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:rgba(255,255,255,.95);border:0;pointer-events:auto;cursor:pointer;display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.3);transition:opacity .3s,transform .2s}
+.hsd:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red)}
+.hsd:after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(255,255,255,.8);animation:hsp 2s infinite}
+@keyframes hsp{from{transform:scale(.7);opacity:1}to{transform:scale(1.5);opacity:0}}
+.hsd:hover{transform:scale(1.15)}
+.hsd.off{opacity:0;pointer-events:none}
+.hsc{position:absolute;width:250px;background:#fff;color:var(--dk);border-radius:16px;padding:16px;box-shadow:0 20px 50px -20px rgba(0,0,0,.45);pointer-events:auto;transform:translate(18px,-50%);font-size:13px;display:none}
+.hsc.on{display:block}
+.hsc small{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);font-weight:700}
+.hsc h4{font-size:17px;font-weight:800;letter-spacing:-.03em;margin:4px 0 6px}
+.hsc p{color:var(--dm);line-height:1.45}
+.hsc .hk{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.hsc .hk div{background:#F6F5F2;border-radius:8px;padding:7px 9px}
+.hsc .hk b{display:block;font-size:13px}.hsc .hk span{font-size:10px;color:var(--dm)}
+.hsc button{margin-top:10px;font-size:12px;font-weight:700;color:var(--red)}
+body.env-night .views p{color:#9a9aa3}
+@media(max-width:820px){.tools{justify-content:center}.hsc{width:210px}}
+
 /* ---------- modal ---------- */
 .mod{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:rgba(5,5,8,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:all .25s;padding:16px}
 .mod.on{opacity:1;visibility:visible}
@@ -402,23 +429,25 @@ window.SITE = {
   calipers: [ ['Rosso','#D0141D'],['Giallo','#F2C200'],['Black','#141416'],['Silver','#B9BCC2'],['Blue','#1E58C8'],['Green','#3F9C35'],['Orange','#F06C1E'],['White','#EFEFEA'],['Purple','#6A35A8'],['Gold','#C8A24A'],['Pink','#E07AA0'] ],
   tints: [ ['Clear',0,0.18],['35%',350,0.45],['20%',350,0.68],['Limo',450,0.9] ],
   stance:[ ['Stock',0,0,'Factory height'],['Lowered',1800,0.025,'−30mm springs'],['Slammed',3400,0.045,'Air ride, −50mm'] ],
-  prices: { wheels:1200, calipers:650, customPaint:2400, accent:1400 },
+  prices: { wheels:1200, calipers:650, customPaint:2400, accent:1400, interior:1800 },
+  interiors: [ ['Nero','#141416'],['Cuoio tan','#9A5B2E'],['Rosso','#8E1A1A'],['Crema','#E7DCC4'],['Blu Scuro','#1C2A4A'],['Grigio','#5A5C61'],['Cognac','#6B3A1E'],['Bianco','#F1EFEA'] ],
+  envs: { studio:{bg:'#EFEEEA',floor:'#E6E4DF',exp:1.0,key:'#ffffff',lights:false}, sunset:{bg:'#E9C9AE',floor:'#D9B699',exp:1.08,key:'#FFB27A',lights:false}, night:{bg:'#0C0C11',floor:'#101016',exp:.95,key:'#8FA6FF',lights:true} },
   fleet: [
     { model:'ferrari', name:'2012 Ferrari 458 Spider', short:'458 Spider', year:2012, kw:418, zero:'3.4', top:'320', seats:2,
       blurb:'Naturally aspirated 4.5 V8, retractable hardtop, 9,000 rpm. The loudest car on the floor.',
-      day:1450, buy:219000, build:{ paint:'#C1121F', finish:'Gloss', accent:null, wheels:'#C9CCD1', calipers:'#F2C200', tint:'35%', stance:'Stock' } },
+      day:1450, buy:219000, build:{ paint:'#C1121F', finish:'Gloss', accent:null, wheels:'#C9CCD1', calipers:'#F2C200', tint:'35%', stance:'Stock', interior:'#141416' } },
     { model:'ferrari', name:'2013 Ferrari 458 Spider', short:'458 Bianco', year:2013, kw:418, zero:'3.4', top:'320', seats:2,
       blurb:'Bianco Avus over tan leather with gold forged wheels. Delivered new to Palm Beach, 6,200 miles.',
-      day:1550, buy:238000, build:{ paint:'#EDEDE8', finish:'Gloss', accent:null, wheels:'#C8A24A', calipers:'#141416', tint:'20%', stance:'Lowered' } },
+      day:1550, buy:238000, build:{ paint:'#EDEDE8', finish:'Gloss', accent:null, wheels:'#C8A24A', calipers:'#141416', tint:'20%', stance:'Lowered', interior:'#9A5B2E' } },
     { model:'concept', name:'Halcyon GT-01', short:'GT-01', year:2025, kw:560, zero:'2.6', top:'330', seats:2,
       blurb:'Our one of one. Built in-house on a carbon tub, two-tone body, the car we bring to every Night drive.',
-      day:3900, buy:1450000, build:{ paint:'#C1121F', finish:'Metallic', accent:'#141416', wheels:'#151517', calipers:'#D0141D', tint:'20%', stance:'Stock' } },
+      day:3900, buy:1450000, build:{ paint:'#C1121F', finish:'Metallic', accent:'#141416', wheels:'#151517', calipers:'#D0141D', tint:'20%', stance:'Stock', interior:'#141416' } },
     { model:'ferrari', name:'2014 Ferrari 458 Spider', short:'458 Nero', year:2014, kw:418, zero:'3.4', top:'320', seats:2,
       blurb:'Nero Daytona in satin, bronze wheels, slammed on air. The night spec, and the one people film.',
-      day:1650, buy:249000, build:{ paint:'#121214', finish:'Satin', accent:null, wheels:'#8C6A3F', calipers:'#D0141D', tint:'Limo', stance:'Slammed' } },
+      day:1650, buy:249000, build:{ paint:'#121214', finish:'Satin', accent:null, wheels:'#8C6A3F', calipers:'#D0141D', tint:'Limo', stance:'Slammed', interior:'#8E1A1A' } },
     { model:'concept', name:'Halcyon GT-01 Pearl', short:'GT-01 Pearl', year:2025, kw:560, zero:'2.6', top:'330', seats:2,
       blurb:'The second chassis, in pearl over graphite. Track day ready with a roll cage and race seats.',
-      day:4200, buy:1590000, build:{ paint:'#EDEDE8', finish:'Gloss', accent:'#4A4E55', wheels:'#C9CCD1', calipers:'#1E58C8', tint:'35%', stance:'Lowered' } }
+      day:4200, buy:1590000, build:{ paint:'#EDEDE8', finish:'Gloss', accent:'#4A4E55', wheels:'#C9CCD1', calipers:'#1E58C8', tint:'35%', stance:'Lowered', interior:'#1C2A4A' } }
   ]
 };
 </script>
@@ -714,7 +743,11 @@ window.PH = ['https://d2ol7oe51mr4n9.cloudfront.net/user_3H301t0xiNbigfM8Pw2kMDd
   <div class="pick" id="pick">Paint selected</div>
   <div class="views">
     <div class="vb" id="vb">
-      <button data-v="tq" class="on">Three quarter</button><button data-v="front">Front</button><button data-v="side">Side</button><button data-v="rear">Rear</button><button data-v="top">Top</button>
+      <button data-v="tq" class="on">Three quarter</button><button data-v="front">Front</button><button data-v="side">Side</button><button data-v="rear">Rear</button><button data-v="top">Top</button><button data-v="cabin">Cabin</button>
+    </div>
+    <div class="tools" id="tools">
+      <button id="tLights">◐ Lights</button><button id="tSpin">↻ Turntable</button><button id="tHs" class="on">● Hotspots</button>
+      <span class="envs" id="tEnv"><button data-e="studio" class="on">Studio</button><button data-e="sunset">Sunset</button><button data-e="night">Night</button></span>
     </div>
     <p>Drag to turn the car. Click a part to change it.</p>
   </div>
@@ -747,7 +780,7 @@ window.PH = ['https://d2ol7oe51mr4n9.cloudfront.net/user_3H301t0xiNbigfM8Pw2kMDd
 
     <div class="lab"><span>Build it</span><span id="dChanged" style="letter-spacing:0;text-transform:none;font-weight:600"></span></div>
     <div class="tabs" id="tabs">
-      <button data-t="paint" class="on">Paint</button><button data-t="wheels">Wheels</button><button data-t="calipers">Calipers</button><button data-t="glass">Tint</button><button data-t="stance">Stance</button>
+      <button data-t="paint" class="on">Paint</button><button data-t="wheels">Wheels</button><button data-t="calipers">Calipers</button><button data-t="glass">Tint</button><button data-t="stance">Stance</button><button data-t="interior">Interior</button>
     </div>
     <div class="opt" id="opt"></div>
     <button class="rs" id="reset">Reset to how it sits on the floor</button>
@@ -761,6 +794,7 @@ window.PH = ['https://d2ol7oe51mr4n9.cloudfront.net/user_3H301t0xiNbigfM8Pw2kMDd
 </div>
 
 <!-- ============ MODAL ============ -->
+<div id="hs"></div>
 <div class="mod" id="mod"><div class="mb" id="mb"></div></div>
 <div class="toast" id="toast"></div>
 
@@ -771,6 +805,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { Reflector } from 'three/addons/objects/Reflector.js';
 
 const S = window.SITE, F = S.fleet, N = F.length;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -806,9 +841,10 @@ function buildCost(c){
   if(b.calipers.toLowerCase()!==o.calipers.toLowerCase()) t += S.prices.calipers;
   if(b.tint!==o.tint) t += byName(S.tints,b.tint)[1];
   if(b.stance!==o.stance) t += byName(S.stance,b.stance)[1];
+  if((b.interior||'').toLowerCase()!==(o.interior||'').toLowerCase()) t += S.prices.interior;
   return t;
 }
-function changes(c){ const b=c.cur,o=c.build; return ['paint','finish','accent','wheels','calipers','tint','stance'].filter(k=>String(b[k]).toLowerCase()!==String(o[k]).toLowerCase()).length; }
+function changes(c){ const b=c.cur,o=c.build; return ['paint','finish','accent','wheels','calipers','tint','stance','interior'].filter(k=>String(b[k]).toLowerCase()!==String(o[k]).toLowerCase()).length; }
 const drivePrice = (c,d) => Math.round(c.day * byId(d).mult / 10) * 10;
 const byId = id => S.drives.find(d=>d.id===id);
 
@@ -871,6 +907,100 @@ for(let i=0;i<N;i++){
 }
 const key = new THREE.DirectionalLight('#ffffff', .7); key.position.set(4,8,6); scene.add(key);
 
+/* ---------- showroom architecture ---------- */
+const isSmall = isMob();
+// mirror floor under a tinted floor plane
+const mirror = new Reflector(new THREE.PlaneGeometry(200, 80), { textureWidth: Math.round(innerWidth*(isSmall?.5:.6)), textureHeight: Math.round(innerHeight*(isSmall?.5:.6)), color: 0x6f6f78, clipBias: .003 });
+mirror.rotation.x = -Math.PI/2; mirror.position.set(bayX(N-1)/2, -.002, 0); scene.add(mirror);
+floorMat.transparent = true; floorMat.opacity = .9; floorMat.roughness = .55;
+function cvTex(w,h,draw){ const c=document.createElement('canvas'); c.width=w; c.height=h; draw(c.getContext('2d'),w,h); const tx=new THREE.CanvasTexture(c); tx.colorSpace=THREE.SRGBColorSpace; tx.anisotropy=8; return tx; }
+function radTex(inner, outer){ return cvTex(256,256,(x)=>{ const g=x.createRadialGradient(128,128,0,128,128,128); g.addColorStop(0,inner); g.addColorStop(1,outer); x.fillStyle=g; x.fillRect(0,0,256,256); }); }
+const WALLZ = -5.6, LEN = SP*N + 30;
+// back wall + slats
+const wall = new THREE.Mesh(new THREE.PlaneGeometry(LEN, 7.5), new THREE.MeshStandardMaterial({ color:'#121217', roughness:.8, metalness:.1 }));
+wall.position.set(bayX(N-1)/2, 3.75, WALLZ); deco.add(wall);
+const slatMat = new THREE.MeshStandardMaterial({ color:'#1b1b22', roughness:.45, metalness:.5 });
+const slatGeo = new THREE.BoxGeometry(.06, 6.2, .08);
+const slats = new THREE.InstancedMesh(slatGeo, slatMat, Math.ceil(LEN/.45)); const dm = new THREE.Object3D();
+for(let i=0;i<slats.count;i++){ dm.position.set(bayX(N-1)/2 - LEN/2 + i*.45, 3.4, WALLZ+.05); dm.updateMatrix(); slats.setMatrixAt(i, dm.matrix); } deco.add(slats);
+// red neon at wall base and ceiling edge
+const neonMat = new THREE.MeshBasicMaterial({ color:'#ff2a1f', toneMapped:false });
+const neon = new THREE.Mesh(new THREE.BoxGeometry(LEN, .035, .035), neonMat); neon.position.set(bayX(N-1)/2, .12, WALLZ+.12); deco.add(neon);
+const glowTex = cvTex(64,256,(x,w,h)=>{ const g=x.createLinearGradient(0,h,0,0); g.addColorStop(0,'rgba(255,50,35,.28)'); g.addColorStop(1,'rgba(255,50,35,0)'); x.fillStyle=g; x.fillRect(0,0,w,h); });
+const glow = new THREE.Mesh(new THREE.PlaneGeometry(LEN, 2.2), new THREE.MeshBasicMaterial({ map:glowTex, transparent:true, depthWrite:false, blending:THREE.AdditiveBlending, toneMapped:false }));
+glow.position.set(bayX(N-1)/2, 1.12, WALLZ+.1); deco.add(glow);
+// ceiling beams running along the floor
+const beamMat = new THREE.MeshStandardMaterial({ color:'#0e0e12', roughness:.9 });
+for(const z of [-3.2, .4, 4]){ const bm=new THREE.Mesh(new THREE.BoxGeometry(LEN,.22,.3), beamMat); bm.position.set(bayX(N-1)/2, 4.95, z); deco.add(bm); }
+const lineStrip = new THREE.Mesh(new THREE.BoxGeometry(LEN,.02,.05), stripMat); lineStrip.position.set(bayX(N-1)/2, 4.83, -3.2); deco.add(lineStrip);
+// pillars between bays with a lit edge
+const pillarMat = new THREE.MeshStandardMaterial({ color:'#15151a', roughness:.35, metalness:.6 });
+const edgeMat = new THREE.MeshBasicMaterial({ color:'#ff3b2f', toneMapped:false, transparent:true, opacity:.55 });
+for(let i=0;i<=N;i++){
+  const x = bayX(i)-SP/2;
+  const pl = new THREE.Mesh(new THREE.BoxGeometry(.34, 5, .34), pillarMat); pl.position.set(x, 2.5, WALLZ+.6); deco.add(pl);
+  const ed = new THREE.Mesh(new THREE.BoxGeometry(.015, 4.2, .015), edgeMat); ed.position.set(x+.17, 2.3, WALLZ+.78); deco.add(ed);
+}
+// turntables, light pools and fake light cones per bay
+const platMat = new THREE.MeshPhysicalMaterial({ color:'#0d0d11', roughness:.38, metalness:.2, clearcoat:.5, clearcoatRoughness:.2, envMapIntensity:.18 });
+const ringMat = new THREE.MeshBasicMaterial({ color:'#ffffff', toneMapped:false, transparent:true, opacity:.85 });
+const poolTex = radTex('rgba(255,255,255,.12)','rgba(255,255,255,0)');
+const coneTex = cvTex(128,256,(x,w,h)=>{ const g=x.createLinearGradient(0,0,0,h); g.addColorStop(0,'rgba(255,255,255,.16)'); g.addColorStop(1,'rgba(255,255,255,0)'); x.fillStyle=g; x.fillRect(0,0,w,h); });
+const rings=[];
+for(let i=0;i<N;i++){
+  const x=bayX(i);
+  const plat = new THREE.Mesh(new THREE.CylinderGeometry(3.05, 3.12, .03, 96), platMat); plat.position.set(x, .015, 0); deco.add(plat);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(3.07, .012, 8, 160), ringMat.clone()); ring.rotation.x=-Math.PI/2; ring.position.set(x,.032,0); deco.add(ring); rings.push(ring);
+  const pool = new THREE.Mesh(new THREE.PlaneGeometry(7,7), new THREE.MeshBasicMaterial({ map:poolTex, transparent:true, depthWrite:false, blending:THREE.AdditiveBlending })); pool.rotation.x=-Math.PI/2; pool.position.set(x,.035,.2); deco.add(pool);
+  const cone = new THREE.Mesh(new THREE.CylinderGeometry(1.3, 3.2, 4.5, 48, 1, true), new THREE.MeshBasicMaterial({ map:coneTex, transparent:true, depthWrite:false, side:THREE.DoubleSide, blending:THREE.AdditiveBlending, opacity:.3 }));
+  cone.position.set(x, 2.3, .4); deco.add(cone);
+}
+// wall lettering and spec totems per bay
+const wallText=[], totems=[];
+function wallTex(t){ return cvTex(1024,256,(x,w,h)=>{ x.font='italic 900 150px "Inter Tight", system-ui, sans-serif'; x.textAlign='center'; x.textBaseline='middle'; x.lineWidth=3; x.strokeStyle='rgba(255,255,255,.22)'; x.strokeText(t.toUpperCase(),w/2,h/2+6); }); }
+function totemTex(c,i){ const sp=(window.SPECS||[])[i]||{}; return cvTex(320,640,(x,w,h)=>{
+  x.fillStyle='#101014'; x.fillRect(0,0,w,h); x.fillStyle='#E3261C'; x.fillRect(0,0,w,8);
+  x.fillStyle='#8C8C94'; x.font='600 22px "Inter Tight", sans-serif'; x.fillText(pad(i+1)+' / '+pad(N)+'   ·   '+c.year, 26, 58);
+  x.fillStyle='#fff'; x.font='800 40px "Inter Tight", sans-serif'; const words=c.short.split(' '); x.fillText(words[0],26,118); if(words[1]) x.fillText(words.slice(1).join(' '),26,162);
+  const rows=[['Power',(sp.hp||'')+' hp'],['0 to 60',sp.mph||''],['Top speed',sp.top||''],['Engine',(sp.engine||'').split(' ').slice(0,2).join(' ')],['Per day',money(c.day)]];
+  rows.forEach((r,k)=>{ const y=230+k*74; x.fillStyle='rgba(255,255,255,.1)'; x.fillRect(26,y-44,w-52,1); x.fillStyle='#8C8C94'; x.font='500 20px "Inter Tight", sans-serif'; x.fillText(r[0],26,y-14); x.fillStyle='#fff'; x.font='700 28px "Inter Tight", sans-serif'; x.fillText(r[1],26,y+20); });
+  x.fillStyle='#E3261C'; x.font='700 20px "Inter Tight", sans-serif'; x.fillText('TAP THE CAR TO BUILD IT →',26,h-34);
+}); }
+function makeSigns(){
+  wallText.forEach(m=>{deco.remove(m);m.material.map.dispose();}); wallText.length=0;
+  totems.forEach(m=>{deco.remove(m);}); totems.length=0;
+  F.forEach((c,i)=>{
+    const wt=new THREE.Mesh(new THREE.PlaneGeometry(3.7,.92), new THREE.MeshBasicMaterial({ map:wallTex(c.short), transparent:true, depthWrite:false })); wt.position.set(bayX(i)-.3, 2.35, WALLZ+.2); deco.add(wt); wallText.push(wt);
+    const g=new THREE.Group(); g.position.set(bayX(i)+2.35, 0, 1.6); g.rotation.y=-.45;
+    const body=new THREE.Mesh(new THREE.BoxGeometry(.62,1.24,.08), new THREE.MeshStandardMaterial({ color:'#0f0f13', roughness:.4, metalness:.6 })); body.position.y=.72; g.add(body);
+    const face=new THREE.Mesh(new THREE.PlaneGeometry(.56,1.12), new THREE.MeshBasicMaterial({ map:totemTex(c,i), toneMapped:false })); face.position.set(0,.72,.041); g.add(face);
+    const foot=new THREE.Mesh(new THREE.BoxGeometry(.5,.1,.3), pillarMat); foot.position.y=.05; g.add(foot);
+    deco.add(g); totems.push(g);
+  });
+}
+makeSigns(); document.fonts && document.fonts.ready.then(makeSigns);
+// dust drifting through the light
+const dustN = isSmall?160:320, dustGeo=new THREE.BufferGeometry(), dp=new Float32Array(dustN*3);
+for(let i=0;i<dustN;i++){ dp[i*3]=-6+Math.random()*(SP*N+12); dp[i*3+1]=Math.random()*4.6; dp[i*3+2]=-4+Math.random()*7; }
+dustGeo.setAttribute('position', new THREE.BufferAttribute(dp,3));
+const dust=new THREE.Points(dustGeo, new THREE.PointsMaterial({ size:.022, color:'#ffffff', transparent:true, opacity:.35, depthWrite:false, blending:THREE.AdditiveBlending })); deco.add(dust);
+
+/* ---------- studio (builder) set ---------- */
+const studio = new THREE.Group(); scene.add(studio); studio.visible=false;
+const stDisc = new THREE.Mesh(new THREE.CylinderGeometry(3.3,3.38,.05,128), new THREE.MeshPhysicalMaterial({ color:'#d9d7d2', roughness:.35, metalness:.1, clearcoat:.6 }));
+stDisc.position.y=.025; studio.add(stDisc);
+const stRing = new THREE.Mesh(new THREE.TorusGeometry(3.34,.014,8,180), new THREE.MeshBasicMaterial({ color:'#E3261C', toneMapped:false })); stRing.rotation.x=-Math.PI/2; stRing.position.y=.052; studio.add(stRing);
+const tickMat=new THREE.MeshBasicMaterial({ color:'#9a978f' });
+for(let a=0;a<72;a++){ const tk=new THREE.Mesh(new THREE.PlaneGeometry(.012, a%6?.08:.2), tickMat); const r=3.0; tk.rotation.x=-Math.PI/2; tk.rotation.z=-a/72*Math.PI*2; tk.position.set(Math.sin(a/72*Math.PI*2)*r,.053,Math.cos(a/72*Math.PI*2)*r); studio.add(tk); }
+// curved cyclorama behind the car
+const cyc = new THREE.Mesh(new THREE.CylinderGeometry(16,16,12,96,1,true,Math.PI*.6,Math.PI*.8), new THREE.MeshStandardMaterial({ color:'#EFEEEA', side:THREE.BackSide, roughness:1 }));
+cyc.position.y=6; studio.add(cyc);
+// soft boxes overhead
+const sbMat=new THREE.MeshBasicMaterial({ color:'#ffffff', toneMapped:false });
+[[-2.2,0],[2.2,0],[0,-2.6]].forEach(([x,z])=>{ const sb=new THREE.Mesh(new THREE.PlaneGeometry(2.2,1.2), sbMat); sb.rotation.x=Math.PI/2; sb.position.set(x,5.2,z); studio.add(sb); });
+const fill = new THREE.HemisphereLight('#ffffff','#bdb9b0',0); scene.add(fill);
+
+
 /* contact shadow texture */
 function shadowTex(){
   const c=document.createElement('canvas'); c.width=c.height=256; const x=c.getContext('2d');
@@ -898,7 +1028,7 @@ const wheelMat = () => new THREE.MeshPhysicalMaterial({ color:'#ccc', metalness:
 const calMat = () => new THREE.MeshPhysicalMaterial({ color:'#d0141d', metalness:.1, roughness:.35, clearcoat:1 });
 const glassMat = () => new THREE.MeshPhysicalMaterial({ color:'#0a0a0c', metalness:.4, roughness:.03, transparent:true, opacity:.45, depthWrite:false, clearcoat:1 });
 
-const PARTS = { paint:'Paint', accent:'Paint', wheels:'Wheels', calipers:'Calipers', glass:'Tint' };
+const PARTS = { paint:'Paint', accent:'Paint', wheels:'Wheels', calipers:'Calipers', glass:'Tint', interior:'Interior' };
 
 function prepare(src, kind){
   // normalize: centered, on the floor, front facing +z, 4.5m long
@@ -914,8 +1044,10 @@ function prepare(src, kind){
   model.position.x -= ctr.x; model.position.z -= ctr.z; model.position.y -= box.min.y;
   const holder = new THREE.Group(); holder.add(root);
 
-  const mats = { paint:paintMat(), accent:paintMat(), wheels:wheelMat(), calipers:calMat(), glass:glassMat() };
+  const mats = { paint:paintMat(), accent:paintMat(), wheels:wheelMat(), calipers:calMat(), glass:glassMat(), interior:new THREE.MeshStandardMaterial({ color:'#141416', roughness:.62, metalness:0 }) };
+  const lightMats = [];
   for(const k in mats) mats[k].userData.part = k;
+  mats.interior.userData.part='interior';
   const wheels = [], brakes = [];
   model.traverse(o=>{
     if(/^(wheel_(fl|fr|rl|rr)|Wheel(Front|Rear)(L|R))$/.test(o.name)) wheels.push(o);
@@ -929,12 +1061,18 @@ function prepare(src, kind){
       else if(/^brake(_\d+)?$/.test(n)) brakes.push(o);
       else if(n==='glass') part='glass';
       else if(n==='trim') { o.material = new THREE.MeshStandardMaterial({color:'#0c0c0d',metalness:.3,roughness:.5}); }
+      else if(n==='leather' || n==='steering_leather') part='interior';
+      else if(n==='lights' || n==='leds') lightMats.push([o.material,'#fff6e8']);
+      else if(n==='lights_red') lightMats.push([o.material,'#ff1a10']);
     } else {
       if(/^Paint 1/.test(mn)) part='paint';
       else if(/^Paint 2/.test(mn)) part='accent';
       else if(mn==='Rim1') part='wheels';
       else if(mn==='Brake') part='calipers';
       else if(/Glass|Windshield|Window/i.test(mn) || /Windshield$|Window$|Rearwindow|WindowsRear/.test(n)) part='glass';
+      else if(/^Interior 3/.test(mn)) part='interior';
+      if(mn==='Headlight') lightMats.push([o.material,'#fff6e8']);
+      if(mn==='Brakelight') lightMats.push([o.material,'#ff1a10']);
       if(n==='License Plate' || /Emblem/.test(n)) o.visible=false;
       if(mn==='Tireside'){ o.material = new THREE.MeshStandardMaterial({ color:'#161618', roughness:.85, metalness:0 }); }
     }
@@ -964,7 +1102,9 @@ function prepare(src, kind){
   // wheel base positions for stance
   model.updateMatrixWorld(true);
   const wb = wheels.map(w=>({ w, y:w.position.y, s:new THREE.Vector3().setFromMatrixScale(w.parent.matrixWorld).y }));
-  return { holder, root:model, mats, wb, stance:0, stanceT:0, kind, shadow:sh };
+  lightMats.forEach(([m,c])=>{ if(m.emissive){ m.emissive.set(c); m.emissiveIntensity=0; } });
+  model.updateMatrixWorld(true); const bb2=new THREE.Box3().setFromObject(model); const dims=bb2.getSize(new THREE.Vector3());
+  return { holder, root:model, mats, wb, stance:0, stanceT:0, kind, shadow:sh, lightMats, light:0, dims };
 }
 
 const cars = [];
@@ -993,7 +1133,7 @@ function applyBuild(i, instant){
   const set=(mat,hex)=>{ mat.userData.to = new THREE.Color(hex); if(instant) mat.color.copy(mat.userData.to); };
   set(m.paint, b.paint); setFinish(m.paint, b.finish);
   set(m.accent, b.accent || b.paint); setFinish(m.accent, b.finish);
-  set(m.wheels, b.wheels); set(m.calipers, b.calipers);
+  set(m.wheels, b.wheels); set(m.calipers, b.calipers); set(m.interior, b.interior||'#141416');
   const t = byName(S.tints, b.tint); m.glass.opacity = t[2];
   car.stanceT = byName(S.stance, b.stance)[2]; if(instant) car.stance = car.stanceT;
 }
@@ -1009,21 +1149,23 @@ function showCam(i){
 showCam(0);
 camera.position.copy(camPos).add(new THREE.Vector3(-6, 3, 8)); curTgt.copy(camTgt);
 
-const VIEWS = { tq:[5.4,1.7,5.9], front:[0,1.2,8.2], side:[8.4,1.05,0], rear:[0,1.4,-8.2], top:[0.01,10.5,0.01] };
-let anim = null;
+const VIEWS = { tq:[5.4,1.7,5.9], front:[0,1.2,8.2], side:[8.4,1.05,0], rear:[0,1.4,-8.2], top:[0.01,10.5,0.01], cabin:[1.6,2.35,-1.4] };
+let anim = null, lastView = 'tq';
 function flyTo(pos, tgt, dur=1100){
   anim = { p0:camera.position.clone(), t0:controls.target.clone(), p1:pos, t1:tgt, s:performance.now(), d:dur };
 }
 function view(v){
   const x = bayX(bay), o = VIEWS[v], f = isMob() ? 1.7 : 1;
-  flyTo(new THREE.Vector3(x+o[0]*f, v==='top'?o[1]*f:o[1]*(isMob()?1.25:1), o[2]*f), new THREE.Vector3(x, .6, 0));
-  $$('#vb button').forEach(b=>b.classList.toggle('on', b.dataset.v===v));
+  if(v==='cabin'){ spin=false; spinA=0; $('#tSpin')&&$('#tSpin').classList.remove('on'); flyTo(new THREE.Vector3(x+o[0]*(isMob()?1.3:1), o[1], o[2]*(isMob()?1.3:1)), new THREE.Vector3(x-.15, .75, .55)); }
+  else flyTo(new THREE.Vector3(x+o[0]*f, v==='top'?o[1]*f:o[1]*(isMob()?1.25:1), o[2]*f), new THREE.Vector3(x, .6, 0));
+  lastView=v; $$('#vb button').forEach(b=>b.classList.toggle('on', b.dataset.v===v));
 }
 
 /* view offset so the car centers in the free area beside/above the panel */
 function resize(){
   const w=innerWidth, h=innerHeight;
   renderer.setSize(w, h, false);
+  if(typeof mirror!=='undefined') mirror.getRenderTarget().setSize(Math.round(w*(isSmall?.5:.6)), Math.round(h*(isSmall?.5:.6)));
   camera.aspect = w/h;
   if(mode==='detail'){
     if(isMob()){ const ph = h*.48; camera.setViewOffset(w, h, 0, ph/2 - 10, w, h); camera.fov = 40; }
@@ -1036,7 +1178,8 @@ addEventListener('resize', resize); resize();
 
 /* ---------- loop ---------- */
 const clock = new THREE.Clock();
-let heroVisible = true, bgT = 0;
+let heroVisible = true, bgT = 0, tSec = 0, spin = false, spinA = 0, lightsOn = false, envName = 'studio', nightBlend = 0, showHs = true;
+const envBg = new THREE.Color('#EFEEEA'), envFl = new THREE.Color('#E6E4DF'), tmpC = new THREE.Color();
 new IntersectionObserver(e=>{ heroVisible = e[0].isIntersecting; }, { threshold:0 }).observe($('#top'));
 function ease(t){ return t<.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2; }
 function loop(){
@@ -1045,21 +1188,36 @@ function loop(){
   const dt = Math.min(clock.getDelta(), .05), k = 1 - Math.pow(.0016, dt);
   // background / theme blend
   const want = mode==='detail' ? 1 : 0; bgT += (want - bgT) * k * .9;
-  scene.background.copy(DARK).lerp(LIGHT, bgT); scene.fog.color.copy(scene.background);
+  const E = S.envs[envName] || S.envs.studio; envBg.lerp(tmpC.set(E.bg), k*.6); envFl.lerp(tmpC.set(E.floor), k*.6);
+  scene.background.copy(DARK).lerp(envBg, bgT); scene.fog.color.copy(scene.background);
+  renderer.toneMappingExposure += ((mode==='detail'?E.exp:1) - renderer.toneMappingExposure)*k*.5;
+  key.color.lerp(tmpC.set(mode==='detail'?E.key:'#ffffff'), k*.5);
+  fill.intensity += ((mode==='detail' && envName!=='night' ? .35 : 0) - fill.intensity)*k*.5;
+  const nightT = envName==='night' ? 1 : 0; nightBlend += (nightT-nightBlend)*k*.5;
+  floorMat.opacity = .9 + bgT*(.06 - nightBlend*.12);
+  studio.visible = bgT > .02; cyc.material.color.copy(envBg); cyc.visible = nightBlend < .95;
+  sbMat.color.setScalar(1 - nightBlend*.7);
+  stDisc.material.color.set('#d9d7d2').lerp(tmpC.set('#18181d'), nightBlend);
+  tSec += dt;
+  if(spin && mode==='detail') spinA += dt*.32;
+  // dust drift + ring pulse
+  const pa = dust.geometry.attributes.position; for(let d=0; d<pa.count; d++){ let y=pa.getY(d)+dt*.05; if(y>4.6) y=0; pa.setY(d,y); pa.setX(d, pa.getX(d)+Math.sin(tSec*.3+d)*dt*.02); } pa.needsUpdate=true;
+  rings.forEach((r,ri)=>{ r.material.opacity = ri===bay ? .55+.4*Math.sin(tSec*2.4)**2 : .25; r.material.color.set(ri===bay?'#ff3b2f':'#ffffff'); });
   scene.fog.near = 14 + bgT*40; scene.fog.far = 34 + bgT*60;
-  floorMat.color.set('#0B0B0E').lerp(new THREE.Color('#E6E4DF'), bgT);
+  floorMat.color.set('#0B0B0E').lerp(envFl, bgT);
   floorMat.envMapIntensity = .05 + bgT*.95;
   lineMat.opacity = .14 * (1-bgT); numMeshes.forEach(m=>m.material.opacity=.8*(1-bgT)); stripMat.color.setScalar(1-bgT*.0);
   deco.visible = bgT < .98;
   cars.forEach((car,i)=>{
     const m = car.mats;
-    for(const kk of ['paint','accent','wheels','calipers']) if(m[kk].userData.to) m[kk].color.lerp(m[kk].userData.to, k*.8);
+    for(const kk of ['paint','accent','wheels','calipers','interior']) if(m[kk].userData.to) m[kk].color.lerp(m[kk].userData.to, k*.8);
     car.stance += (car.stanceT - car.stance) * k * .7;
     car.root.position.y = car.baseY ??= car.root.position.y;
     car.root.position.y = car.baseY - car.stance;
     car.wb.forEach(o=>{ o.w.position.y = o.y + car.stance / o.s; });
     // rotation
-    const ra = mode==='detail' ? (i===bay ? 0 : showAngle(i)) : showAngle(i);
+    const ra = mode==='detail' ? (i===bay ? spinA : showAngle(i)) : showAngle(i) + (i===bay ? Math.sin(tSec*.35)*.28 : 0);
+    const lt = mode==='detail' ? (i===bay && (lightsOn || envName==='night') ? 3.2 : 0) : (i===bay ? 1.6 : .5); car.light += (lt-car.light)*k*.6; car.lightMats.forEach(([lm])=>{ if(lm.emissive) lm.emissiveIntensity = car.light; });
     car.holder.rotation.y += (ra - car.holder.rotation.y) * k * .6;
     const vis = mode!=='detail' || i===bay || bgT < .5;
     car.holder.visible = vis;
@@ -1077,6 +1235,7 @@ function loop(){
       if(t>=1) anim=null;
     }
     controls.update();
+    updateHotspots();
   }
   renderer.render(scene, camera);
 }
@@ -1127,7 +1286,7 @@ canvas.addEventListener('pointerup', e=>{
   if(mode==='show'){
     if(hit){ const i = cars.findIndex(c=>c.holder===hit.holder); if(i===bay) enterDetail(i); else go(i); }
   } else if(hit && hit.holder===cars[bay].holder && hit.part){
-    const t = hit.part==='accent' ? 'paint' : hit.part==='glass' ? 'glass' : hit.part;
+    const t = hit.part==='accent' ? 'paint' : hit.part;
     setTab(t, true); flash(PARTS[hit.part] + ' selected');
     if(isMob()) $('#panel').scrollTo({ top: $('#tabs').offsetTop - 20, behavior:'smooth' });
     else $('#tabs').scrollIntoView({ behavior:'smooth', block:'center' });
@@ -1156,12 +1315,13 @@ function enterDetail(i){
   bay = i; mode = 'detail'; document.body.classList.add('detail');
   scrollTo(0,0); controls.enabled = true;
   controls.target.copy(curTgt);
-  resize(); fillDetail(); view('tq'); writeHash();
+  spinA=0; resize(); fillDetail(); view('tq'); writeHash();
 }
 function exitDetail(){
   mode='show'; document.body.classList.remove('detail'); controls.enabled=false; anim=null;
   curTgt.copy(controls.target); resize(); showCam(bay); fillCard();
   history.replaceState(null,'',location.pathname);
+  $('#hs').querySelectorAll('.hsc').forEach(c=>c.classList.remove('on')); document.body.classList.remove('env-night');
 }
 $('#back').onclick = exitDetail;
 $('#dSel').innerHTML = F.map((c,i)=>`<option value="${i}">${pad(i+1)} · ${c.name}</option>`).join('');
@@ -1209,6 +1369,8 @@ function renderOpt(){
   if(tab==='wheels') h += sw(S.wheels, b.wheels, 'wheels') + nm('Wheels', S.wheels, b.wheels, o.wheels, S.prices.wheels);
   if(tab==='calipers') h += sw(S.calipers, b.calipers, 'calipers') + nm('Calipers', S.calipers, b.calipers, o.calipers, S.prices.calipers);
   if(tab==='glass') h += `<p style="font-size:13px;color:var(--dm)">Ceramic film on the side and rear glass. Windshield stays legal.</p>` + seg(S.tints, b.tint, 'tint', a=>a[1]?'+'+money(a[1]):'Factory');
+  if(tab==='interior') h += `<p style="font-size:13px;color:var(--dm)">Seats, door cards and wheel rim. Retrimmed in our upholstery shop in Hialeah.</p>` + sw(S.interiors, b.interior||'#141416', 'interior') + nm('Leather', S.interiors, b.interior||'#141416', o.interior||'#141416', S.prices.interior) + (b.interior!==o.interior?'':'');
+  if(tab==='interior' && mode==='detail' && !/cabin/.test(lastView)) view('cabin');
   if(tab==='stance') h += `<p style="font-size:13px;color:var(--dm)">Set on our lift the morning of your drive. Watch the car drop.</p>` + seg(S.stance, b.stance, 'stance', a=>a[1]?'+'+money(a[1]):a[3]);
   $('#opt').innerHTML = h;
 }
@@ -1233,10 +1395,53 @@ function updateTotal(){
   const lc = document.querySelector(`.lc[data-i="${bay}"] .p b`); if(lc) lc.textContent = money(c.day);
 }
 
+/* ---------- builder tools ---------- */
+$('#tLights').onclick = e => { lightsOn = !lightsOn; e.currentTarget.classList.toggle('on', lightsOn); toast(lightsOn ? 'Headlights and tail lights on' : 'Lights off'); };
+$('#tSpin').onclick = e => { spin = !spin; e.currentTarget.classList.toggle('on', spin); if(spin && lastView==='cabin') view('tq'); };
+$('#tHs').onclick = e => { showHs = !showHs; e.currentTarget.classList.toggle('on', showHs); if(!showHs) $$('.hsc').forEach(c=>c.classList.remove('on')); };
+$('#tEnv').addEventListener('click', e => { const b=e.target.closest('button'); if(!b) return; envName=b.dataset.e; $$('#tEnv button').forEach(x=>x.classList.toggle('on', x===b)); document.body.classList.toggle('env-night', envName==='night'); });
+
+/* ---------- hotspots ---------- */
+const HS = [
+  { id:'engine', p:[0,.93,-.27], n:[0,1,-.6], t:'Engine', f:c=>{const s=SPECS[bay]; return {h:s.engine, p:'Mid-mounted behind the seats, under glass. Serviced in-house every 2,000 miles.', k:[[s.hp+' hp','Power'],[s.tq+' lb-ft','Torque'],[s.trans.split(' ')[0],'Gears'],[s.drive.split('-')[0],'Drive']]};} },
+  { id:'brakes', p:[.5,.36,.3], n:[1,0,.3], t:'Wheels & brakes', f:c=>({h:'Carbon-ceramic brakes', p:'Change the wheel finish and caliper color here. Swapped from our own stock before your drive.', k:[[nameOf(S.wheels,c.cur.wheels),'Wheels'],[nameOf(S.calipers,c.cur.calipers),'Calipers']], a:['wheels','Change wheels']}) },
+  { id:'cabin', p:[0,.98,.02], n:[0,1,.2], t:'Cabin', f:c=>{const s=SPECS[bay]; return {h:nameOf(S.interiors,c.cur.interior||'#141416')+' leather', p:'Two seats, heated, with a carbon wheel. Pick any leather and we retrim it before pickup.', k:[[s.int.split(',')[0],'Factory'],[c.seats+' seats','Seating']], a:['interior','Change interior']};} },
+  { id:'lights', p:[.36,.55,.47], n:[.3,.2,1], t:'Lights', f:c=>({h:'LED headlights', p:'Full LED with daytime running lights. Switch them on to see the car at night.', k:[], a:['lights', lightsOn?'Turn lights off':'Turn lights on']}) },
+  { id:'perf', p:[0,.52,-.5], n:[0,.2,-1], t:'Performance', f:c=>{const s=SPECS[bay]; return {h:s.mph+' to 60', p:'Launch control, sport exhaust and a top speed of '+s.top+'. Weight '+s.weight+'.', k:[[s.mph,'0 to 60'],[s.top,'Top speed']]};} }
+];
+const hsEl = $('#hs');
+hsEl.innerHTML = HS.map(h=>`<button class="hsd" data-h="${h.id}" aria-label="${h.t}"></button><div class="hsc" data-c="${h.id}"></div>`).join('');
+const hv = new THREE.Vector3(), hn = new THREE.Vector3(), hc = new THREE.Vector3();
+function updateHotspots(){
+  const car = cars[bay]; if(!car || !car.dims) return;
+  const d = car.dims, W = innerWidth, H = innerHeight;
+  HS.forEach(h=>{
+    const dot = hsEl.querySelector(`[data-h="${h.id}"]`), card = hsEl.querySelector(`[data-c="${h.id}"]`);
+    hv.set(h.p[0]*d.x, h.p[1]*d.y - car.stance, h.p[2]*d.z).applyEuler(car.holder.rotation).add(car.holder.position);
+    hn.set(h.n[0],h.n[1],h.n[2]).normalize().applyEuler(car.holder.rotation);
+    const facing = hc.copy(camera.position).sub(hv).normalize().dot(hn) > .05;
+    const sp = hv.clone().project(camera); const x=(sp.x*.5+.5)*W, y=(-sp.y*.5+.5)*H;
+    const ok = showHs && facing && lastView!=='cabin' && !anim && sp.z<1 && x>10 && x<W-10 && y>80 && y<H-10;
+    dot.classList.toggle('off', !ok); dot.style.left=x+'px'; dot.style.top=y+'px';
+    if(!ok) card.classList.remove('on');
+    if(card.classList.contains('on')){ const right = x+290 > W - (isMob()?0:430); card.style.left=(right? x-290 : x)+'px'; card.style.top=y+'px'; }
+  });
+}
+hsEl.addEventListener('click', e=>{
+  const dot=e.target.closest('.hsd'), act=e.target.closest('[data-a]');
+  if(act){ const a=act.dataset.a; if(a==='lights'){ $('#tLights').click(); } else { setTab(a,true); } $$('.hsc').forEach(c=>c.classList.remove('on')); return; }
+  if(!dot) return;
+  const h=HS.find(x=>x.id===dot.dataset.h), c=F[bay], info=h.f(c), card=hsEl.querySelector(`[data-c="${h.id}"]`);
+  const wasOn=card.classList.contains('on'); $$('.hsc').forEach(x=>x.classList.remove('on')); if(wasOn) return;
+  card.innerHTML=`<small>${h.t}</small><h4>${info.h}</h4><p>${info.p}</p>${info.k.length?`<div class="hk">${info.k.map(k=>`<div><b>${k[0]}</b><span>${k[1]}</span></div>`).join('')}</div>`:''}${info.a?`<button data-a="${info.a[0]}">${info.a[1]} →</button>`:''}`;
+  card.classList.add('on'); updateHotspots();
+});
+canvas.addEventListener('pointerdown', ()=>$$('.hsc').forEach(c=>c.classList.remove('on')));
+
 /* ---------- share links ---------- */
 function writeHash(){
   if(mode!=='detail') return;
-  const b = F[bay].cur, s = [b.paint,b.finish,b.accent||'',b.wheels,b.calipers,b.tint,b.stance].map(x=>encodeURIComponent(String(x).replace('#',''))).join('.');
+  const b = F[bay].cur, s = [b.paint,b.finish,b.accent||'',b.wheels,b.calipers,b.tint,b.stance,b.interior||''].map(x=>encodeURIComponent(String(x).replace('#',''))).join('.');
   history.replaceState(null,'',`#car-${bay+1}/${s}`);
 }
 addEventListener('hashchange', ()=>{ if(/^#car-/.test(location.hash) && mode==='show') readHash(); });
@@ -1247,7 +1452,7 @@ function readHash(){
     const p = m[2].split('.').map(decodeURIComponent), hx = v => /^[0-9a-f]{6}$/i.test(v) ? '#'+v : null;
     const b = F[i].cur;
     if(hx(p[0])) b.paint=hx(p[0]); if(byName(S.finishes,p[1])) b.finish=p[1]; if(b.accent && hx(p[2])) b.accent=hx(p[2]);
-    if(hx(p[3])) b.wheels=hx(p[3]); if(hx(p[4])) b.calipers=hx(p[4]); if(byName(S.tints,p[5])) b.tint=p[5]; if(byName(S.stance,p[6])) b.stance=p[6];
+    if(hx(p[3])) b.wheels=hx(p[3]); if(hx(p[4])) b.calipers=hx(p[4]); if(byName(S.tints,p[5])) b.tint=p[5]; if(byName(S.stance,p[6])) b.stance=p[6]; if(hx(p[7]||'')) b.interior=hx(p[7]);
     applyBuild(i, true);
   }
   bay = i; showCam(i); fillCard();
@@ -1269,7 +1474,7 @@ function makeThumbs(){
   const w=480, h=270, rt=new THREE.WebGLRenderTarget(w*2,h*2,{samples:4}); rt.texture.colorSpace=THREE.SRGBColorSpace;
   const cam=new THREE.PerspectiveCamera(30,w/h,.1,100), px=new Uint8Array(w*2*h*2*4);
   const cv=document.createElement('canvas'); cv.width=w*2; cv.height=h*2; const cx=cv.getContext('2d'); const id=cx.createImageData(w*2,h*2);
-  const prevBg = scene.background.clone(); scene.background.set('#16161b'); deco.visible=false;
+  const prevBg = scene.background.clone(); scene.background.set('#16161b'); deco.visible=false; mirror.visible=false; studio.visible=false;
   cars.forEach(c=>c.holder.visible=false);
   F.forEach((c,i)=>{
     const car=cars[i]; car.holder.visible=true; const rot=car.holder.rotation.y; car.holder.rotation.y=-.5;
@@ -1280,7 +1485,7 @@ function makeThumbs(){
     const img=document.querySelector(`.lc[data-i="${i}"] img`); img.src=cv.toDataURL('image/jpeg',.82); img.hidden=false;
     car.holder.rotation.y=rot; car.holder.visible=false;
   });
-  renderer.setRenderTarget(null); rt.dispose(); scene.background.copy(prevBg); deco.visible=true; cars.forEach(c=>c.holder.visible=true);
+  renderer.setRenderTarget(null); rt.dispose(); scene.background.copy(prevBg); deco.visible=true; mirror.visible=true; cars.forEach(c=>c.holder.visible=true);
 }
 
 /* ---------- drives section ---------- */

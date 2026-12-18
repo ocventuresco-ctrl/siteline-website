@@ -172,12 +172,101 @@ footer{padding:28px var(--pad) 40px;display:flex;justify-content:space-between;g
 .toast.on{transform:translate(-50%,0);opacity:1}
 .mbar{display:none}
 @media(max-width:860px){.mbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:60;gap:8px}.mbar .btn{flex:1;height:50px;box-shadow:0 10px 30px -10px rgba(0,0,0,.35)}body{padding-bottom:76px}}
+
+/* ---------- added detail ---------- */
+.item{padding:0;overflow:hidden}
+.item .im{aspect-ratio:4/3;overflow:hidden;background:var(--bg2);position:relative}
+.item .im img{width:100%;height:100%;object-fit:cover;transition:transform .9s}
+.item:hover .im img{transform:scale(1.05)}
+.item .im .badge{position:absolute;left:12px;top:12px;background:rgba(255,251,244,.92);border-radius:999px;padding:5px 11px;font-size:11px;letter-spacing:.04em}
+.item .bd{padding:20px 22px 22px;display:flex;flex-direction:column;gap:6px;flex:1}
+.item .al{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.item .al span{font-size:11px;border:1px solid var(--line);border-radius:999px;padding:3px 9px;color:var(--mute)}
+.press{display:flex;justify-content:center;gap:clamp(24px,5vw,64px);flex-wrap:wrap;padding:30px var(--pad);border-bottom:1px solid var(--line);font-family:var(--serif);font-size:26px;color:#A8988A;align-items:center}
+.press small{font-family:var(--sans);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
+.day{border:1px solid var(--line);border-radius:var(--r);padding:18px 16px;background:var(--card);display:flex;flex-direction:column;gap:6px;min-height:170px}
+.day.today{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.day.today small,.day.today p{color:rgba(246,239,227,.7)}
+.day small{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.day h4{font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.05}
+.day p{font-size:13px;color:var(--mute);margin-top:auto}
+@media(max-width:1000px){.week{grid-template-columns:repeat(2,1fr)}.day{min-height:0}}
+.boxes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.bx2{border:1px solid var(--line);border-radius:var(--r);background:var(--card);padding:26px;display:flex;flex-direction:column}
+.bx2 small{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--crust)}
+.bx2 h3{font-family:var(--serif);font-weight:400;font-size:34px;margin:6px 0}
+.bx2 .pr{font-family:var(--serif);font-size:44px;line-height:1;margin:10px 0 4px}
+.bx2 .pr span{font-family:var(--sans);font-size:14px;color:var(--mute)}
+.bx2 ul{list-style:none;margin:16px 0 22px;display:grid;gap:8px;font-size:14px;color:var(--mute)}
+.bx2 li:before{content:"— ";color:var(--crust)}
+.bx2 .btn{margin-top:auto}
+.cater{display:grid;grid-template-columns:.9fr 1.1fr;gap:14px;margin-bottom:14px}
+.cater .ph{border-radius:var(--r);overflow:hidden;min-height:380px;position:relative}
+.cater .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cater .txt{border:1px solid var(--line);border-radius:var(--r);padding:clamp(26px,4vw,48px);background:var(--bg2);display:flex;flex-direction:column;justify-content:center}
+.cater h2{font-size:clamp(40px,5vw,72px);margin:14px 0 16px}
+.cater p{color:var(--mute);max-width:460px}
+.cater .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px;border-top:1px solid var(--line);padding-top:20px}
+.cater .facts b{font-family:var(--serif);font-weight:400;font-size:32px;display:block;line-height:1}
+.cater .facts span{font-size:13px;color:var(--mute)}
+@media(max-width:900px){.boxes,.cater{grid-template-columns:1fr}.cater .ph{min-height:280px}}
+.cakes2{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin:14px var(--pad) 0;max-width:1440px}
+.ck{border-radius:var(--r);overflow:hidden;position:relative;aspect-ratio:4/5;background:var(--bg2)}
+.ck img{width:100%;height:100%;object-fit:cover}
+.ck .cap{position:absolute;left:14px;right:14px;bottom:14px;background:rgba(255,251,244,.94);border-radius:16px;padding:14px 16px}
+.ck .cap b{font-family:var(--serif);font-weight:400;font-size:24px;display:block;line-height:1.1}
+.ck .cap span{font-size:13px;color:var(--mute)}
+.ck.txt{display:flex;flex-direction:column;justify-content:center;padding:30px;background:var(--card);border:1px solid var(--line);aspect-ratio:auto}
+.ck.txt h3{font-family:var(--serif);font-weight:400;font-size:40px;line-height:1;margin:12px 0 14px}
+.ck.txt p{color:var(--mute);font-size:15px}
+.ck.txt ul{list-style:none;margin:18px 0 24px;display:grid;gap:8px;font-size:14px}
+.ck.txt li{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding-bottom:6px}
+@media(max-width:900px){.cakes2{grid-template-columns:1fr}.ck{aspect-ratio:4/4}}
+.bakers{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,80px);align-items:center}
+.bakers .ph{border-radius:200px 200px var(--r) var(--r);overflow:hidden;aspect-ratio:4/5}
+.bakers .ph img{width:100%;height:100%;object-fit:cover}
+.bakers h2{font-size:clamp(40px,5.6vw,80px);margin:16px 0 22px}
+.bakers p{color:var(--mute);max-width:480px;margin-bottom:14px}
+.sig{font-family:var(--serif);font-style:italic;font-size:30px;margin-top:20px}
+.sig small{display:block;font-family:var(--sans);font-style:normal;font-size:13px;color:var(--mute)}
+.vals{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
+.vals div{border-top:1px solid var(--line);padding-top:14px}
+.vals b{font-weight:500;display:block}.vals span{font-size:14px;color:var(--mute)}
+@media(max-width:860px){.bakers{grid-template-columns:1fr}}
+.rtop{display:flex;align-items:center;gap:22px;margin-bottom:30px;flex-wrap:wrap}
+.rtop b{font-family:var(--serif);font-weight:400;font-size:72px;line-height:.9}
+.rtop span{color:var(--mute);font-size:14px}
+.faq2{max-width:900px}
+.faq2 details{border-bottom:1px solid var(--line);padding:22px 0}
+.faq2 summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;font-family:var(--serif);font-size:28px;line-height:1.15}
+.faq2 summary::-webkit-details-marker{display:none}
+.faq2 summary:after{content:"+";font-family:var(--sans);font-size:26px;color:var(--crust);transition:transform .25s}
+.faq2 details[open] summary:after{transform:rotate(45deg)}
+.faq2 p{color:var(--mute);margin-top:12px;max-width:720px}
+.store{border-radius:var(--r);overflow:hidden;aspect-ratio:21/8;margin-bottom:40px}
+.store img{width:100%;height:100%;object-fit:cover}
+@media(max-width:860px){.store{aspect-ratio:16/10}}
+.news{background:var(--ink);color:var(--bg);border-radius:clamp(24px,3vw,40px);margin:0 var(--pad);padding:clamp(32px,5vw,64px);display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center}
+.news h2{font-size:clamp(38px,5vw,68px)}
+.news h2 .it{color:var(--butter)}
+.news p{color:rgba(246,239,227,.7);margin-top:12px}
+.news form{display:flex;gap:10px;flex-wrap:wrap}
+.news input{flex:1;min-width:200px;height:52px;border-radius:999px;border:1px solid rgba(246,239,227,.25);background:transparent;padding:0 20px;color:var(--bg)}
+.news input::placeholder{color:rgba(246,239,227,.45)}
+.news .btn{background:var(--butter);color:var(--ink)}
+@media(max-width:860px){.news{grid-template-columns:1fr}}
+.fcols{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:30px;padding:56px var(--pad) 10px;max-width:1440px;margin:0 auto}
+.fcols h4{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);font-weight:500;margin-bottom:14px}
+.fcols a,.fcols span{display:block;font-size:15px;margin-bottom:8px}
+.fcols .logo{font-size:44px;margin-bottom:10px}
+@media(max-width:860px){.fcols{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
 <div class="strip">Order by <b>8 pm</b> for pickup tomorrow from <b>7 am</b>. Celebration cakes need 3 days.</div>
 <nav>
-  <div class="links"><a href="#case">Today's case</a><a href="#cakes">Cakes</a><a href="#visit">Visit</a></div>
+  <div class="links"><a href="#case">Today's case</a><a href="#cakes">Cakes</a><a href="#catering">Catering</a><a href="#story">Our story</a><a href="#visit">Visit</a></div>
   <a href="#" class="logo">Ori<i>e</i>l</a>
   <div class="right"><button class="bagbtn" id="bagOpen" aria-label="Open your bag">Bag <span class="n" id="bagN">0</span></button></div>
 </nav>
@@ -199,6 +288,8 @@ footer{padding:28px var(--pad) 40px;display:flex;justify-content:space-between;g
 <span>Croissant <em>&middot;</em></span><span>Guava pastelito <em>&middot;</em></span><span>Canel&eacute; <em>&middot;</em></span><span>Pistachio &eacute;clair <em>&middot;</em></span><span>Key lime tart <em>&middot;</em></span><span>Cortadito <em>&middot;</em></span>
 </div></div>
 
+<div class="press"><small>As seen in</small><span>Miami New Times</span><span>The Infatuation</span><span>Eater Miami</span><span>Coral Gables Magazine</span></div>
+
 <section id="case">
   <div class="wrap">
     <div class="head reveal"><div><p class="eyebrow">Today's case</p><h2 class="serif" style="margin-top:14px">Pick it, we'll <span class="it">box it.</span></h2></div><p>Everything below is baked this morning. Add it to your bag, choose a pickup time and skip the line.</p></div>
@@ -217,6 +308,14 @@ footer{padding:28px var(--pad) 40px;display:flex;justify-content:space-between;g
       <p>We bake small batches all morning, so the case at 2 pm is as fresh as the case at 7.</p>
       <div class="steps"><div><b>Day 1</b><span>Mix and cold rest</span></div><div><b>Day 2</b><span>Laminate, 27 layers</span></div><div><b>Day 3</b><span>Proof and bake</span></div></div>
     </div>
+  </div>
+</section>
+
+
+<section id="week" style="padding-top:0">
+  <div class="wrap">
+    <div class="head reveal"><div><p class="eyebrow">This week at Oriel</p><h2 class="serif" style="margin-top:14px">One special, <span class="it">every day.</span></h2></div><p>On top of the regular case, the bakers make one thing a day in small batches. When it's gone, it's gone. Usually by 10 am.</p></div>
+    <div class="week" id="week7"></div>
   </div>
 </section>
 
@@ -252,6 +351,15 @@ footer{padding:28px var(--pad) 40px;display:flex;justify-content:space-between;g
   </form>
 </div>
 
+
+<div class="cakes2">
+  <div class="ck reveal"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3H301t0xiNbigfM8Pw2kMDdGfDE/bd6e6968-580f-4e08-9942-0f1d200870ce.webp" alt="Three tier ivory wedding cake with garden roses" loading="lazy"><div class="cap"><b>Wedding cakes</b><span>From $9 a slice · tastings on Saturdays</span></div></div>
+  <div class="ck reveal"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3H301t0xiNbigfM8Pw2kMDdGfDE/9a880bbc-cb4a-415a-8b1e-c14034faa10e.webp" alt="Chocolate drip birthday cake with gold leaf and raspberries" loading="lazy"><div class="cap"><b>Birthday cakes</b><span>From $68 · ready in 3 days</span></div></div>
+  <div class="ck txt reveal"><p class="eyebrow">Wedding &amp; events</p><h3>Bigger than <span class="it" style="color:var(--crust)">four taps?</span></h3><p>Tiered wedding cakes, dessert tables and croquembouche are designed with our pastry chef over a tasting.</p>
+    <ul><li><span>Tasting for two</span><b>$45, credited</b></li><li><span>Wedding cakes</span><b>from $9 / slice</b></li><li><span>Dessert tables</span><b>from 40 guests</b></li><li><span>Lead time</span><b>4 to 6 weeks</b></li></ul>
+    <a href="#visit" class="btn btn-ink js-tasting">Book a tasting <span>&rarr;</span></a></div>
+</div>
+
 <section>
   <div class="gal">
     <figure class="a reveal"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3H301t0xiNbigfM8Pw2kMDdGfDE/e6ff9855-30c7-4a4d-89ae-e9a89f89ca60.webp" alt="Glass pastry case with fruit tarts, eclairs and canneles" loading="lazy"><figcaption>The 7 am case</figcaption></figure>
@@ -260,27 +368,87 @@ footer{padding:28px var(--pad) 40px;display:flex;justify-content:space-between;g
   </div>
 </section>
 
+
+<section id="catering" style="padding-top:0">
+  <div class="wrap">
+    <div class="cater">
+      <div class="ph reveal"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3H301t0xiNbigfM8Pw2kMDdGfDE/e3d9bec6-4bb2-4ab9-97ca-1fad61326a6c.webp" alt="Open pastry box of croissants, canelés and tarts for an office" loading="lazy"></div>
+      <div class="txt reveal"><p class="eyebrow">Office boxes &amp; catering</p><h2 class="serif">Breakfast for the <span class="it" style="color:var(--crust)">whole floor.</span></h2>
+        <p>Boxed and labeled, delivered warm anywhere in Coral Gables, Coconut Grove and Brickell before your 9 am. Standing weekly orders get 10% off.</p>
+        <div class="facts"><div><b>7 am</b><span>Earliest delivery</span></div><div><b>10+</b><span>People, minimum</span></div><div><b>24 hr</b><span>Notice needed</span></div></div></div>
+    </div>
+    <div class="boxes">
+      <div class="bx2 reveal"><small>Feeds 10 to 12</small><h3>The meeting box</h3><div class="pr">$64<span> · 12 pieces</span></div><ul><li>Butter and almond croissants</li><li>Guava pastelitos</li><li>Canelés</li><li>Napkins, labels, plates</li></ul><button class="btn btn-line js-cater" data-b="The meeting box">Order this box</button></div>
+      <div class="bx2 reveal" style="background:var(--ink);color:var(--bg);border-color:var(--ink)"><small style="color:var(--butter)">Feeds 20 to 25</small><h3>The all-hands</h3><div class="pr">$139<span style="color:rgba(246,239,227,.6)"> · 28 pieces</span></div><ul style="color:rgba(246,239,227,.75)"><li>Everything in the meeting box</li><li>Mini fruit and key lime tarts</li><li>Pistachio éclairs</li><li>A gallon of cold brew or cortadito</li></ul><button class="btn js-cater" data-b="The all-hands" style="background:var(--butter);color:var(--ink)">Order this box</button></div>
+      <div class="bx2 reveal"><small>Any size</small><h3>Event catering</h3><div class="pr">Custom<span> · from $9 pp</span></div><ul><li>Dessert tables and mini pastries</li><li>Coffee bar with a barista</li><li>Custom cookies and favors</li><li>Setup and staff available</li></ul><button class="btn btn-line js-cater" data-b="Event catering">Get a quote</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="story" style="padding-top:0">
+  <div class="wrap bakers">
+    <div class="ph reveal"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3H301t0xiNbigfM8Pw2kMDdGfDE/f02c0235-b53c-4ce1-9b3b-768e8d2b68c5.webp" alt="Two bakers shaping croissants at a marble bench before dawn" loading="lazy"></div>
+    <div class="reveal">
+      <p class="eyebrow">Our story</p>
+      <h2 class="serif">Two bakers, one <span class="it" style="color:var(--crust)">3 am alarm.</span></h2>
+      <p>Oriel started as a Saturday table at the Coral Gables farmers market in 2019. Elena trained in Lyon, Tomás grew up on his abuela's pastelitos in Hialeah, and the menu is what happens when those two kitchens meet.</p>
+      <p>Today a team of nine starts at 3 am, six days a week, so the first croissant is out of the oven when the doors open at 6:30.</p>
+      <div class="vals"><div><b>Cultured French butter</b><span>82% fat, nothing else will laminate this well.</span></div><div><b>Local fruit</b><span>Guava, lime and mango from Homestead farms.</span></div><div><b>No freezer</b><span>Everything in the case was made today.</span></div><div><b>Zero waste</b><span>Day-old pastry goes to Lotus House every night.</span></div></div>
+      <div class="sig">Elena &amp; Tomás<small>Founders, Oriel Patisserie</small></div>
+    </div>
+  </div>
+</section>
+
 <section style="padding-top:0">
   <div class="wrap">
     <div class="head reveal"><div><p class="eyebrow">Word around the Gables</p><h2 class="serif" style="margin-top:14px">Worth the <span class="it">early alarm.</span></h2></div></div>
+    <div class="rtop reveal"><b>4.9</b><div><div class="stars" style="font-size:16px;margin:0 0 4px">&#9733;&#9733;&#9733;&#9733;&#9733;</div><span>1,214 reviews on Google &middot; 386 on Yelp</span></div></div>
     <div class="quotes">
       <div class="q reveal"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>"Ordered at 9 pm, walked in at 7:15, warm box waiting. Best croissant south of the river."</p><span>Daniela R. &middot; Google</span></div>
       <div class="q reveal"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>"Built my daughter's cake online in two minutes. It looked exactly like the picture."</p><span>Marcus T. &middot; Google</span></div>
       <div class="q reveal"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>"The guava pastelito is unreal. I've stopped going anywhere else."</p><span>Sofia M. &middot; Instagram</span></div>
+      <div class="q reveal"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>"Ordered the all-hands box for 25 people. Showed up at 8:40, warm, labeled. My team still talks about the canelés."</p><span>Andrea L. &middot; Google</span></div>
+      <div class="q reveal"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>"Our wedding cake tasted even better than the tasting. Elena handled every detail and it arrived perfect in July heat."</p><span>Kevin &amp; Mara &middot; The Knot</span></div>
+      <div class="q reveal"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>"Thursday is pistachio croissant day and I plan my week around it. Get there before 9 or it's gone."</p><span>Luis P. &middot; Yelp</span></div>
+    </div>
+  </div>
+</section>
+
+
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="head reveal"><div><p class="eyebrow">Good to know</p><h2 class="serif" style="margin-top:14px">Questions, <span class="it">answered.</span></h2></div></div>
+    <div class="faq2 reveal">
+      <details open><summary>How late can I order for tomorrow?</summary><p>Order by 8 pm and your box is ready from 7 am the next morning. Same-day orders work too, from whatever is left in the case.</p></details>
+      <details><summary>Do you have gluten-free or vegan options?</summary><p>We bake a gluten-free almond cake and a vegan coconut tart every day. Our kitchen handles wheat, nuts and dairy, so we can't promise zero cross-contact.</p></details>
+      <details><summary>Which items contain nuts?</summary><p>The almond croissant, pistachio éclair and frangipane tarts contain nuts. Each item in today's case is labeled with its allergens.</p></details>
+      <details><summary>Do you deliver?</summary><p>Office boxes and cakes deliver free in Coral Gables and for $12 to Coconut Grove, Brickell and South Miami. Single pastries are pickup only so they stay crisp.</p></details>
+      <details><summary>How far ahead do I order a cake?</summary><p>Three days for celebration cakes from the builder, four to six weeks for wedding cakes. Rush orders are sometimes possible. Call us.</p></details>
+      <details><summary>Can I change or cancel a pickup order?</summary><p>Yes, free until 10 pm the night before. After that we have already started laminating your croissants.</p></details>
     </div>
   </div>
 </section>
 
 <section id="visit" style="padding-top:0">
   <div class="wrap">
+    <div class="store reveal"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3H301t0xiNbigfM8Pw2kMDdGfDE/0a561b41-22ab-42aa-9f36-22fe93a9527a.webp" alt="Oriel storefront on Giralda Avenue in morning sun" loading="lazy"></div>
     <div class="visit reveal">
-      <div><h3>Find us</h3><p>Giralda Avenue<br>Coral Gables, FL<br><br>Street parking and the Andalusia garage, two minutes away.</p></div>
+      <div><h3>Find us</h3><p>142 Giralda Avenue<br>Coral Gables, FL 33134<br><br>Street parking and the Andalusia garage, two minutes away. 24 seats inside, 10 on the sidewalk, free wifi.<br><br><a href="tel:3055550172" style="text-decoration:underline">(305) 555-0172</a><br><a href="mailto:hello@orielbakery.com" style="text-decoration:underline">hello@orielbakery.com</a></p></div>
       <div><h3>Hours</h3><ul id="hours"></ul></div>
       <div><h3>Say hello</h3><p>Catering, office boxes and wedding cakes start with a quick note.</p><a href="#cakes" class="btn btn-line" style="margin-top:18px">Start a cake order</a></div>
     </div>
   </div>
   <div class="bigname" aria-hidden="true">Ori<i>e</i>l</div>
 </section>
+
+<div class="news reveal"><div><p class="eyebrow" style="color:rgba(246,239,227,.6)">The Thursday note</p><h2 class="serif" style="margin-top:12px">Know the special <span class="it">before it sells out.</span></h2><p>Next week's specials, new cakes and the occasional free croissant. One email, every Thursday.</p></div>
+<form id="newsf"><input type="email" required placeholder="Your email"><button class="btn">Sign me up</button></form></div>
+<div class="fcols">
+  <div><a href="#" class="logo">Ori<i>e</i>l</a><span style="color:var(--mute)">A small patisserie in Coral Gables. Laminated by hand since 2019.</span></div>
+  <div><h4>Order</h4><a href="#case">Today's case</a><a href="#cakes">Celebration cakes</a><a href="#catering">Office boxes</a><a href="#catering">Event catering</a></div>
+  <div><h4>Oriel</h4><a href="#story">Our story</a><a href="#week">This week</a><a href="#faq">FAQ</a><a href="#visit">Visit</a></div>
+  <div><h4>Follow</h4><span>Instagram @oriel.gables</span><span>TikTok @orielbakes</span><span>Careers: we're hiring bakers</span></div>
+</div>
 <footer><span>&copy; 2026 Oriel Patisserie. A concept site by <a href="/" style="text-decoration:underline">Siteline</a>.</span><span>Prices and reviews shown are for demonstration.</span></footer>
 
 <div class="mbar"><button class="btn btn-ink" id="mBag">View bag &middot; <span id="mN">0</span></button><a href="#cakes" class="btn btn-line" style="background:var(--bg)">Design a cake</a></div>
@@ -299,6 +467,9 @@ footer{padding:28px var(--pad) 40px;display:flex;justify-content:space-between;g
 <div class="toast" id="toast"></div>
 
 <script>
+const MIMG={'cr': 'https://d2ol7oe51mr4n9.cloudfront.net/user_3H301t0xiNbigfM8Pw2kMDdGfDE/488418e5-b704-4cba-8e79-7f3d5f89dca5.webp', 'ac': 'https://d2ol7oe51mr4n9.cloudfront.net/user_3H301t0xiNbigfM8Pw2kMDdGfDE/26a5b0fd-19fc-49c2-9023-a39ea7afa04c.webp', 'gp': 'https://d2ol7oe51mr4n9.cloudfront.net/user_3H301t0xiNbigfM8Pw2kMDdGfDE/8c89a2ae-f197-4516-a189-fae45e479d52.webp', 'ca': 'https://d2ol7oe51mr4n9.cloudfront.net/user_3H301t0xiNbigfM8Pw2kMDdGfDE/d7ef1a36-693d-4d97-adb5-915dbab74c84.webp', 'kl': 'https://d2ol7oe51mr4n9.cloudfront.net/user_3H301t0xiNbigfM8Pw2kMDdGfDE/fa5d50e0-e23e-44e3-8f7d-40354e9b96c8.webp', 'pe': 'https://d2ol7oe51mr4n9.cloudfront.net/user_3H301t0xiNbigfM8Pw2kMDdGfDE/ecf5a09d-1242-46f7-9f7e-c530d16bcd88.webp', 'ft': 'https://d2ol7oe51mr4n9.cloudfront.net/user_3H301t0xiNbigfM8Pw2kMDdGfDE/0e9b96bc-b8a9-4789-ac38-2411410cb183.webp', 'co': 'https://d2ol7oe51mr4n9.cloudfront.net/user_3H301t0xiNbigfM8Pw2kMDdGfDE/cfd17c50-33d0-4fac-8cb7-2e10ef03d3b7.webp', 'cl': 'https://d2ol7oe51mr4n9.cloudfront.net/user_3H301t0xiNbigfM8Pw2kMDdGfDE/ed641930-e5fa-4a0e-b385-b76fd6ae344e.webp'};
+const MAL={'cr': ['Wheat', 'Dairy', 'Egg'], 'ac': ['Wheat', 'Dairy', 'Nuts'], 'gp': ['Wheat', 'Dairy'], 'ca': ['Dairy', 'Egg'], 'kl': ['Wheat', 'Dairy', 'Egg'], 'pe': ['Nuts', 'Dairy', 'Egg'], 'ft': ['Wheat', 'Dairy', 'Egg'], 'co': ['Dairy'], 'cl': ['Vegan']};
+const MBADGE={'cr': 'Best seller', 'gp': 'Miami favorite', 'pe': 'New'};
 const MENU=[
  {id:'cr',c:'v',n:'Butter croissant',p:4.75,d:'Cultured butter, 27 layers, shatters on the first bite.',left:14},
  {id:'ac',c:'v',n:'Almond croissant',p:5.75,d:'Twice baked with frangipane and toasted almonds.',left:6},
@@ -314,7 +485,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const fmt=n=>'$'+n.toFixed(2);
 const bag={};
 function renderMenu(){
-  $('#menu').innerHTML=MENU.map(m=>`<div class="item" data-c="${m.c}"><div class="top"><h3>${m.n}</h3><span class="pr">${fmt(m.p)}</span></div><p>${m.d}</p><div class="row"><span class="left ${m.left>10?'ok':''}">${m.left>50?'Made to order':m.left>10?m.left+' left today':'Only '+m.left+' left'}</span><button class="add" data-id="${m.id}">Add</button></div></div>`).join('');
+  $('#menu').innerHTML=MENU.map(m=>`<div class="item" data-c="${m.c}"><div class="im"><img src="${MIMG[m.id]}" alt="${m.n}" loading="lazy">${MBADGE[m.id]?`<span class="badge">${MBADGE[m.id]}</span>`:''}</div><div class="bd"><div class="top"><h3>${m.n}</h3><span class="pr">${fmt(m.p)}</span></div><p>${m.d}</p><div class="al">${(MAL[m.id]||[]).map(a=>`<span>${a}</span>`).join('')}</div><div class="row"><span class="left ${m.left>10?'ok':''}">${m.left>50?'Made to order':m.left>10?m.left+' left today':'Only '+m.left+' left'}</span><button class="add" data-id="${m.id}">Add</button></div></div></div>`).join('');
 }
 renderMenu();
 $('#cats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#cats button').forEach(x=>x.classList.toggle('on',x===b));const c=b.dataset.c;$$('.item').forEach(i=>i.classList.toggle('hide',c!=='all'&&i.dataset.c!==c))});
@@ -332,6 +503,12 @@ $('#bagOpen').onclick=open;$('#mBag').onclick=open;$('#bagClose').onclick=close;
 (function(){const h=new Date().getHours(),lab=H=>`${(Math.floor(H)%12)||12}:${H%1?'30':'00'} ${H<12?'am':'pm'}`;let o=[];if(h>=6&&h<13){for(let H=h+1;H<=14;H++)o.push('Today at '+lab(H))}[7,7.5,8,9,10,12].forEach(H=>o.push('Tomorrow at '+lab(H)));$('#slot').innerHTML=o.map(x=>`<option>${x}</option>`).join('')})();
 function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),3600)}
 $('#checkout').onclick=()=>{if(!Object.values(bag).some(v=>v)){toast('Add something from today\'s case first.');return}close();toast('Order placed for '+$('#slot').value.toLowerCase()+'. (Demo order)');for(const k in bag)bag[k]=0;renderBag()};
+// week specials
+(function(){const W=[['Mon','Closed','Ovens off. See you Tuesday.'],['Tue','Mango passion tart','Homestead mango, passion curd'],['Wed','Cafecito canelé','Cuban espresso in the custard'],['Thu','Pistachio croissant','Twice baked, our most asked-for'],['Fri','Guava babka','Guava swirl, cream cheese crumb'],['Sat','Croquembouche minis','Caramel cages, vanilla cream'],['Sun','Brioche French toast','Dine in only, 8 to noon']];const d=(new Date().getDay()+6)%7;
+document.getElementById('week7').innerHTML=W.map((w,i)=>`<div class="day ${i===d?'today':''}"><small>${w[0]}${i===d?' · Today':''}</small><h4>${w[1]}</h4><p>${w[2]}</p></div>`).join('')})();
+document.querySelectorAll('.js-cater').forEach(b=>b.addEventListener('click',()=>toast(b.dataset.b+': request sent. We confirm by text within the hour. (Demo)')));
+document.querySelectorAll('.js-tasting').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();toast('Tasting requested for this Saturday. (Demo)')}));
+const nf=document.getElementById('newsf');if(nf)nf.onsubmit=e=>{e.preventDefault();toast('You are on the Thursday note.');nf.reset()};
 // cake builder
 const sel={size:92,flavor:0,finish:0};
 $$('.chips').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;g.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));const k=g.dataset.k;sel[k]=+b.dataset.p;if(k==='size')$('#srv').textContent=b.dataset.s;price()}));

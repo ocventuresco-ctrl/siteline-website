@@ -261,6 +261,115 @@ body.detail{background:var(--lt);overflow:hidden;color:var(--dk)}
 .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,200%);opacity:0;background:var(--dk);color:#fff;padding:12px 18px;border-radius:999px;font-size:13px;font-weight:600;z-index:95;transition:all .35s}
 .toast.on{transform:translate(-50%,0);opacity:1}
 .sl{position:fixed;left:50%;top:76px;transform:translateX(-50%);z-index:30;font-size:11px;color:var(--mute);background:rgba(0,0,0,.4);padding:4px 10px;border-radius:999px;display:none}
+
+/* ---------- added detail sections ---------- */
+.trust{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#0C0C0F}
+.trust .wrap{display:grid;grid-template-columns:repeat(5,1fr);gap:0}
+.trust div{padding:26px 20px;border-left:1px solid var(--line)}
+.trust div:first-child{border-left:0;padding-left:0}
+.trust b{display:block;font-size:28px;font-weight:800;letter-spacing:-.04em}
+.trust small{color:var(--mute);font-size:13px}
+@media(max-width:900px){.trust .wrap{grid-template-columns:repeat(2,1fr)}.trust div{border-left:0;border-top:1px solid var(--line);padding:18px 0}.trust div:nth-child(-n+2){border-top:0}}
+.press{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding:26px 0;color:#5c5c66;font-weight:800;letter-spacing:-.02em;font-size:18px}
+.press span:first-child{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--mute)}
+.lc .sw{height:150px}
+.lc .tags{display:flex;gap:6px;flex-wrap:wrap}
+.lc .tags span{font-size:11px;font-weight:600;color:#C8C8CF;border:1px solid var(--line);border-radius:6px;padding:4px 7px}
+.lc .tags span.av{color:#7BE08A;border-color:rgba(123,224,138,.3)}
+.lc dl{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;font-size:12px;border-top:1px solid var(--line);padding-top:12px}
+.lc dt{color:var(--mute)}
+.lc dd{color:#fff;font-weight:600;font-size:13px}
+.lc .vw{font-size:12px;font-weight:600;color:var(--red2);margin-top:4px}
+.dc{padding:0;overflow:hidden}
+.dc .im{height:170px;position:relative;overflow:hidden}
+.dc .im img{width:100%;height:100%;object-fit:cover;transition:transform 1s}
+.dc:hover .im img{transform:scale(1.05)}
+.dc .bd{padding:22px;display:flex;flex-direction:column;flex:1}
+.night{background:linear-gradient(90deg,rgba(13,11,16,.96) 0%,rgba(13,11,16,.75) 45%,rgba(13,11,16,.2) 100%),url(https://d2ol7oe51mr4n9.cloudfront.net/user_3H301t0xiNbigfM8Pw2kMDdGfDE/a2e665d5-4071-4fd6-a3d6-3a3dc8208573.webp) center/cover,#0D0B10}
+.gal2{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:120px;gap:12px}
+.gal2 figure{position:relative;border-radius:18px;overflow:hidden;background:#141418}
+.gal2 img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s}
+.gal2 figure:hover img{transform:scale(1.04)}
+.gal2 figcaption{position:absolute;left:14px;bottom:14px;font-size:12px;font-weight:600;background:rgba(10,10,12,.7);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:7px 12px;border-radius:999px}
+.g1{grid-column:span 7;grid-row:span 4}.g2{grid-column:span 5;grid-row:span 2}.g3{grid-column:span 5;grid-row:span 2}
+.g4{grid-column:span 4;grid-row:span 3}.g5{grid-column:span 4;grid-row:span 3}.g6{grid-column:span 4;grid-row:span 3}
+@media(max-width:800px){.gal2{grid-template-columns:1fr 1fr;grid-auto-rows:150px}.g1{grid-column:span 2;grid-row:span 2}.g2,.g3,.g4,.g5,.g6{grid-column:span 1;grid-row:span 1}}
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.wy{border:1px solid var(--line);border-radius:18px;padding:26px;background:var(--bg2)}
+.wy i{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:rgba(227,38,28,.12);color:var(--red2);font-style:normal;font-size:20px;margin-bottom:18px}
+.wy h3{font-size:20px;font-weight:700;letter-spacing:-.03em;margin-bottom:8px}
+.wy p{color:#A9A9B1;font-size:14px}
+@media(max-width:900px){.why{grid-template-columns:1fr 1fr}}@media(max-width:560px){.why{grid-template-columns:1fr}}
+.split2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.ph2{border-radius:18px;overflow:hidden;position:relative;min-height:360px}
+.ph2 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph2 .cap{position:absolute;left:20px;right:20px;bottom:20px;background:rgba(10,10,12,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.ph2 .cap b{display:block;font-size:17px;letter-spacing:-.02em}
+.ph2 .cap span{font-size:13px;color:#B9B9C1}
+@media(max-width:800px){.split2{grid-template-columns:1fr}.ph2{min-height:300px}}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tier{border:1px solid var(--line);border-radius:22px;padding:30px 26px;background:linear-gradient(180deg,#141418,#0E0E11);display:flex;flex-direction:column}
+.tier.hl{border-color:var(--red);box-shadow:0 30px 60px -40px rgba(227,38,28,.7);position:relative}
+.tier.hl:before{content:"Most picked";position:absolute;top:-12px;left:26px;background:var(--red);color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:999px}
+.tier small{color:var(--mute);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.tier h3{font-size:28px;font-weight:800;letter-spacing:-.04em;margin:6px 0 4px}
+.tier .pr{font-size:40px;font-weight:800;letter-spacing:-.05em;margin:14px 0 2px}
+.tier .pr span{font-size:14px;color:var(--mute);font-weight:500;letter-spacing:0}
+.tier ul{list-style:none;display:grid;gap:10px;margin:20px 0 26px;font-size:14px;color:#D0D0D6}
+.tier li{display:flex;gap:10px}.tier li:before{content:"✓";color:var(--red2);font-weight:800}
+.tier .btn{margin-top:auto}
+@media(max-width:900px){.tiers{grid-template-columns:1fr}}
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.rv{border:1px solid var(--line);border-radius:18px;padding:24px;background:var(--bg2);display:flex;flex-direction:column;gap:14px}
+.rv .st5{color:#F5B300;letter-spacing:2px;font-size:13px}
+.rv p{font-size:16px;line-height:1.5;color:#E6E5E9}
+.rv .who{margin-top:auto;display:flex;justify-content:space-between;font-size:12px;color:var(--mute);border-top:1px solid var(--line);padding-top:12px}
+.rv .who b{color:#fff;font-weight:600}
+.rsum{display:flex;align-items:center;gap:18px;margin-bottom:24px;flex-wrap:wrap}
+.rsum b{font-size:54px;font-weight:800;letter-spacing:-.05em;line-height:1}
+.rsum span{color:var(--mute);font-size:14px}
+@media(max-width:900px){.revs{grid-template-columns:1fr}}
+.info{display:grid;grid-template-columns:1.1fr .9fr;gap:12px}
+.box{border:1px solid var(--line);border-radius:20px;padding:28px;background:var(--bg2)}
+.box h3{font-size:22px;font-weight:800;letter-spacing:-.03em;margin-bottom:6px}
+.box>p{color:#A9A9B1;font-size:14px;margin-bottom:18px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl td{padding:12px 0;border-top:1px solid var(--line);vertical-align:top}
+.tbl td:first-child{color:#C8C8CF}
+.tbl td:last-child{text-align:right;font-weight:600;white-space:nowrap;padding-left:16px}
+.zones{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.zones div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;justify-content:space-between;font-size:14px}
+.zones div span{color:var(--mute)}
+.zones div b{font-weight:600}
+@media(max-width:900px){.info{grid-template-columns:1fr}}
+.need{list-style:none;display:grid;gap:12px;margin-top:6px}
+.need li{display:flex;gap:12px;font-size:14px;color:#D0D0D6}
+.need li b{flex:none;width:26px;height:26px;border-radius:50%;background:#fff;color:var(--dk);display:grid;place-items:center;font-size:12px}
+.cta2{position:relative;border-radius:28px;overflow:hidden;padding:90px 60px;background:linear-gradient(90deg,rgba(10,10,12,.92),rgba(10,10,12,.35)),url(https://d2ol7oe51mr4n9.cloudfront.net/user_3H301t0xiNbigfM8Pw2kMDdGfDE/f16369b6-e888-4215-8eb7-5cfd34a7008d.webp) center/cover}
+.cta2 h2{font-size:clamp(38px,5vw,72px);font-weight:800;letter-spacing:-.05em;line-height:.98;max-width:640px}
+.cta2 p{color:#D0D0D6;max-width:480px;margin:18px 0 28px;font-size:17px}
+.cta2 .ctas{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:700px){.cta2{padding:56px 26px}}
+.fcols{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:30px;margin-top:60px;padding-top:40px;border-top:1px solid var(--line)}
+.fcols h4{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:14px;font-weight:600}
+.fcols a,.fcols span{display:block;font-size:14px;color:#C8C8CF;margin-bottom:9px}
+.fcols a:hover{color:#fff}
+.nl2{display:flex;gap:8px;margin-top:12px}
+.nl2 input{flex:1;min-width:0;background:#141418;border:1px solid var(--line);border-radius:999px;padding:12px 16px;color:#fff}
+@media(max-width:800px){.fcols{grid-template-columns:1fr 1fr}.fcols>div:first-child{grid-column:1/-1}}
+.fcols>div{min-width:0}
+/* detail panel additions */
+.spec{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--dl);border-radius:14px;overflow:hidden}
+.spec div{padding:11px 13px;border-bottom:1px solid var(--dl);font-size:13px}
+.spec div:nth-child(odd){border-right:1px solid var(--dl)}
+.spec small{display:block;font-size:11px;color:var(--dm)}
+.spec b{font-weight:700}
+.feat{list-style:none;display:grid;gap:8px;font-size:13px;color:#3a3a40}
+.feat li{display:flex;gap:10px}.feat li:before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--red);margin-top:7px}
+.dph{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.dph img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}
+.inc{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:12px}
+.inc span{background:#F6F5F2;border-radius:8px;padding:8px 10px;font-weight:600;color:#3a3a40}
 </style>
 </head>
 <body>
@@ -312,6 +421,28 @@ window.SITE = {
       day:4200, buy:1590000, build:{ paint:'#EDEDE8', finish:'Gloss', accent:'#4A4E55', wheels:'#C9CCD1', calipers:'#1E58C8', tint:'35%', stance:'Lowered' } }
   ]
 };
+</script>
+
+
+<script>
+window.SPECS = [
+ { engine:'4.5L naturally aspirated V8', hp:562, tq:398, trans:'7-speed dual clutch', drive:'Rear-wheel drive', mph:'3.3 s', top:'199 mph', weight:'3,325 lb', miles:'9,800 mi', ext:'Rosso Corsa', int:'Nero leather, red stitch', mpg:'13 city / 17 hwy',
+   feat:['Retractable hardtop, opens in 14 seconds','Carbon-ceramic brakes','Magnetorheological dampers','Front-axle lift for driveways and ramps','Carbon steering wheel with LED shift lights','Daytona-style seats, heated','Apple CarPlay retrofit','Sport exhaust with valve control'],
+   avail:'Available this Friday', photos:[0,7,4] },
+ { engine:'4.5L naturally aspirated V8', hp:562, tq:398, trans:'7-speed dual clutch', drive:'Rear-wheel drive', mph:'3.3 s', top:'199 mph', weight:'3,325 lb', miles:'6,200 mi', ext:'Bianco Avus', int:'Cuoio tan leather', mpg:'13 city / 17 hwy',
+   feat:['Gold 20" forged wheels','One owner, delivered new in Palm Beach','Retractable hardtop, opens in 14 seconds','Carbon-ceramic brakes','Front-axle lift','Full tan leather, contrast piping','Premium audio upgrade','Clear-bra paint protection'],
+   avail:'Available tomorrow', photos:[1,7,8] },
+ { engine:'4.0L twin-turbo V8 hybrid', hp:750, tq:590, trans:'8-speed dual clutch', drive:'All-wheel drive', mph:'2.5 s', top:'205 mph', weight:'3,090 lb', miles:'1,900 mi', ext:'Rosso over carbon', int:'Black Alcantara', mpg:'Hybrid, 15 mi electric',
+   feat:['Carbon fiber monocoque','Active rear wing and aero flaps','Electric front axle for launch','Carbon-ceramic brakes, 16" front','Launch control and drift mode','Built in-house, one of one','Track telemetry app','Lift system, front and rear'],
+   avail:'Night drive car, book 72 hrs out', photos:[3,2,9] },
+ { engine:'4.5L naturally aspirated V8', hp:562, tq:398, trans:'7-speed dual clutch', drive:'Rear-wheel drive', mph:'3.3 s', top:'199 mph', weight:'3,325 lb', miles:'11,400 mi', ext:'Nero Daytona, satin wrap', int:'Rosso leather', mpg:'13 city / 17 hwy',
+   feat:['Air ride suspension, −50mm','Satin bronze forged wheels','Limo tint all around','Valved titanium exhaust','Carbon interior trim package','Ambient lighting, red','Retractable hardtop','Our most filmed car'],
+   avail:'Available Saturday', photos:[8,3,5] },
+ { engine:'4.0L twin-turbo V8 hybrid', hp:750, tq:590, trans:'8-speed dual clutch', drive:'All-wheel drive', mph:'2.5 s', top:'205 mph', weight:'3,060 lb', miles:'2,400 mi', ext:'Pearl over graphite', int:'Black and blue Alcantara', mpg:'Hybrid, 15 mi electric',
+   feat:['FIA-spec roll cage','Carbon race seats, 6-point harness','Track day instructor included','Slick-ready wheel set on request','Active aero and launch control','Data logger with lap video','Carbon-ceramic brakes','Second chassis of two'],
+   avail:'Track days, Saturdays', photos:[6,2,5] }
+];
+window.PH = ['https://d2ol7oe51mr4n9.cloudfront.net/user_3H301t0xiNbigfM8Pw2kMDdGfDE/f16369b6-e888-4215-8eb7-5cfd34a7008d.webp', 'https://d2ol7oe51mr4n9.cloudfront.net/user_3H301t0xiNbigfM8Pw2kMDdGfDE/db488204-9874-4496-82b3-0ebdd450580c.webp', 'https://d2ol7oe51mr4n9.cloudfront.net/user_3H301t0xiNbigfM8Pw2kMDdGfDE/909ba7f9-3ac3-43f4-8a38-6492e1bedf92.webp', 'https://d2ol7oe51mr4n9.cloudfront.net/user_3H301t0xiNbigfM8Pw2kMDdGfDE/a2e665d5-4071-4fd6-a3d6-3a3dc8208573.webp', 'https://d2ol7oe51mr4n9.cloudfront.net/user_3H301t0xiNbigfM8Pw2kMDdGfDE/afabdcac-2240-4924-b86c-1eadae39e0c7.webp', 'https://d2ol7oe51mr4n9.cloudfront.net/user_3H301t0xiNbigfM8Pw2kMDdGfDE/b4ddcc11-9c90-4c3f-a5c5-53bf01db5422.webp', 'https://d2ol7oe51mr4n9.cloudfront.net/user_3H301t0xiNbigfM8Pw2kMDdGfDE/308ce34c-6c7e-47b1-83a7-76d95467a7f2.webp', 'https://d2ol7oe51mr4n9.cloudfront.net/user_3H301t0xiNbigfM8Pw2kMDdGfDE/f49f17f7-db37-4996-8154-4fb1d04f83e4.webp', 'https://d2ol7oe51mr4n9.cloudfront.net/user_3H301t0xiNbigfM8Pw2kMDdGfDE/b20b4d90-3261-470a-88e8-a5a6502a2bfd.webp', 'https://d2ol7oe51mr4n9.cloudfront.net/user_3H301t0xiNbigfM8Pw2kMDdGfDE/77b84750-c400-47a8-8a8e-71bd2ffd753d.webp'];
 </script>
 
 <div id="loader">
@@ -369,6 +500,15 @@ window.SITE = {
 
 <!-- ============ PAGE ============ -->
 <main>
+
+<!-- ============ TRUST ============ -->
+<div class="trust"><div class="wrap">
+  <div><b>4.9 ★</b><small>From 1,240 Google reviews</small></div>
+  <div><b>3,800+</b><small>Drives since 2019</small></div>
+  <div><b>$0</b><small>Hidden fees. Fuel and insurance in</small></div>
+  <div><b>45 min</b><small>Average delivery in Miami-Dade</small></div>
+  <div><b>24/7</b><small>Concierge by text</small></div>
+</div></div>
   <section class="sec" id="line">
     <div class="wrap">
       <div class="sh">
@@ -386,6 +526,45 @@ window.SITE = {
         <p>Prices below are for the 458 Spider. Every car page shows its own price for each drive.</p>
       </div>
       <div class="drv" id="drvGrid"></div>
+    </div>
+  </section>
+
+
+  <section class="sec" id="gallery">
+    <div class="wrap">
+      <div class="sh">
+        <div><div class="eb">On the road</div><h2>Where the cars go. <span>Real routes, real Fridays.</span></h2></div>
+        <p>Every drive is planned with you before pickup: the route, where to stop, where to eat and where to get the shot.</p>
+      </div>
+      <div class="gal2">
+        <figure class="g1"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3H301t0xiNbigfM8Pw2kMDdGfDE/f16369b6-e888-4215-8eb7-5cfd34a7008d.webp" alt="Red convertible supercar on the Rickenbacker Causeway at sunset" loading="lazy"><figcaption>Coast run · Rickenbacker Causeway</figcaption></figure>
+        <figure class="g2"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3H301t0xiNbigfM8Pw2kMDdGfDE/db488204-9874-4496-82b3-0ebdd450580c.webp" alt="White supercar on the Overseas Highway in the Keys" loading="lazy"><figcaption>Keys run · Overseas Highway</figcaption></figure>
+        <figure class="g3"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3H301t0xiNbigfM8Pw2kMDdGfDE/308ce34c-6c7e-47b1-83a7-76d95467a7f2.webp" alt="Pearl supercar cornering on track" loading="lazy"><figcaption>Track day · Homestead</figcaption></figure>
+        <figure class="g4"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3H301t0xiNbigfM8Pw2kMDdGfDE/b20b4d90-3261-470a-88e8-a5a6502a2bfd.webp" alt="Black supercar delivered to a Miami Beach hotel" loading="lazy"><figcaption>Delivered to your hotel</figcaption></figure>
+        <figure class="g5"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3H301t0xiNbigfM8Pw2kMDdGfDE/f49f17f7-db37-4996-8154-4fb1d04f83e4.webp" alt="Tan leather supercar cockpit in the sun" loading="lazy"><figcaption>Top down, all day</figcaption></figure>
+        <figure class="g6"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3H301t0xiNbigfM8Pw2kMDdGfDE/77b84750-c400-47a8-8a8e-71bd2ffd753d.webp" alt="Couple beside a red supercar overlooking the Miami skyline" loading="lazy"><figcaption>Key Biscayne lookout</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sh">
+        <div><div class="eb">Why Halcyon</div><h2>No counter, no upsell. <span>Just the car, ready.</span></h2></div>
+        <p>We started Halcyon because renting an exotic in Miami meant hidden fees, tired cars and a two-hour wait at a desk. So we fixed all three.</p>
+      </div>
+      <div class="why">
+        <div class="wy"><i>⚑</i><h3>Delivered, not picked up</h3><p>We bring the car to your home, hotel, marina or the airport anywhere in Miami-Dade, and pick it up when you are done.</p></div>
+        <div class="wy"><i>✦</i><h3>Detailed before every drive</h3><p>Full hand wash, interior detail and a ceramic top coat before each handover. Photos of the car are texted to you first.</p></div>
+        <div class="wy"><i>◎</i><h3>Fully insured</h3><p>Primary coverage up to $1M is built into every price. No need to call your own insurer, and no surprise add-ons at the door.</p></div>
+        <div class="wy"><i>⇄</i><h3>Swap mid-week</h3><p>Booked three days or more? Swap to another car on the floor once, free, as long as it is open.</p></div>
+        <div class="wy"><i>✎</i><h3>Built your way</h3><p>Paint, wheels, calipers, tint and ride height you pick online are done for real in our shop before you arrive.</p></div>
+        <div class="wy"><i>☎</i><h3>A real person, 24/7</h3><p>One concierge from booking to return, by text. Flat tire at midnight on the Keys run? We are on the way.</p></div>
+      </div>
+      <div class="split2">
+        <div class="ph2"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3H301t0xiNbigfM8Pw2kMDdGfDE/afabdcac-2240-4924-b86c-1eadae39e0c7.webp" alt="Valet handing over a car key" loading="lazy"><div class="cap"><b>The handover takes 10 minutes.</b><span>License, a quick walkaround video, and the keys are yours.</span></div></div>
+        <div class="ph2"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3H301t0xiNbigfM8Pw2kMDdGfDE/b4ddcc11-9c90-4c3f-a5c5-53bf01db5422.webp" alt="Detailer polishing a black supercar" loading="lazy"><div class="cap"><b>Every car, every time.</b><span>Hand detailed in our Biscayne Blvd shop between drives.</span></div></div>
+      </div>
     </div>
   </section>
 
@@ -417,6 +596,67 @@ window.SITE = {
     </div>
   </section>
 
+
+  <section class="sec" id="club">
+    <div class="wrap">
+      <div class="sh">
+        <div><div class="eb">The club</div><h2>Drive more, pay less. <span>Three ways to be a regular.</span></h2></div>
+        <p>Members get first pick of the floor, lower daily rates and a seat on every Night drive. Cancel any month.</p>
+      </div>
+      <div class="tiers">
+        <div class="tier"><small>Guest</small><h3>Pay per drive</h3><div class="pr">$0<span> / month</span></div>
+          <ul><li>Any car on the floor</li><li>Standard daily rates</li><li>Free delivery in Miami-Dade</li><li>Night drive seats when open</li></ul>
+          <button class="btn b-ln js-book">Book a drive</button></div>
+        <div class="tier hl"><small>Club</small><h3>Weekend regular</h3><div class="pr">$495<span> / month</span></div>
+          <ul><li>15% off every drive</li><li>One free build change per drive</li><li>Guaranteed Night drive seat</li><li>48-hour booking window</li><li>Free airport delivery</li></ul>
+          <button class="btn b-red js-join" data-t="Club">Join the club</button></div>
+        <div class="tier"><small>Founders</small><h3>Keys on call</h3><div class="pr">$1,950<span> / month</span></div>
+          <ul><li>4 full days a month included</li><li>25% off anything extra</li><li>Unlimited builds, done for free</li><li>Track day once a quarter</li><li>Same-day bookings, any time</li></ul>
+          <button class="btn b-wh js-join" data-t="Founders">Apply for Founders</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sh"><div><div class="eb">Reviews</div><h2>What people say <span>after they hand the keys back.</span></h2></div></div>
+      <div class="rsum"><b>4.9</b><div><div style="color:#F5B300;letter-spacing:3px">★★★★★</div><span>1,240 reviews on Google · 312 on Yelp</span></div></div>
+      <div class="revs">
+        <div class="rv"><div class="st5">★★★★★</div><p>"Car showed up at the Faena 15 minutes early, spotless, with the tan interior I picked online. Keys run was the best day of the trip."</p><div class="who"><b>Jordan K.</b><span>458 Bianco · Keys run</span></div></div>
+        <div class="rv"><div class="st5">★★★★★</div><p>"No counter, no upsell, no deposit games. They texted me photos of the car before it left the shop. That alone sold me."</p><div class="who"><b>Priya S.</b><span>458 Spider · Coast run</span></div></div>
+        <div class="rv"><div class="st5">★★★★★</div><p>"Night drive was unreal. Twelve cars over the Rickenbacker at 1am, then espresso back at the garage. Joined the club the next week."</p><div class="who"><b>Marcus D.</b><span>GT-01 · Night drive</span></div></div>
+        <div class="rv"><div class="st5">★★★★★</div><p>"I built the Nero on the site with bronze wheels and limo tint as a joke. It was sitting outside my building exactly like that."</p><div class="who"><b>Alex R.</b><span>458 Nero · The weekend</span></div></div>
+        <div class="rv"><div class="st5">★★★★★</div><p>"Track day instructor was patient and fast. Did four sessions in the Pearl and they sent me lap video the same night."</p><div class="who"><b>Chris T.</b><span>GT-01 Pearl · Homestead</span></div></div>
+        <div class="rv"><div class="st5">★★★★★</div><p>"Rented for my husband's 40th. The concierge planned the whole route and booked lunch in Islamorada. Zero stress."</p><div class="who"><b>Danielle M.</b><span>458 Spider · Keys run</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="details">
+    <div class="wrap">
+      <div class="sh"><div><div class="eb">The details</div><h2>Everything on one page. <span>No fine print.</span></h2></div></div>
+      <div class="info">
+        <div class="box"><h3>What it costs</h3><p>Prices shown on each car already include insurance, fuel for the planned route and delivery in Miami-Dade.</p>
+          <table class="tbl">
+            <tr><td>Refundable security hold</td><td class="js-depT">$2,500</td></tr>
+            <tr><td>Miles included per day</td><td>100 mi</td></tr>
+            <tr><td>Extra miles</td><td>$4 / mi</td></tr>
+            <tr><td>Delivery in Miami-Dade</td><td>Free</td></tr>
+            <tr><td>Delivery to Broward or Palm Beach</td><td>$150</td></tr>
+            <tr><td>Additional driver</td><td>$75 / day</td></tr>
+            <tr><td>Build changes (paint, wheels, tint)</td><td>Shown live in the builder</td></tr>
+            <tr><td>Cancellation</td><td>Free up to 72 hrs out</td></tr>
+          </table></div>
+        <div style="display:grid;gap:12px">
+          <div class="box"><h3>What to bring</h3><p>That is the whole list.</p>
+            <ul class="need"><li><b>1</b>A valid license, held 3+ years (25+ for the 458s, 30+ for the GT-01s)</li><li><b>2</b>A credit card in the driver's name for the hold</li><li><b>3</b>Proof of full coverage insurance, or add ours for $49 / day</li><li><b>4</b>A passport if your license is international</li></ul></div>
+          <div class="box"><h3>Where we deliver</h3><p>Free across Miami-Dade, usually within 45 minutes of your slot.</p>
+            <div class="zones"><div><b>Brickell</b><span>Free</span></div><div><b>South Beach</b><span>Free</span></div><div><b>Coral Gables</b><span>Free</span></div><div><b>Key Biscayne</b><span>Free</span></div><div><b>MIA airport</b><span>Free</span></div><div><b>Fort Lauderdale</b><span>$150</span></div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="sec">
     <div class="wrap">
       <div class="sh"><div><div class="eb">Questions</div><h2>Before you book.</h2></div></div>
@@ -426,8 +666,19 @@ window.SITE = {
         <details><summary>What is included in the price?</summary><p>Insurance, fuel for the planned route, a full detail before and after, and delivery inside Miami-Dade. Tolls and tickets are on you.</p></details>
         <details><summary>Can I buy the car I rented?</summary><p>Every car on the floor is for sale. If you buy within 30 days of a drive, the rental comes off the price.</p></details>
         <details><summary>What if it rains?</summary><p>Move your drive to any open date for free, up to the morning of.</p></details>
+        <details><summary>Is there a mileage limit?</summary><p>100 miles a day are included, which covers every planned route. Extra miles are $4 each and show on your receipt with a map of the drive.</p></details>
+        <details><summary>Can someone else drive?</summary><p>Yes. Add a second driver for $75 a day. They need to meet the same age and license rules and be on the booking before the handover.</p></details>
+        <details><summary>Do you deliver to the airport or a yacht?</summary><p>Yes. MIA, Opa-locka, the Port of Miami and every major marina in Miami-Dade are free. Fort Lauderdale and Palm Beach are $150.</p></details>
+        <details><summary>What happens if I get a scratch?</summary><p>Our coverage handles it. Your deductible is capped at $2,500, the same as the hold, and we walk the car with you on video at pickup and return.</p></details>
+        <details><summary>Can I film or shoot content with the car?</summary><p>Of course. Personal content is always fine. For paid shoots or music videos, book a Shoot day and we add a second car and a stand-in driver.</p></details>
+
       </div>
     </div>
+  </section>
+
+
+  <section class="sec" style="padding-top:0;border-top:0">
+    <div class="wrap"><div class="cta2"><div class="eb" style="color:#fff">This weekend</div><h2>Two cars still open for Saturday.</h2><p>Pick one, build it, and we deliver it to your door by 10am. Free cancellation up to 72 hours out.</p><div class="ctas"><button class="btn b-red js-book">Book a drive</button><a class="btn b-ln" href="#line">See the line</a></div></div></div>
   </section>
 
   <footer id="contact">
@@ -441,6 +692,13 @@ window.SITE = {
           <span class="js-hours" style="color:var(--mute)"></span>
           <div style="margin-top:14px"><button class="btn b-red js-book">Book a drive</button></div>
         </div>
+      </div>
+
+      <div class="fcols">
+        <div><h4>Get the Friday drop</h4><span style="color:var(--mute)">New cars, open Night drive seats and member-only dates, once a week.</span><form class="nl2" id="nlf"><input type="email" required placeholder="Your email"><button class="btn b-red sm">Join</button></form></div>
+        <div><h4>Cars</h4><a href="#line">458 Spider</a><a href="#line">458 Bianco</a><a href="#line">458 Nero</a><a href="#line">GT-01</a><a href="#line">GT-01 Pearl</a></div>
+        <div><h4>Drives</h4><a href="#drives">Coast run</a><a href="#drives">Keys run</a><a href="#drives">The weekend</a><a href="#drives">Track day</a><a href="#night">Night drive</a></div>
+        <div><h4>Halcyon</h4><a href="#club">The club</a><a href="#details">Pricing and rules</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a><span>Instagram · TikTok</span></div>
       </div>
       <div class="fm">
         <span>Concept site by <a href="https://madebysiteline.com" target="_blank" rel="noopener">Siteline</a>. Halcyon Motor Club is a made-up brand.</span>
@@ -477,6 +735,15 @@ window.SITE = {
 
     <div class="lab">Drives</div>
     <div class="dg" id="dDrives"></div>
+    <div class="lab">Photos</div>
+    <div class="dph" id="dPh"></div>
+    <div class="lab">Spec sheet</div>
+    <div class="spec" id="dSpec"></div>
+    <div class="lab">On this car</div>
+    <ul class="feat" id="dFeat"></ul>
+    <div class="lab">Included with every drive</div>
+    <div class="inc"><span>Primary insurance</span><span>Fuel for the route</span><span>Delivery and pickup</span><span>Full detail before and after</span><span>100 mi per day</span><span>24/7 concierge</span></div>
+
 
     <div class="lab"><span>Build it</span><span id="dChanged" style="letter-spacing:0;text-transform:none;font-weight:600"></span></div>
     <div class="tabs" id="tabs">
@@ -911,6 +1178,12 @@ function fillDetail(){
   $('#dSel').value=bay;
   $('#dBuy').textContent=money(c.buy); $('#dDay').textContent=money(c.day);
   $('#dDrives').innerHTML=S.drives.map(d=>`<button data-d="${d.id}" class="${d.id===drive?'on':''}"><small>${d.label}</small><span>${d.name}</span><b class="num">${money(drivePrice(c,d.id))}</b></button>`).join('');
+  const sp=(window.SPECS||[])[bay];
+  if(sp){
+    $('#dSpec').innerHTML=[['Engine',sp.engine],['Power',sp.hp+' hp'],['Torque',sp.tq+' lb-ft'],['Gearbox',sp.trans],['Drive',sp.drive],['0 to 60',sp.mph],['Top speed',sp.top],['Weight',sp.weight],['Exterior',sp.ext],['Interior',sp.int],['Odometer',sp.miles],['Economy',sp.mpg]].map(([k,v])=>`<div><small>${k}</small><b>${v}</b></div>`).join('');
+    $('#dFeat').innerHTML=sp.feat.map(f=>`<li>${f}</li>`).join('');
+    $('#dPh').innerHTML=sp.photos.map(i=>`<img src="${PH[i]}" alt="" loading="lazy">`).join('');
+  }
   setTab(tab); updateTotal();
 }
 function setTab(t, fl){
@@ -982,11 +1255,14 @@ function readHash(){
 }
 
 /* ---------- the line (cards with rendered thumbnails) ---------- */
-$('#lineGrid').innerHTML = F.map((c,i)=>`<button class="lc" data-i="${i}">
+$('#lineGrid').innerHTML = F.map((c,i)=>{ const sp=(window.SPECS||[])[i]||{}; return `<button class="lc" data-i="${i}">
   <div class="n"><span>${pad(i+1)}</span><span>${c.year}</span></div>
   <div class="sw" style="background:linear-gradient(135deg,${c.build.paint},#0b0b0e)"><img alt="${c.name}" hidden></div>
   <h3>${c.name}</h3>
-  <div class="p"><span><b>${money(c.day)}</b> / day</span><span>${c.kw} kW</span></div></button>`).join('');
+  <div class="tags"><span class="av">● ${sp.avail||'Available'}</span><span>${sp.drive||''}</span></div>
+  <dl><div><dt>Power</dt><dd>${sp.hp||''} hp</dd></div><div><dt>0 to 60</dt><dd>${sp.mph||''}</dd></div><div><dt>Engine</dt><dd>${(sp.engine||'').replace(' naturally aspirated','').replace(' twin-turbo',' TT')}</dd></div><div><dt>Top speed</dt><dd>${sp.top||''}</dd></div><div><dt>Exterior</dt><dd>${sp.ext||''}</dd></div><div><dt>Miles</dt><dd>${sp.miles||''}</dd></div></dl>
+  <div class="p"><span><b>${money(c.day)}</b> / day</span><span>Buy ${c.buy>=1e6?'$'+(c.buy/1e6).toFixed(2)+'M':money(c.buy)}</span></div>
+  <div class="vw">Open in 3D and build it →</div></button>`; }).join('');
 $('#lineGrid').addEventListener('click', e=>{ const b=e.target.closest('.lc'); if(!b) return; enterDetail(+b.dataset.i); });
 function makeThumbs(){
   // render each car once into a small offscreen target for the cards
@@ -1009,9 +1285,11 @@ function makeThumbs(){
 
 /* ---------- drives section ---------- */
 const base = F[0];
-$('#drvGrid').innerHTML = S.drives.map(d=>`<div class="dc"><small>${d.label}</small><h3>${d.name}</h3><p>${d.route}</p>
-  <ul><li>${d.hrs}</li><li>Insurance and fuel included</li><li>Delivered and detailed</li></ul>
-  <div class="f"><div>From<b class="num">${money(drivePrice(base,d.id))}</b></div><button class="btn b-ln sm" data-d="${d.id}">Book</button></div></div>`).join('');
+const DIMG={half:PH[0],full:PH[1],wknd:PH[8],track:PH[6]};
+const DMORE={half:['Sunset slot available','Lookout photo stop'],full:['Lunch booked in Islamorada','Route card and stops'],wknd:['Swap cars once, free','Hotel delivery'],track:['Instructor rides along','Lap video sent same night']};
+$('#drvGrid').innerHTML = S.drives.map(d=>`<div class="dc"><div class="im"><img src="${DIMG[d.id]}" alt="${d.name}" loading="lazy"></div><div class="bd"><small>${d.label}</small><h3>${d.name}</h3><p>${d.route}</p>
+  <ul><li>${d.hrs}</li><li>Insurance and fuel included</li><li>Delivered and detailed</li>${(DMORE[d.id]||[]).map(x=>`<li>${x}</li>`).join('')}</ul>
+  <div class="f"><div>From<b class="num">${money(drivePrice(base,d.id))}</b></div><button class="btn b-ln sm" data-d="${d.id}">Book</button></div></div></div>`).join('');
 $('#drvGrid').addEventListener('click', e=>{ const b=e.target.closest('button[data-d]'); if(b){ drive=b.dataset.d; book(); } });
 
 /* streaks */
@@ -1059,6 +1337,11 @@ $$('.js-night').forEach(b=>b.addEventListener('click', ()=>{
   $('#nf').onsubmit=e=>{ e.preventDefault(); openMod(`<div class="mh"><span></span><button data-x>×</button></div><div class="ok"><i>✓</i><h3>Seat saved.</h3><p>We send the route and meeting point the Tuesday before.</p></div>`); };
 }));
 
+$$('.js-join').forEach(b=>b.addEventListener('click',()=>{ openMod(`<div class="mh"><h3>${b.dataset.t} membership</h3><button data-x aria-label="Close">×</button></div>
+  <p style="color:var(--dm);font-size:14px;margin:10px 0 16px">Tell us who you are. A membership lead texts you within the hour to set up your first drive.</p>
+  <form class="fl2" id="jf"><label>Name<input required placeholder="First and last"></label><label>Phone<input type="tel" required placeholder="(305) 000-0000"></label><button class="btn b-red" style="padding:15px">Request membership</button></form>`);
+  $('#jf').onsubmit=e=>{e.preventDefault();openMod(`<div class="mh"><span></span><button data-x>×</button></div><div class="ok"><i>✓</i><h3>Request sent.</h3><p>We text you within the hour.</p></div>`);}; }));
+const nlf=$('#nlf'); if(nlf) nlf.onsubmit=e=>{e.preventDefault(); toast('You are on the Friday list.'); nlf.reset();};
 let tt; function toast(t){ const el=$('#toast'); el.textContent=t; el.classList.add('on'); clearTimeout(tt); tt=setTimeout(()=>el.classList.remove('on'),2200); }
 </script>
 </body>

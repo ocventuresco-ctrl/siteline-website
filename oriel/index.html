@@ -531,7 +531,7 @@ $('#reqCake').onclick=()=>{const d=new Date($('#date').value+'T12:00');toast('Ca
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});$$('.reveal').forEach(el=>io.observe(el));
 </script>
 
-<script type="importmap">{"imports":{"three":"/garage/vendor/three.module.js","three/addons/":"/garage/vendor/addons/"}}</script>
+<script type="importmap">{"imports":{"three":"/vendor/three.module.js","three/addons/":"/vendor/addons/"}}</script>
 <script type="module">
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
